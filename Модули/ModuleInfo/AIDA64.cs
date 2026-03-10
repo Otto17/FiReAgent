@@ -4,6 +4,8 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
+using System.Management;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -142,6 +144,9 @@ namespace ModuleInfo
                 // Аргументы для AIDA64 с полным именем файла
                 var args = $"/R \"{reportFilePath}\" /MHTML /LANGru /IDLE /SILENT /NOLICENSE /CUSTOM \"{profilePath}\"";
 
+                // Завершает зависший процесс AIDA64, если он запущен от пользователя СИСТЕМА
+                KillAida64RunningAsSystem(path);
+
                 // Запуск Aida64 с указанными аргументами
                 var psi = new ProcessStartInfo
                 {
@@ -247,6 +252,46 @@ namespace ModuleInfo
             catch (Exception ex)
             {
                 Logging.WriteToLogFile("Ошибка при запуске Aida64: " + ex.Message);
+            }
+        }
+
+        // KillAida64RunningAsSystem завершает процесс AIDA64, если он запущен в сеансе 0 (от СИСТЕМА)
+        private static void KillAida64RunningAsSystem(string executablePath)
+        {
+            try
+            {
+                string processName = Path.GetFileNameWithoutExtension(executablePath);
+                var processes = Process.GetProcessesByName(processName);
+
+                if (processes.Length == 0)
+                    return;
+
+                foreach (var proc in processes)
+                {
+                    try
+                    {
+                        // Сеанс 0 — сеанс служб (СИСТЕМА), сеанс 1+ — сеанс пользователя
+                        if (proc.SessionId == 0)
+                        {
+                            int pid = proc.Id;
+                            proc.Kill();
+                            proc.WaitForExit(5000); // Ожидает завершения процесса до 5 секунд
+                            Logging.WriteToLogFile($"Завершён зависший процесс AIDA64 (PID: {pid}), запущенный от СИСТЕМА.");
+                        }
+                    }
+                    catch (InvalidOperationException)
+                    {
+                        // Процесс уже завершился к моменту вызова Kill
+                    }
+                    finally
+                    {
+                        proc.Dispose();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Logging.WriteToLogFile("Ошибка при проверке/завершении процесса AIDA64: " + ex.Message);
             }
         }
     }

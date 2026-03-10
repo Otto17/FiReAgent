@@ -54,6 +54,30 @@ namespace ModuleCrypto
             }
         }
 
+        // EncryptAuthContent шифрует содержимое конфига из строки и сохраняет зашифрованный AES-ключ
+        internal static void EncryptAuthContent(string content, string encryptedAuthFilePath, byte[] key, string authAesKeyEnc, X509Certificate2 cert)
+        {
+            byte[] iv = GenerateIV();
+            using (Aes aes = Aes.Create())
+            {
+                aes.Key = key;
+                aes.IV = iv;
+
+                using FileStream fsOutput = new(encryptedAuthFilePath, FileMode.Create, FileAccess.Write);
+                fsOutput.Write(iv, 0, iv.Length); // Записывает IV в начало файла
+
+                using CryptoStream cs = new(fsOutput, aes.CreateEncryptor(), CryptoStreamMode.Write);
+
+                using StreamWriter sw = new(cs);
+                sw.Write(content);
+            }
+
+            // Шифрует и сохраняет AES-ключ, используя публичный ключ сертификата
+            RSA rsa = cert.GetRSAPublicKey();
+            byte[] encryptedAesKey = rsa.Encrypt(key, RSAEncryptionPadding.OaepSHA256);
+            File.WriteAllBytes(authAesKeyEnc, encryptedAesKey);
+        }
+
         // DecryptAuthFile расшифровывает файл "auth.enc" используя предоставленный AES-ключ
         internal static string DecryptAuthFile(string encryptedAuthFilePath, byte[] key)
         {
@@ -126,6 +150,14 @@ namespace ModuleCrypto
             byte[] bytes = System.Text.Encoding.UTF8.GetBytes(data);
             writer.Write(bytes.Length);
             writer.Write(bytes);
+        }
+
+        // ReadData читает строку из BinaryReader, предварённую (с префиксом) её длиной
+        internal static string ReadData(BinaryReader reader)
+        {
+            int length = reader.ReadInt32();
+            byte[] data = reader.ReadBytes(length);
+            return System.Text.Encoding.UTF8.GetString(data);
         }
 
         // EncryptFile шифрует файл с использованием AES-256

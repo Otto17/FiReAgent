@@ -13,11 +13,9 @@ FiReAgent построен по модульному принципу, что п
 Требуется:
 
 * Windows 8.1 и выше.
-* "**.NET Framework 4.8**", скачивать c официального сайта Microsoft "[_https://dotnet.microsoft.com/ru-ru/download/dotnet-framework/thank-you/net48-web-installer_](https://dotnet.microsoft.com/ru-ru/download/dotnet-framework/thank-you/net48-web-installer)".
+* ".NET Framework 4.8", скачивать c официального сайта Microsoft "[_https://dotnet.microsoft.com/ru-ru/download/dotnet-framework/thank-you/net48-web-installer_](https://dotnet.microsoft.com/ru-ru/download/dotnet-framework/thank-you/net48-web-installer)".
 
  
-
-**Не весь задуманный функционал ещё реализован, обновления будут периодически выходить как серверной, так и клиентской части.**
 
 `Проектом занимаюсь как хобби в свободное от основной работы время.`
 

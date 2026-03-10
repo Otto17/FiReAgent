@@ -20,7 +20,7 @@ namespace ModuleCrypto
 {
     internal class Program
     {
-        private const string CurrentVersion = "01.02.25"; // Текущая версия ModuleCrypto в формате "дд.мм.гг"
+        private const string CurrentVersion = "09.03.26"; // Текущая версия ModuleCrypto в формате "дд.мм.гг"
 
         internal static void Main(string[] args)
         {
@@ -62,7 +62,7 @@ namespace ModuleCrypto
 
                 // Проверка второго аргумента (режим работы "full" - все данные или "half" - только URL и сертификаты)
                 string mode = args[1].Trim().ToLower();
-                if (mode != "full" && mode != "half")
+                if (mode != "full" && mode != "half" && mode != "update_auth")
                 {
                     Console.WriteLine("Неверный режим работы.");
                     Logging.WriteToLogFile("Неверный режим работы.");
@@ -144,6 +144,13 @@ namespace ModuleCrypto
                 catch (Exception)
                 {
                     //Logging.WriteToLogFile($"[DEBUG] Ошибка прогрева криптографии: {ex.Message} (продолжение работы)");
+                }
+
+                // Обработка режима обновления MQTT-авторизации
+                if (mode == "update_auth" && pipeMode)
+                {
+                    HandleUpdateAuthMode(pipeName, encryptedAuthFilePath, authAesKeyEnc, aesKeyEnc, cert);
+                    return;
                 }
 
                 // Проверяет наличие незашифрованных PEM-файлов
@@ -567,6 +574,202 @@ namespace ModuleCrypto
             }
         }
 
+        // HandleUpdateAuthMode обрабатывает запрос обновления MQTT-авторизации через именованный канал
+        private static void HandleUpdateAuthMode(string pipeName, string encryptedAuthFilePath, string authAesKeyEnc, string aesKeyEnc, X509Certificate2 cert)
+        {
+            try
+            {
+                // Настройка безопасности канала
+                var pipeSecurity = new PipeSecurity();
+                var identity = WindowsIdentity.GetCurrent();
+                pipeSecurity.AddAccessRule(new PipeAccessRule(
+                    identity.User,
+                    PipeAccessRights.ReadWrite,
+                    AccessControlType.Allow
+                ));
+
+                // Создание двунаправленного именованного канала
+                using (var pipeServer = new NamedPipeServerStream(
+                    pipeName,
+                    PipeDirection.InOut,
+                    1,
+                    PipeTransmissionMode.Byte,
+                    PipeOptions.None,
+                    0, 0,
+                    pipeSecurity))
+                {
+                    // Ожидание подключения FiReAgent с таймаутом
+                    var connectTask = System.Threading.Tasks.Task.Run(() => pipeServer.WaitForConnection());
+                    if (!connectTask.Wait(TimeSpan.FromSeconds(10)))
+                    {
+                        Logging.WriteToLogFile("Таймаут ожидания подключения для update_auth.");
+                        return;
+                    }
+
+                    string responseJson;
+
+                    try
+                    {
+                        // Читает JSON с новыми учётными данными от FiReAgent
+                        string credentialsJson;
+                        using (var reader = new BinaryReader(pipeServer, System.Text.Encoding.UTF8, leaveOpen: true))
+                        {
+                            credentialsJson = ReadData(reader);
+                        }
+
+                        // Парсит новые учётные данные
+                        if (!TryParseCredentialsJson(credentialsJson, out string newLogin, out string newPassword))
+                        {
+                            string errMsg = "Некорректный формат учётных данных";
+                            Logging.WriteToLogFile($"Ошибка обновления MQTT-авторизации: {errMsg}");
+                            responseJson = BuildUpdateAuthResponse("error", errMsg);
+                        }
+                        // Проверяет наличие зашифрованного конфига
+                        else if (!File.Exists(encryptedAuthFilePath) || !File.Exists(authAesKeyEnc))
+                        {
+                            string errMsg = "Зашифрованный конфиг auth.enc или auth_aeskey.enc не найден";
+                            Logging.WriteToLogFile($"Ошибка обновления MQTT-авторизации: {errMsg}");
+                            responseJson = BuildUpdateAuthResponse("error", errMsg);
+                        }
+                        // Проверяет наличие зашифрованного AES-ключа сертификатов (обязателен для работы после перезапуска)
+                        else if (!File.Exists(aesKeyEnc))
+                        {
+                            string errMsg = "Файл aeskey.enc отсутствует. Обновление auth.enc отменено";
+                            Logging.WriteToLogFile($"Ошибка обновления MQTT-авторизации: {errMsg}");
+                            responseJson = BuildUpdateAuthResponse("error", errMsg);
+                        }
+                        else
+                        {
+                            // Расшифровывает текущий конфиг для получения существующих значений
+                            byte[] aesKey;
+                            string authContent;
+                            try
+                            {
+                                aesKey = DecryptAesKey(authAesKeyEnc, cert);
+                                authContent = DecryptAuthFile(encryptedAuthFilePath, aesKey);
+                            }
+                            catch (Exception ex)
+                            {
+                                string errMsg = $"Ошибка расшифровки текущего конфига: {ex.Message}";
+                                Logging.WriteToLogFile($"Ошибка обновления MQTT-авторизации: {errMsg}");
+                                responseJson = BuildUpdateAuthResponse("error", errMsg);
+
+                                // Отправляет ответ и завершает
+                                using (var writer = new BinaryWriter(pipeServer, System.Text.Encoding.UTF8, leaveOpen: true))
+                                {
+                                    WriteData(writer, responseJson);
+                                    writer.Flush();
+                                }
+                                WaitPipeClose(pipeServer);
+                                return;
+                            }
+
+                            // Извлекает текущие параметры (ServerURL, PortMQTT, PortQUIC остаются прежними)
+                            ParseAuthContent(authContent, out string serverURL, out string portMQTT, out _, out _, out string portQUIC);
+
+                            // Формирует обновлённое содержимое конфига с новыми учётными данными
+                            string newContent = $"ServerURL={serverURL}\nPortMQTT={portMQTT}\nLoginMQTT={newLogin}\nPasswordMQTT={newPassword}\nPortQUIC={portQUIC}";
+
+                            // Генерирует новый AES-ключ и перешифровывает конфиг
+                            byte[] newAesKey = GenerateAesKey();
+                            EncryptAuthContent(newContent, encryptedAuthFilePath, newAesKey, authAesKeyEnc, cert);
+
+                            responseJson = BuildUpdateAuthResponse("success", null);
+                            Logging.WriteToLogFile("MQTT-авторизация успешно обновлена в auth.enc.");
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        string errMsg = $"Не удалось обновить auth.enc: {ex.Message}";
+                        Logging.WriteToLogFile($"Ошибка обновления MQTT-авторизации: {errMsg}");
+                        responseJson = BuildUpdateAuthResponse("error", errMsg);
+                    }
+
+                    // Отправляет JSON-ответ обратно в FiReAgent
+                    using (var writer = new BinaryWriter(pipeServer, System.Text.Encoding.UTF8, leaveOpen: true))
+                    {
+                        WriteData(writer, responseJson);
+                        writer.Flush();
+                    }
+
+                    // Ожидает, пока клиент не прочитает ответ и закроет соединение
+                    WaitPipeClose(pipeServer);
+                }
+            }
+            catch (Exception ex)
+            {
+                Logging.WriteToLogFile($"Ошибка в HandleUpdateAuthMode: {ex.Message}");
+            }
+        }
+
+        // WaitPipeClose ожидает закрытия соединения клиентом с таймаутом (требуется для Windows 8.1)
+        private static void WaitPipeClose(NamedPipeServerStream pipeServer)
+        {
+            var waitStart = DateTime.UtcNow;
+            while (pipeServer.IsConnected && (DateTime.UtcNow - waitStart).TotalSeconds < 5)
+            {
+                System.Threading.Thread.Sleep(50);
+            }
+        }
+
+        // BuildUpdateAuthResponse формирует JSON-ответ для операции обновления MQTT-авторизации
+        private static string BuildUpdateAuthResponse(string answer, string description)
+        {
+            string escapedAnswer = EscapeJsonString(answer);
+            if (string.IsNullOrEmpty(description))
+                return $"{{\"Answer\":\"{escapedAnswer}\"}}";
+
+            string escapedDesc = EscapeJsonString(description);
+            return $"{{\"Answer\":\"{escapedAnswer}\",\"Description\":\"{escapedDesc}\"}}";
+        }
+
+        // EscapeJsonString экранирует спецсимволы в строке для безопасного включения в JSON
+        private static string EscapeJsonString(string str)
+        {
+            if (string.IsNullOrEmpty(str)) return str;
+            return str
+                .Replace("\\", "\\\\")
+                .Replace("\"", "\\\"")
+                .Replace("\n", "\\n")
+                .Replace("\r", "\\r")
+                .Replace("\t", "\\t");
+        }
+
+        // TryParseCredentialsJson извлекает логин и пароль из JSON-объекта с учётными данными
+        private static bool TryParseCredentialsJson(string json, out string username, out string password)
+        {
+            username = ExtractJsonStringValue(json, "Username_MQTT");
+            password = ExtractJsonStringValue(json, "Password_MQTT");
+            return !string.IsNullOrEmpty(username) && !string.IsNullOrEmpty(password);
+        }
+
+        // ExtractJsonStringValue извлекает строковое значение по ключу из простого JSON-объекта
+        private static string ExtractJsonStringValue(string json, string key)
+        {
+            // Ищет паттерн "key" : "value"
+            string searchKey = "\"" + key + "\"";
+            int keyIdx = json.IndexOf(searchKey, StringComparison.Ordinal);
+            if (keyIdx < 0) return null;
+
+            int colonIdx = json.IndexOf(':', keyIdx + searchKey.Length);
+            if (colonIdx < 0) return null;
+
+            int openQuote = json.IndexOf('"', colonIdx + 1);
+            if (openQuote < 0) return null;
+
+            // Находит закрывающую кавычку с учётом экранирования
+            int closeQuote = openQuote + 1;
+            while (closeQuote < json.Length)
+            {
+                if (json[closeQuote] == '"' && json[closeQuote - 1] != '\\')
+                    break;
+                closeQuote++;
+            }
+            if (closeQuote >= json.Length) return null;
+
+            return json.Substring(openQuote + 1, closeQuote - openQuote - 1);
+        }
+
         // ParseAuthContent разбирает содержимое конфиг файла "auth.txt"
         private static void ParseAuthContent(string content, out string serverURL, out string portMQTT, out string loginMQTT, out string passwordMQTT, out string portQUIC)
         {
@@ -575,7 +778,7 @@ namespace ModuleCrypto
             loginMQTT = null;
             passwordMQTT = null;
             portQUIC = "4242";
-
+            
             string[] lines = content.Split('\n');
             foreach (string raw in lines)
             {

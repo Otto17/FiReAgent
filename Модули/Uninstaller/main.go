@@ -18,7 +18,7 @@ import (
 )
 
 const (
-	CurrentVersion = "10.02.26" // Текущая версия Uninstall в формате "дд.мм.гг"
+	CurrentVersion = "09.03.26" // Текущая версия Uninstall в формате "дд.мм.гг"
 
 	// Флаги MessageBox
 	MB_YESNO        = 0x00000004 // Кнопки "Да" и "Нет"

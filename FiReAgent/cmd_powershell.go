@@ -119,20 +119,32 @@ func processMCMessage(mqttSvc *MQTTService, message []byte) error {
 	// Форматирует время завершения выполнения команды
 	finishTime := time.Now().Format("02.01.06(15:04:05)")
 
-	// Пытается десериализовать ответ модуля в формате JSON
-	var moduleResp map[string]any
-	if err := json.Unmarshal(responseBytes, &moduleResp); err != nil {
-		// Если ответ не является JSON, он сохраняется как сырая строка
-		moduleResp = map[string]any{
-			"Raw": response,
+	// Определяет статус выполнения и формирует описание на основе ответа модуля
+	var answerStatus, description string
+	var moduleResp struct {
+		Output string `json:"Output"`
+	}
+	if err := json.Unmarshal(responseBytes, &moduleResp); err == nil {
+		// Модуль вернул структурированный JSON — команда выполнена
+		answerStatus = "success"
+		if moduleResp.Output != "" {
+			// Ограничивает только до 500 КБ, чтобы не превысить лимит MQTT-сообщения
+			description = truncateString(moduleResp.Output, 500*1024)
+		} else {
+			description = "Команда выполнена"
 		}
+	} else {
+		// Модуль вернул текст ошибки
+		answerStatus = "error"
+		description = truncateString(response, 500*1024)
 	}
 
-	// Формирует окончательный ответ, включая исходный `Date_Of_Creation`
+	// Формирует окончательный ответ с обратной связью о результате выполнения
 	answerMsg := map[string]any{
 		"Date_Of_Creation": received.DateOfCreation, // Сохраняет оригинальный идентификатор запроса
-		"Answer":           finishTime,
-		"ModuleResult":     moduleResp, // Включает структурированный или сырой вывод модуля
+		"Answer":           answerStatus,            // Статус: "success" или "error"
+		"Cmd_Execution":    finishTime,              // Время завершения выполнения
+		"Description":      description,             // Описание результата или ошибки
 	}
 
 	answerJSON, err := json.Marshal(answerMsg)
@@ -152,4 +164,13 @@ func processMCMessage(mqttSvc *MQTTService, message []byte) error {
 
 	// log.Printf("Ответ отправлен в топик %s: %s", topic, answerJSON)
 	return nil
+}
+
+// truncateString обрезает строку до указанного количества символов, чтобы ответ не превысил лимит MQTT-сообщения (1024 байта)
+func truncateString(s string, maxChars int) string {
+	runes := []rune(s)
+	if len(runes) <= maxChars {
+		return s
+	}
+	return string(runes[:maxChars]) + "...[обрезано]"
 }

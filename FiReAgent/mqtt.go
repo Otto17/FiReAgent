@@ -41,7 +41,6 @@ type MQTTService struct {
 
 // StartMQTTClient создаёт MQTT-соединение и возвращает объект MQTTService или ошибку
 func StartMQTTClient() (*MQTTService, error) {
-	ctx := context.Background()
 	tlsConfig, urlBroker, portMQTT, loginMQTT, passwordMQTT, mqttID, err := createTLSConfig()
 	if err != nil {
 		return nil, fmt.Errorf("ошибка при создании TLS-конфигурации: %v", err)
@@ -50,14 +49,24 @@ func StartMQTTClient() (*MQTTService, error) {
 	// Инициализирует объект сервиса, трекер и сохраняет mqttID
 	svc := &MQTTService{
 		mqttID:      mqttID,
-		ops:         NewOpTracker(), // Инициализация трекера
-		connectedAt: time.Now(),     // Фиксирует время старта сервиса (не обновляется при разрывах сети)
+		ops:         NewOpTracker(),
+		connectedAt: time.Now(), // Фиксирует время старта сервиса (не обновляется при разрывах сети)
 	}
 
+	// Создаёт и запускает MQTT-подключение
+	if err := svc.connectMQTT(tlsConfig, urlBroker, portMQTT, loginMQTT, passwordMQTT); err != nil {
+		return nil, err
+	}
+
+	return svc, nil
+}
+
+// connectMQTT создаёт и запускает MQTT-подключение с указанными параметрами
+func (svc *MQTTService) connectMQTT(tlsConfig *tls.Config, urlBroker, portMQTT, loginMQTT, passwordMQTT string) error {
 	// Использует TLS-соединение при парсинге URL брокера
 	brokerURL, err := url.Parse(fmt.Sprintf("tls://%s:%s", urlBroker, portMQTT))
 	if err != nil {
-		return nil, fmt.Errorf("ошибка парсинга URL: %v", err)
+		return fmt.Errorf("ошибка парсинга URL: %v", err)
 	}
 
 	cliCfg := autopaho.ClientConfig{
@@ -70,7 +79,7 @@ func StartMQTTClient() (*MQTTService, error) {
 		ConnectPassword:               []byte(passwordMQTT), // Пароль
 
 		ClientConfig: paho.ClientConfig{
-			ClientID: mqttID, // ID клиента
+			ClientID: svc.mqttID, // ID клиента
 
 			OnClientError: func(err error) {
 				log.Printf("Клиентская ошибка: %v", err)
@@ -81,7 +90,6 @@ func StartMQTTClient() (*MQTTService, error) {
 				func(pr paho.PublishReceived) (bool, error) {
 					// Не запускать новые задачи, если идёт остановка FiReAgent
 					if svc.ops.IsStopping() {
-						// log.Printf("Получено сообщение %s, но агент в процессе остановки — пропускаем", pr.Packet.Topic)
 						return true, nil
 					}
 
@@ -93,7 +101,6 @@ func StartMQTTClient() (*MQTTService, error) {
 					run := func(name string, fn func() error) {
 						done, ok := svc.ops.Start()
 						if !ok {
-							// log.Printf("Задача %s не запущена: агент в процессе остановки", name)
 							return
 						}
 
@@ -116,6 +123,9 @@ func StartMQTTClient() (*MQTTService, error) {
 					case fmt.Sprintf("Client/%s/Uninstaller", svc.mqttID):
 						// Обрабатывает команду самоудаления агента
 						run("Uninstaller", func() error { return processUninstallMessage(svc, payload) })
+					case fmt.Sprintf("Server/%s/UpdateMQTTAuth", svc.mqttID):
+						// Обрабатывает команду обновления MQTT-авторизации от сервера
+						run("UpdateMQTTAuth", func() error { return processUpdateMQTTAuth(svc, payload) })
 					}
 					return true, nil
 				},
@@ -169,14 +179,13 @@ func StartMQTTClient() (*MQTTService, error) {
 
 			// Выполняет подписку на топики, специфичные для этого mqttID
 			subscriptions := []paho.SubscribeOptions{
-				{Topic: fmt.Sprintf("Client/%s/ModuleCommand", svc.mqttID), QoS: 2}, // Модуль для работы с cmd и PowerShell
-				{Topic: fmt.Sprintf("Client/%s/ModuleQUIC", svc.mqttID), QoS: 2},    // Модуль для работы с QUIC
-				{Topic: fmt.Sprintf("Client/%s/Uninstaller", svc.mqttID), QoS: 2},   // Команда на самоудаление агента
+				{Topic: fmt.Sprintf("Client/%s/ModuleCommand", svc.mqttID), QoS: 2},  // Модуль для работы с cmd и PowerShell
+				{Topic: fmt.Sprintf("Client/%s/ModuleQUIC", svc.mqttID), QoS: 2},     // Модуль для работы с QUIC
+				{Topic: fmt.Sprintf("Client/%s/Uninstaller", svc.mqttID), QoS: 2},    // Команда на самоудаление агента
+				{Topic: fmt.Sprintf("Server/%s/UpdateMQTTAuth", svc.mqttID), QoS: 2}, // Обновление логина/пароля MQTT-авторизации от сервера
 			}
 			if _, err := cm.Subscribe(context.Background(), &paho.Subscribe{Subscriptions: subscriptions}); err != nil {
 				log.Printf("Ошибка подписки: %v", err)
-			} else {
-				// log.Println("Подписка выполнена на топики:", subscriptions)
 			}
 
 			// Отправляет локальный IP-адрес
@@ -206,13 +215,13 @@ func StartMQTTClient() (*MQTTService, error) {
 	}
 
 	// Создаёт ConnectionManager, который поддерживает соединение до отмены контекста
-	connMgr, err := autopaho.NewConnection(ctx, cliCfg)
+	connMgr, err := autopaho.NewConnection(context.Background(), cliCfg)
 	if err != nil {
-		log.Printf("Начальное подключение не удалось: %v", err)
+		return fmt.Errorf("ошибка создания MQTT-подключения: %v", err)
 	}
 	svc.client = connMgr
 
-	return svc, nil
+	return nil
 }
 
 // deleteMqttIDConfig удаляет файл "MqttID.conf" для сброса текущего ID клиента
@@ -379,6 +388,39 @@ func (svc *MQTTService) Stop() {
 			log.Println("Клиент MQTT отключен")
 		}
 	}
+}
+
+// Reconnect переподключается к MQTT-брокеру с обновлёнными учётными данными из auth.enc
+func (svc *MQTTService) Reconnect() error {
+	// Отключает текущее соединение перед переподключением
+	if svc.client != nil {
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+		defer cancel()
+		_ = svc.client.Disconnect(ctx)
+	}
+
+	// Получает обновлённые учётные данные через ModuleCrypto (читает обновлённый auth.enc)
+	tlsConfig, urlBroker, portMQTT, loginMQTT, passwordMQTT, mqttID, err := createTLSConfig()
+	if err != nil {
+		return fmt.Errorf("ошибка создания TLS-конфигурации: %v", err)
+	}
+
+	// Обновляет mqttID на случай изменений
+	svc.mqttID = mqttID
+
+	// Создаёт новое подключение с обновлёнными учётными данными
+	if err := svc.connectMQTT(tlsConfig, urlBroker, portMQTT, loginMQTT, passwordMQTT); err != nil {
+		return err
+	}
+
+	// Ожидает установления нового соединения
+	awaitCtx, awaitCancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer awaitCancel()
+	if err := svc.client.AwaitConnection(awaitCtx); err != nil {
+		return fmt.Errorf("таймаут ожидания нового подключения: %v", err)
+	}
+
+	return nil
 }
 
 // isAuthTxtIncomplete проверяет, является ли файл конфигурации auth.txt неполным

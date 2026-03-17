@@ -15,12 +15,13 @@ using Microsoft.Win32;
 // Статический импорт классов Crypto и MqttID (позволяет использовать все статические методы класса в текущем файле, без указания имени класса)
 using static ModuleCrypto.Crypto;
 using static ModuleCrypto.MqttID;
+using static ModuleCrypto.SystemInfo;
 
 namespace ModuleCrypto
 {
     internal class Program
     {
-        private const string CurrentVersion = "09.03.26"; // Текущая версия ModuleCrypto в формате "дд.мм.гг"
+        private const string CurrentVersion = "17.03.26"; // Текущая версия ModuleCrypto в формате "дд.мм.гг"
 
         internal static void Main(string[] args)
         {
@@ -486,22 +487,26 @@ namespace ModuleCrypto
                             // В режиме "full" передаёт все 8 значений (без QUIC-порта)
                             if (mode == "full")
                             {
-                                WriteData(writer, serverURL);       // URL
-                                WriteData(writer, portMQTT);        // TCP порт MQTT
-                                WriteData(writer, loginMQTT);       // Логин
-                                WriteData(writer, passwordMQTT);    // Пароль
-                                WriteData(writer, mqtt_id);         // ID для MQTT
-                                WriteData(writer, caCert);          // CA сертификат
-                                WriteData(writer, clientCert);      // Клиентский сертификат
-                                WriteData(writer, clientKey);       // Клиентский ключ
+                                WriteData(writer, serverURL);           // URL
+                                WriteData(writer, portMQTT);            // TCP порт MQTT
+                                WriteData(writer, loginMQTT);           // Логин
+                                WriteData(writer, passwordMQTT);        // Пароль
+                                WriteData(writer, mqtt_id);             // ID для MQTT
+                                WriteData(writer, caCert);              // CA сертификат
+                                WriteData(writer, clientCert);          // Клиентский сертификат
+                                WriteData(writer, clientKey);           // Клиентский ключ
+                                WriteData(writer, GetOutboundIP());     // Локальный IP-адрес
+                                WriteData(writer, GetWindowsVersion()); // Версия Windows
                             }
                             else // В режиме "half" возвращает только URL, порт QUIC и сертификаты
                             {
-                                WriteData(writer, serverURL);   // URL
-                                WriteData(writer, portQUIC);    // UDP порт QUIC (только в half)
-                                WriteData(writer, caCert);      // CA сертификат
-                                WriteData(writer, clientCert);  // Клиентский сертификат
-                                WriteData(writer, clientKey);   // Клиентский ключ
+                                WriteData(writer, serverURL);           // URL
+                                WriteData(writer, portQUIC);            // UDP порт QUIC (только в half)
+                                WriteData(writer, caCert);              // CA сертификат
+                                WriteData(writer, clientCert);          // Клиентский сертификат
+                                WriteData(writer, clientKey);           // Клиентский ключ
+                                WriteData(writer, GetOutboundIP());     // Локальный IP-адрес
+                                WriteData(writer, GetWindowsVersion()); // Версия Windows
                             }
                             writer.Flush(); // Немедленно отправляет данные
                         }
@@ -589,112 +594,110 @@ namespace ModuleCrypto
                 ));
 
                 // Создание двунаправленного именованного канала
-                using (var pipeServer = new NamedPipeServerStream(
+                using var pipeServer = new NamedPipeServerStream(
                     pipeName,
                     PipeDirection.InOut,
                     1,
                     PipeTransmissionMode.Byte,
                     PipeOptions.None,
                     0, 0,
-                    pipeSecurity))
+                    pipeSecurity);
+                // Ожидание подключения FiReAgent с таймаутом
+                var connectTask = System.Threading.Tasks.Task.Run(() => pipeServer.WaitForConnection());
+                if (!connectTask.Wait(TimeSpan.FromSeconds(10)))
                 {
-                    // Ожидание подключения FiReAgent с таймаутом
-                    var connectTask = System.Threading.Tasks.Task.Run(() => pipeServer.WaitForConnection());
-                    if (!connectTask.Wait(TimeSpan.FromSeconds(10)))
+                    Logging.WriteToLogFile("Таймаут ожидания подключения для update_auth.");
+                    return;
+                }
+
+                string responseJson;
+
+                try
+                {
+                    // Читает JSON с новыми учётными данными от FiReAgent
+                    string credentialsJson;
+                    using (var reader = new BinaryReader(pipeServer, System.Text.Encoding.UTF8, leaveOpen: true))
                     {
-                        Logging.WriteToLogFile("Таймаут ожидания подключения для update_auth.");
-                        return;
+                        credentialsJson = ReadData(reader);
                     }
 
-                    string responseJson;
-
-                    try
+                    // Парсит новые учётные данные
+                    if (!TryParseCredentialsJson(credentialsJson, out string newLogin, out string newPassword))
                     {
-                        // Читает JSON с новыми учётными данными от FiReAgent
-                        string credentialsJson;
-                        using (var reader = new BinaryReader(pipeServer, System.Text.Encoding.UTF8, leaveOpen: true))
-                        {
-                            credentialsJson = ReadData(reader);
-                        }
-
-                        // Парсит новые учётные данные
-                        if (!TryParseCredentialsJson(credentialsJson, out string newLogin, out string newPassword))
-                        {
-                            string errMsg = "Некорректный формат учётных данных";
-                            Logging.WriteToLogFile($"Ошибка обновления MQTT-авторизации: {errMsg}");
-                            responseJson = BuildUpdateAuthResponse("error", errMsg);
-                        }
-                        // Проверяет наличие зашифрованного конфига
-                        else if (!File.Exists(encryptedAuthFilePath) || !File.Exists(authAesKeyEnc))
-                        {
-                            string errMsg = "Зашифрованный конфиг auth.enc или auth_aeskey.enc не найден";
-                            Logging.WriteToLogFile($"Ошибка обновления MQTT-авторизации: {errMsg}");
-                            responseJson = BuildUpdateAuthResponse("error", errMsg);
-                        }
-                        // Проверяет наличие зашифрованного AES-ключа сертификатов (обязателен для работы после перезапуска)
-                        else if (!File.Exists(aesKeyEnc))
-                        {
-                            string errMsg = "Файл aeskey.enc отсутствует. Обновление auth.enc отменено";
-                            Logging.WriteToLogFile($"Ошибка обновления MQTT-авторизации: {errMsg}");
-                            responseJson = BuildUpdateAuthResponse("error", errMsg);
-                        }
-                        else
-                        {
-                            // Расшифровывает текущий конфиг для получения существующих значений
-                            byte[] aesKey;
-                            string authContent;
-                            try
-                            {
-                                aesKey = DecryptAesKey(authAesKeyEnc, cert);
-                                authContent = DecryptAuthFile(encryptedAuthFilePath, aesKey);
-                            }
-                            catch (Exception ex)
-                            {
-                                string errMsg = $"Ошибка расшифровки текущего конфига: {ex.Message}";
-                                Logging.WriteToLogFile($"Ошибка обновления MQTT-авторизации: {errMsg}");
-                                responseJson = BuildUpdateAuthResponse("error", errMsg);
-
-                                // Отправляет ответ и завершает
-                                using (var writer = new BinaryWriter(pipeServer, System.Text.Encoding.UTF8, leaveOpen: true))
-                                {
-                                    WriteData(writer, responseJson);
-                                    writer.Flush();
-                                }
-                                WaitPipeClose(pipeServer);
-                                return;
-                            }
-
-                            // Извлекает текущие параметры (ServerURL, PortMQTT, PortQUIC остаются прежними)
-                            ParseAuthContent(authContent, out string serverURL, out string portMQTT, out _, out _, out string portQUIC);
-
-                            // Формирует обновлённое содержимое конфига с новыми учётными данными
-                            string newContent = $"ServerURL={serverURL}\nPortMQTT={portMQTT}\nLoginMQTT={newLogin}\nPasswordMQTT={newPassword}\nPortQUIC={portQUIC}";
-
-                            // Генерирует новый AES-ключ и перешифровывает конфиг
-                            byte[] newAesKey = GenerateAesKey();
-                            EncryptAuthContent(newContent, encryptedAuthFilePath, newAesKey, authAesKeyEnc, cert);
-
-                            responseJson = BuildUpdateAuthResponse("success", null);
-                            Logging.WriteToLogFile("MQTT-авторизация успешно обновлена в auth.enc.");
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        string errMsg = $"Не удалось обновить auth.enc: {ex.Message}";
+                        string errMsg = "Некорректный формат учётных данных";
                         Logging.WriteToLogFile($"Ошибка обновления MQTT-авторизации: {errMsg}");
                         responseJson = BuildUpdateAuthResponse("error", errMsg);
                     }
-
-                    // Отправляет JSON-ответ обратно в FiReAgent
-                    using (var writer = new BinaryWriter(pipeServer, System.Text.Encoding.UTF8, leaveOpen: true))
+                    // Проверяет наличие зашифрованного конфига
+                    else if (!File.Exists(encryptedAuthFilePath) || !File.Exists(authAesKeyEnc))
                     {
-                        WriteData(writer, responseJson);
-                        writer.Flush();
+                        string errMsg = "Зашифрованный конфиг auth.enc или auth_aeskey.enc не найден";
+                        Logging.WriteToLogFile($"Ошибка обновления MQTT-авторизации: {errMsg}");
+                        responseJson = BuildUpdateAuthResponse("error", errMsg);
                     }
+                    // Проверяет наличие зашифрованного AES-ключа сертификатов (обязателен для работы после перезапуска)
+                    else if (!File.Exists(aesKeyEnc))
+                    {
+                        string errMsg = "Файл aeskey.enc отсутствует. Обновление auth.enc отменено";
+                        Logging.WriteToLogFile($"Ошибка обновления MQTT-авторизации: {errMsg}");
+                        responseJson = BuildUpdateAuthResponse("error", errMsg);
+                    }
+                    else
+                    {
+                        // Расшифровывает текущий конфиг для получения существующих значений
+                        byte[] aesKey;
+                        string authContent;
+                        try
+                        {
+                            aesKey = DecryptAesKey(authAesKeyEnc, cert);
+                            authContent = DecryptAuthFile(encryptedAuthFilePath, aesKey);
+                        }
+                        catch (Exception ex)
+                        {
+                            string errMsg = $"Ошибка расшифровки текущего конфига: {ex.Message}";
+                            Logging.WriteToLogFile($"Ошибка обновления MQTT-авторизации: {errMsg}");
+                            responseJson = BuildUpdateAuthResponse("error", errMsg);
 
-                    // Ожидает, пока клиент не прочитает ответ и закроет соединение
-                    WaitPipeClose(pipeServer);
+                            // Отправляет ответ и завершает
+                            using (var writer = new BinaryWriter(pipeServer, System.Text.Encoding.UTF8, leaveOpen: true))
+                            {
+                                WriteData(writer, responseJson);
+                                writer.Flush();
+                            }
+                            WaitPipeClose(pipeServer);
+                            return;
+                        }
+
+                        // Извлекает текущие параметры (ServerURL, PortMQTT, PortQUIC остаются прежними)
+                        ParseAuthContent(authContent, out string serverURL, out string portMQTT, out _, out _, out string portQUIC);
+
+                        // Формирует обновлённое содержимое конфига с новыми учётными данными
+                        string newContent = $"ServerURL={serverURL}\nPortMQTT={portMQTT}\nLoginMQTT={newLogin}\nPasswordMQTT={newPassword}\nPortQUIC={portQUIC}";
+
+                        // Генерирует новый AES-ключ и перешифровывает конфиг
+                        byte[] newAesKey = GenerateAesKey();
+                        EncryptAuthContent(newContent, encryptedAuthFilePath, newAesKey, authAesKeyEnc, cert);
+
+                        responseJson = BuildUpdateAuthResponse("success", null);
+                        Logging.WriteToLogFile("MQTT-авторизация успешно обновлена в auth.enc.");
+                    }
                 }
+                catch (Exception ex)
+                {
+                    string errMsg = $"Не удалось обновить auth.enc: {ex.Message}";
+                    Logging.WriteToLogFile($"Ошибка обновления MQTT-авторизации: {errMsg}");
+                    responseJson = BuildUpdateAuthResponse("error", errMsg);
+                }
+
+                // Отправляет JSON-ответ обратно в FiReAgent
+                using (var writer = new BinaryWriter(pipeServer, System.Text.Encoding.UTF8, leaveOpen: true))
+                {
+                    WriteData(writer, responseJson);
+                    writer.Flush();
+                }
+
+                // Ожидает, пока клиент не прочитает ответ и закроет соединение
+                WaitPipeClose(pipeServer);
             }
             catch (Exception ex)
             {

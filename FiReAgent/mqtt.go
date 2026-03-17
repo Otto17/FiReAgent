@@ -30,6 +30,8 @@ var authIncompleteLogOnce sync.Once
 type MQTTService struct {
 	client      *autopaho.ConnectionManager
 	mqttID      string
+	localIP     string        // Локальный IP-адрес
+	windowsVer  string        // Название ОС Windows
 	liteSender  *ReportSender // Ссылка на отправитель Lite
 	aidaSender  *ReportSender // Ссылка на отправитель Aida
 	reportLock  sync.Mutex    // Мьютекс для безопасного доступа к отправителям
@@ -41,7 +43,7 @@ type MQTTService struct {
 
 // StartMQTTClient создаёт MQTT-соединение и возвращает объект MQTTService или ошибку
 func StartMQTTClient() (*MQTTService, error) {
-	tlsConfig, urlBroker, portMQTT, loginMQTT, passwordMQTT, mqttID, err := createTLSConfig()
+	tlsConfig, urlBroker, portMQTT, loginMQTT, passwordMQTT, mqttID, localIP, windowsVer, err := createTLSConfig()
 	if err != nil {
 		return nil, fmt.Errorf("ошибка при создании TLS-конфигурации: %v", err)
 	}
@@ -49,6 +51,8 @@ func StartMQTTClient() (*MQTTService, error) {
 	// Инициализирует объект сервиса, трекер и сохраняет mqttID
 	svc := &MQTTService{
 		mqttID:      mqttID,
+		localIP:     localIP,
+		windowsVer:  windowsVer,
 		ops:         NewOpTracker(),
 		connectedAt: time.Now(), // Фиксирует время старта сервиса (не обновляется при разрывах сети)
 	}
@@ -188,11 +192,11 @@ func (svc *MQTTService) connectMQTT(tlsConfig *tls.Config, urlBroker, portMQTT, 
 				log.Printf("Ошибка подписки: %v", err)
 			}
 
-			// Отправляет локальный IP-адрес
+			// Отправляет локальный IP-адрес и название ОС Windows
 			if done, ok := svc.ops.Start(); ok {
 				go func() {
 					defer done()
-					sendLocalIP(cm)
+					sendSystemInfo(cm, svc.localIP, svc.windowsVer)
 				}()
 			}
 
@@ -267,27 +271,27 @@ func (svc *MQTTService) SetReportSenders(lite, aida *ReportSender) {
 }
 
 // createTLSConfig запрашивает расшифрованные данные у ModuleCrypto.exe через именованный канал
-func createTLSConfig() (*tls.Config, string, string, string, string, string, error) {
+func createTLSConfig() (*tls.Config, string, string, string, string, string, string, string, error) {
 	// Генерирует уникальное имя канала на основе GUID
 	pipeGUID := uuid.New().String()
 
 	// Получает BaseTimeHex (в HEX) для защиты от ручного запуска модуля
 	baseTimeHex, err := GetBaseTimeHex()
 	if err != nil {
-		return nil, "", "", "", "", "", fmt.Errorf("ошибка получения данных из реестра: %v", err)
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("ошибка получения данных из реестра: %v", err)
 	}
 
 	// Подключается к модулю ModuleCrypto.exe через именованный канал с аргументом "full"
 	conn, err := StartModuleAndConnect("ModuleCrypto.exe", pipeGUID, baseTimeHex, "full")
 	if err != nil {
-		return nil, "", "", "", "", "", err
+		return nil, "", "", "", "", "", "", "", err
 	}
 	defer conn.Close()
 
 	// Читает статус от ModuleCrypto (первое сообщение)
 	status, err := ReadPipeData(conn)
 	if err != nil {
-		return nil, "", "", "", "", "", fmt.Errorf("ошибка чтения статуса от ModuleCrypto: %v", err)
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("ошибка чтения статуса от ModuleCrypto: %v", err)
 	}
 
 	// Проверяет статус перед чтением данных
@@ -295,73 +299,83 @@ func createTLSConfig() (*tls.Config, string, string, string, string, string, err
 	case "OK":
 		// Продолжает чтение данных
 	case "CERT_NOT_FOUND":
-		return nil, "", "", "", "", "", fmt.Errorf("сертификат 'CryptoAgent' не найден. Установите CryptoAgent.pfx (Локальный компьютер\\Личное) и перезапустите FiReAgent")
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("сертификат 'CryptoAgent' не найден. Установите CryptoAgent.pfx (Локальный компьютер\\Личное) и перезапустите FiReAgent")
 	case "CERTS_MISSING":
-		return nil, "", "", "", "", "", fmt.Errorf("зашифрованные файлы сертификатов отсутствуют. Поместите PEM-файлы в папку 'cert' и перезапустите FiReAgent")
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("зашифрованные файлы сертификатов отсутствуют. Поместите PEM-файлы в папку 'cert' и перезапустите FiReAgent")
 	case "DECRYPT_ERROR":
-		return nil, "", "", "", "", "", fmt.Errorf("ошибка расшифровки данных. Проверьте целостность файлов в папках 'cert' и 'config'")
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("ошибка расшифровки данных. Проверьте целостность файлов в папках 'cert' и 'config'")
 	case "CONFIG_ERROR":
-		return nil, "", "", "", "", "", fmt.Errorf("ошибка конфигурации. Файлы повреждены и были сброшены. Заполните auth.txt и перезапустите FiReAgent")
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("ошибка конфигурации. Файлы повреждены и были сброшены. Заполните auth.txt и перезапустите FiReAgent")
 	default:
-		return nil, "", "", "", "", "", fmt.Errorf("ошибка от ModuleCrypto: %s", status)
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("ошибка от ModuleCrypto: %s", status)
 	}
 
 	// Читает данные из канала в бинарном формате
-	// Порядок данных в режиме "full": [ServerURL, PortMQTT, LoginMQTT, PasswordMQTT, mqttID, CaCert, ClientCert, ClientKey]
+	// Порядок данных в режиме "full": [ServerURL, PortMQTT, LoginMQTT, PasswordMQTT, mqttID, CaCert, ClientCert, ClientKey, LocalIP, WindowsVer]
 	urlBroker, err := ReadPipeData(conn)
 	if err != nil {
-		return nil, "", "", "", "", "", fmt.Errorf("ошибка чтения URL: %v", err)
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("ошибка чтения URL: %v", err)
 	}
 	portMQTT, err := ReadPipeData(conn)
 	if err != nil {
-		return nil, "", "", "", "", "", fmt.Errorf("ошибка чтения порта: %v", err)
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("ошибка чтения порта: %v", err)
 	}
 
 	loginMQTT, err := ReadPipeData(conn)
 	if err != nil {
-		return nil, "", "", "", "", "", fmt.Errorf("ошибка чтения логина: %v", err)
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("ошибка чтения логина: %v", err)
 	}
 	passwordMQTT, err := ReadPipeData(conn)
 	if err != nil {
-		return nil, "", "", "", "", "", fmt.Errorf("ошибка чтения пароля: %v", err)
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("ошибка чтения пароля: %v", err)
 	}
 
 	mqttID, err := ReadPipeData(conn)
 	if err != nil {
-		return nil, "", "", "", "", "", fmt.Errorf("ошибка чтения mqtt_id: %v", err)
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("ошибка чтения mqtt_id: %v", err)
 	}
 
 	ServerCaCert, err := ReadPipeData(conn)
 	if err != nil {
-		return nil, "", "", "", "", "", fmt.Errorf("ошибка чтения CA-сертификата: %v", err)
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("ошибка чтения CA-сертификата: %v", err)
 	}
 
 	clientCert, err := ReadPipeData(conn)
 	if err != nil {
-		return nil, "", "", "", "", "", fmt.Errorf("ошибка чтения клиентского сертификата: %v", err)
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("ошибка чтения клиентского сертификата: %v", err)
 	}
 
 	clientKey, err := ReadPipeData(conn)
 	if err != nil {
-		return nil, "", "", "", "", "", fmt.Errorf("ошибка чтения клиентского ключа: %v", err)
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("ошибка чтения клиентского ключа: %v", err)
+	}
+
+	localIP, err := ReadPipeData(conn)
+	if err != nil {
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("ошибка чтения локального IP: %v", err)
+	}
+
+	windowsVer, err := ReadPipeData(conn)
+	if err != nil {
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("ошибка чтения версии Windows: %v", err)
 	}
 
 	// Проверяет наличие пустых полей
 	if len(loginMQTT) == 0 || len(passwordMQTT) == 0 || len(ServerCaCert) == 0 || len(clientCert) == 0 || len(clientKey) == 0 {
 		// fmt.Println(string(loginMQTT), string(loginMQTT), string(ServerCaCert), string(clientCert), string(clientKey))
-		return nil, "", "", "", "", "", fmt.Errorf("получены пустые данные от модуля 'ModuleCrypto'")
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("получены пустые данные от модуля 'ModuleCrypto'")
 	}
 
 	// fmt.Println("Логин: ", loginMQTT, "Пароль: ", passwordMQTT, "CA серт: ", ServerCaCert, "Сертификат: ", clientCert, "Ключ серта: ", clientKey) // Для отладки
 
 	certPool := x509.NewCertPool()
 	if !certPool.AppendCertsFromPEM(ServerCaCert) {
-		return nil, "", "", "", "", "", fmt.Errorf("не удалось добавить корневой (CA) сертификат")
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("не удалось добавить корневой (CA) сертификат")
 	}
 
 	certificate, err := tls.X509KeyPair(clientCert, clientKey)
 	if err != nil {
-		return nil, "", "", "", "", "", fmt.Errorf("не удалось загрузить пару ключей: %v", err)
+		return nil, "", "", "", "", "", "", "", fmt.Errorf("не удалось загрузить пару ключей: %v", err)
 	}
 
 	// Создаёт TLS-конфигурацию
@@ -374,7 +388,7 @@ func createTLSConfig() (*tls.Config, string, string, string, string, string, err
 	// Очищает конфиденциальные данные после использования
 	defer clearSensitive(ServerCaCert, clientCert, clientKey)
 
-	return tlsConfig, string(urlBroker), string(portMQTT), string(loginMQTT), string(passwordMQTT), string(mqttID), nil
+	return tlsConfig, string(urlBroker), string(portMQTT), string(loginMQTT), string(passwordMQTT), string(mqttID), string(localIP), string(windowsVer), nil
 }
 
 // Stop завершает MQTT-соединение
@@ -400,13 +414,15 @@ func (svc *MQTTService) Reconnect() error {
 	}
 
 	// Получает обновлённые учётные данные через ModuleCrypto (читает обновлённый auth.enc)
-	tlsConfig, urlBroker, portMQTT, loginMQTT, passwordMQTT, mqttID, err := createTLSConfig()
+	tlsConfig, urlBroker, portMQTT, loginMQTT, passwordMQTT, mqttID, localIP, windowsVer, err := createTLSConfig()
 	if err != nil {
 		return fmt.Errorf("ошибка создания TLS-конфигурации: %v", err)
 	}
 
-	// Обновляет mqttID на случай изменений
+	// Обновляет mqttID и системные данные на случай изменений
 	svc.mqttID = mqttID
+	svc.localIP = localIP
+	svc.windowsVer = windowsVer
 
 	// Создаёт новое подключение с обновлёнными учётными данными
 	if err := svc.connectMQTT(tlsConfig, urlBroker, portMQTT, loginMQTT, passwordMQTT); err != nil {

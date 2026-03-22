@@ -25,7 +25,7 @@ import (
 )
 
 const (
-	CurrentVersion = "09.03.26" // Текущая версия ClientUpdater в формате "дд.мм.гг"
+	CurrentVersion = "22.03.26" // Текущая версия ClientUpdater в формате "дд.мм.гг"
 
 	exeName         = "FiReAgent.exe"                                                 // Главный исполняемый файл агента, который будет останавливаться (служба) пред обновлением и запускаться после
 	zipAssetPattern = `^FiReAgent-([0-9]{2}\.[0-9]{2}\.[0-9]{2})-windows-amd64\.zip$` // Шаблон имени ZIP-ассета релиза "FiReAgent-дд.мм.гг-windows-amd64.zip"
@@ -185,12 +185,13 @@ func run(conf UpdaterConf) error {
 	if err != nil || len(updates) == 0 {
 		// Если список пуст или ошибка - просто выходит, обновлений нет
 		fmt.Println("Обновлений нет.")
+		generateVersionCache() // Сбор и сохранение кэша версий модулей
 		return nil
 	}
 
 	// Переключение на файловое логирование
 	ClientUpdaterLogging()
-	defer LogBlankLines(2)
+	defer LogBlankLines(1)
 
 	log.Printf("Локальная версия: %s. Найдено обновлений: %d", localVer, len(updates))
 
@@ -272,6 +273,10 @@ func run(conf UpdaterConf) error {
 	}
 
 	fmt.Println("Все обновления выполнены успешно.")
+
+	// Сбор и сохранение кэша версий модулей (перед запуском FiReAgent)
+	generateVersionCache()
+
 	return nil // Сработает defer, запустив FiReAgent и удалит tmp
 }
 

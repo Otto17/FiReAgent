@@ -4,11 +4,6 @@
 package main
 
 import (
-	"log"
-	"os"
-	"os/exec"
-	"path/filepath"
-	"syscall"
 	"time"
 )
 
@@ -84,40 +79,20 @@ func waitUntilIdleOrStopped(mqttSvc *MQTTService, stopCh <-chan struct{}) bool {
 	}
 }
 
-// runClientUpdaterOnce запускает модуль утилиты обновления "ClientUpdater.exe" и ждёт его завершения
+// runClientUpdaterOnce запускает модуль утилиты обновления, ожидает его завершения и отправляет кэш версий на сервер
 func runClientUpdaterOnce(mqttSvc *MQTTService) {
 	// Не запускается в процессе остановки службы
 	if mqttSvc != nil && mqttSvc.ops.IsStopping() {
 		return
 	}
 
-	// Определяет путь к текущему исполняемому файлу
-	exePath, err := os.Executable()
-	if err != nil {
-		log.Printf("Планировщик обновлений: не удалось определить путь к исполняемому файлу: %v", err)
+	// Защита от повторного запуска (общая с принудительной проверкой от сервера)
+	if !tryAcquireUpdateCheck() {
 		return
 	}
-	updaterPath := filepath.Join(filepath.Dir(exePath), "ClientUpdater.exe")
+	defer releaseUpdateCheck()
 
-	if _, err := os.Stat(updaterPath); err != nil {
-		log.Printf("Планировщик обновлений: %s не найден: %v", updaterPath, err)
-		return
-	}
-
-	// Создаёт команду для запуска утилиты обновления
-	cmd := exec.Command(updaterPath)
-
-	// Настраивает процесс для автономной работы, отвязывая его от родительского процесса SCM
-	cmd.SysProcAttr = &syscall.SysProcAttr{
-		HideWindow:    true,
-		CreationFlags: createBreakawayFromJob | createNewProcessGroup,
-	}
-
-	if err := cmd.Start(); err != nil {
-		log.Printf("Планировщик обновлений: не удалось запустить ClientUpdater: %v", err)
-		return
-	}
-
-	// Запускает updater в фоновом режиме, чтобы избежать блокировки родительского процесса
-	// log.Printf("Планировщик обновлений: ClientUpdater запущен (PID %d)", cmd.Process.Pid)
+	// Запускает ClientUpdater синхронно и отправляет кэш версий на сервер по окончанию
+	runClientUpdaterSync(mqttSvc)
+	sendVersionCache(mqttSvc)
 }

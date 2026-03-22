@@ -130,7 +130,11 @@ func (svc *MQTTService) connectMQTT(tlsConfig *tls.Config, urlBroker, portMQTT, 
 					case fmt.Sprintf("Server/%s/UpdateMQTTAuth", svc.mqttID):
 						// Обрабатывает команду обновления MQTT-авторизации от сервера
 						run("UpdateMQTTAuth", func() error { return processUpdateMQTTAuth(svc, payload) })
+					case fmt.Sprintf("Server/%s/CheckUpdateAgent", svc.mqttID):
+						// Обрабатывает запрос принудительной проверки обновлений от сервера
+						run("CheckUpdateAgent", func() error { return processCheckUpdateMessage(svc, payload) })
 					}
+
 					return true, nil
 				},
 			},
@@ -183,10 +187,11 @@ func (svc *MQTTService) connectMQTT(tlsConfig *tls.Config, urlBroker, portMQTT, 
 
 			// Выполняет подписку на топики, специфичные для этого mqttID
 			subscriptions := []paho.SubscribeOptions{
-				{Topic: fmt.Sprintf("Client/%s/ModuleCommand", svc.mqttID), QoS: 2},  // Модуль для работы с cmd и PowerShell
-				{Topic: fmt.Sprintf("Client/%s/ModuleQUIC", svc.mqttID), QoS: 2},     // Модуль для работы с QUIC
-				{Topic: fmt.Sprintf("Client/%s/Uninstaller", svc.mqttID), QoS: 2},    // Команда на самоудаление агента
-				{Topic: fmt.Sprintf("Server/%s/UpdateMQTTAuth", svc.mqttID), QoS: 2}, // Обновление логина/пароля MQTT-авторизации от сервера
+				{Topic: fmt.Sprintf("Client/%s/ModuleCommand", svc.mqttID), QoS: 2},    // Модуль для работы с cmd и PowerShell
+				{Topic: fmt.Sprintf("Client/%s/ModuleQUIC", svc.mqttID), QoS: 2},       // Модуль для работы с QUIC
+				{Topic: fmt.Sprintf("Client/%s/Uninstaller", svc.mqttID), QoS: 2},      // Команда на самоудаление агента
+				{Topic: fmt.Sprintf("Server/%s/UpdateMQTTAuth", svc.mqttID), QoS: 2},   // Обновление логина/пароля MQTT-авторизации от сервера
+				{Topic: fmt.Sprintf("Server/%s/CheckUpdateAgent", svc.mqttID), QoS: 2}, // Принудительная проверка обновлений FiReAgent от сервера
 			}
 			if _, err := cm.Subscribe(context.Background(), &paho.Subscribe{Subscriptions: subscriptions}); err != nil {
 				log.Printf("Ошибка подписки: %v", err)

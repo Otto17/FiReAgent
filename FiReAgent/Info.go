@@ -288,13 +288,17 @@ func (rs *ReportSender) sendFileChunks(file *os.File) error {
 		// hash := fmt.Sprintf("%x", md5.Sum(payload[34:]))
 		// log.Printf("Чанк %d хеш: %s", chunkNum, hash)
 
-		if _, err := rs.MQTTService.client.Publish(context.Background(), &paho.Publish{
+		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+
+		if _, err := rs.MQTTService.client.Publish(ctx, &paho.Publish{
 			QoS:     2,
 			Topic:   rs.Topic,
 			Payload: payload,
 		}); err != nil {
+			cancel()
 			return fmt.Errorf("ошибка отправки чанка %d: %v", chunkNum, err)
 		}
+		cancel()
 
 		chunkNum++
 	}

@@ -7,6 +7,7 @@ import (
 	"context"
 	"encoding/json"
 	"log"
+	"time"
 
 	"github.com/eclipse/paho.golang/autopaho"
 	"github.com/eclipse/paho.golang/paho"
@@ -31,8 +32,11 @@ func sendSystemInfo(cm *autopaho.ConnectionManager, localIP, windowsVer string) 
 		return
 	}
 
-	// Отправляет сообщение в топик
-	if _, err := cm.Publish(context.Background(), &paho.Publish{
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	// Отправляет сообщение в топик (с таймаутом)
+	if _, err := cm.Publish(ctx, &paho.Publish{
 		QoS:     2,
 		Topic:   "Data/DB",
 		Payload: msg,

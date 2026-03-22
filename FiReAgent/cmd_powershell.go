@@ -154,7 +154,10 @@ func processMCMessage(mqttSvc *MQTTService, message []byte) error {
 
 	// Публикует ответ обратно на сервер с гарантией доставки (QoS 2)
 	topic := fmt.Sprintf("Client/%s/ModuleCommand/Answer", mqttSvc.mqttID)
-	if _, err := mqttSvc.client.Publish(context.Background(), &paho.Publish{
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	if _, err := mqttSvc.client.Publish(ctx, &paho.Publish{
 		Topic:   topic,
 		Payload: answerJSON,
 		QoS:     2,

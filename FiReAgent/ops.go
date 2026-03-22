@@ -60,6 +60,13 @@ func (o *OpTracker) HasActive() bool {
 	return o.active > 0
 }
 
+// ActiveCount возвращает количество активных операций
+func (o *OpTracker) ActiveCount() int {
+	o.mu.Lock()
+	defer o.mu.Unlock()
+	return o.active
+}
+
 // RequestStop запрещает новые операции и закрывает stopCh после завершения всех активных
 func (o *OpTracker) RequestStop() <-chan struct{} {
 	o.mu.Lock()

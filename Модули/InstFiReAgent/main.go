@@ -18,7 +18,7 @@ import (
 const (
 	// Данные для "Удаление или изменение программы" (Установленные приложения)
 	publisher      = "Otto"     // Автор
-	CurrentVersion = "22.03.26" // Текущая версия InstFiReAgent в формате "дд.мм.гг"
+	CurrentVersion = "28.08.26" // Текущая версия InstFiReAgent в формате "дд.мм.гг"
 )
 
 func main() {

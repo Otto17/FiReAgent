@@ -25,7 +25,7 @@ import (
 //go:embed openssl/*
 var embeddedFS embed.FS // EmbeddedFS содержит встроенные ресурсы папки "openssl"
 
-const CurrentVersion = "09.03.26" // Текущая версия GenCryAgent в формате "дд.мм.гг"
+const CurrentVersion = "28.08.26" // Текущая версия GenCryAgent в формате "дд.мм.гг"
 
 func main() {
 	// Отображает версию GenCryAgent

@@ -29,5 +29,5 @@ using System.Runtime.InteropServices;
 //      Номер сборки
 //      Номер редакции
 //
-[assembly: AssemblyVersion("22.03.26")]
-[assembly: AssemblyFileVersion("22.03.26")]
+[assembly: AssemblyVersion("28.08.26")]
+[assembly: AssemblyFileVersion("28.08.26")]

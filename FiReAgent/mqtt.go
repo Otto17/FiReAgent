@@ -32,6 +32,7 @@ type MQTTService struct {
 	mqttID      string
 	localIP     string        // Локальный IP-адрес
 	windowsVer  string        // Название ОС Windows
+	sysInfoLock sync.RWMutex  // Мьютекс для безопасного доступа к localIP и windowsVer
 	liteSender  *ReportSender // Ссылка на отправитель Lite
 	aidaSender  *ReportSender // Ссылка на отправитель Aida
 	reportLock  sync.Mutex    // Мьютекс для безопасного доступа к отправителям
@@ -197,11 +198,21 @@ func (svc *MQTTService) connectMQTT(tlsConfig *tls.Config, urlBroker, portMQTT, 
 				log.Printf("Ошибка подписки: %v", err)
 			}
 
-			// Отправляет локальный IP-адрес и название ОС Windows
+			// Отправляет локальный IP-адрес и название ОС Windows. Перед отправкой заново запрашивает актуальные данные у ModuleCrypto (лёгкий режим "sysinfo"),
+			// чтобы после разрыва связи и восстановления соединения учитывалось возможное изменение серого IP-адреса ПК или внешнего (белого) IP-адреса от провайдера
 			if done, ok := svc.ops.Start(); ok {
 				go func() {
 					defer done()
-					sendSystemInfo(cm, svc.localIP, svc.windowsVer)
+
+					localIP, windowsVer, err := getSystemInfoFromModule()
+					if err != nil {
+						log.Printf("Не удалось обновить системную информацию (IP/Windows), отправлены предыдущие значения: %v", err)
+						localIP, windowsVer = svc.getSystemInfo()
+					} else {
+						svc.setSystemInfo(localIP, windowsVer)
+					}
+
+					sendSystemInfo(cm, localIP, windowsVer)
 				}()
 			}
 
@@ -265,6 +276,21 @@ func (svc *MQTTService) IsConnected() bool {
 	svc.connLock.RLock()
 	defer svc.connLock.RUnlock()
 	return svc.isConnected
+}
+
+// setSystemInfo безопасно обновляет сохранённые значения локального IP-адреса и версии Windows
+func (svc *MQTTService) setSystemInfo(ip, windowsVer string) {
+	svc.sysInfoLock.Lock()
+	defer svc.sysInfoLock.Unlock()
+	svc.localIP = ip
+	svc.windowsVer = windowsVer
+}
+
+// getSystemInfo безопасно возвращает сохранённые значения локального IP-адреса и версии Windows
+func (svc *MQTTService) getSystemInfo() (string, string) {
+	svc.sysInfoLock.RLock()
+	defer svc.sysInfoLock.RUnlock()
+	return svc.localIP, svc.windowsVer
 }
 
 // SetReportSenders устанавливает отправители отчетов
@@ -426,8 +452,7 @@ func (svc *MQTTService) Reconnect() error {
 
 	// Обновляет mqttID и системные данные на случай изменений
 	svc.mqttID = mqttID
-	svc.localIP = localIP
-	svc.windowsVer = windowsVer
+	svc.setSystemInfo(localIP, windowsVer)
 
 	// Создаёт новое подключение с обновлёнными учётными данными
 	if err := svc.connectMQTT(tlsConfig, urlBroker, portMQTT, loginMQTT, passwordMQTT); err != nil {

@@ -21,7 +21,7 @@ namespace ModuleCrypto
 {
     internal class Program
     {
-        private const string CurrentVersion = "17.03.26"; // Текущая версия ModuleCrypto в формате "дд.мм.гг"
+        private const string CurrentVersion = "28.08.26"; // Текущая версия ModuleCrypto в формате "дд.мм.гг"
 
         internal static void Main(string[] args)
         {
@@ -63,7 +63,7 @@ namespace ModuleCrypto
 
                 // Проверка второго аргумента (режим работы "full" - все данные или "half" - только URL и сертификаты)
                 string mode = args[1].Trim().ToLower();
-                if (mode != "full" && mode != "half" && mode != "update_auth")
+                if (mode != "full" && mode != "half" && mode != "update_auth" && mode != "sysinfo")
                 {
                     Console.WriteLine("Неверный режим работы.");
                     Logging.WriteToLogFile("Неверный режим работы.");
@@ -80,6 +80,20 @@ namespace ModuleCrypto
                         pipeName = arg.Substring("--pipename=".Length);
                         break;
                     }
+                }
+
+                // Режим "sysinfo": лёгкая проверка без обращения к сертификатам и авторизации для повторного определения IP-адреса при разрыве и восстановлении соединения
+                if (mode == "sysinfo")
+                {
+                    if (pipeMode)
+                    {
+                        HandleSysInfoMode(pipeName);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Режим 'sysinfo' работает только через именованный канал (--pipe).");
+                    }
+                    return;
                 }
 
                 // Определение путей к конфигурационным файлам
@@ -576,6 +590,50 @@ namespace ModuleCrypto
             {
                 Console.WriteLine("Необходимые PEM файлы в папке 'cert' отсутствуют.");
                 Logging.WriteToLogFile("Необходимые файлы в папке 'config' отсутствуют.");
+            }
+        }
+
+        // HandleSysInfoMode отправляет только локальный IP-адрес и версию Windows через именованный канал, без расшифровки сертификатов и учётных данных
+        private static void HandleSysInfoMode(string pipeName)
+        {
+            try
+            {
+                var pipeSecurity = new PipeSecurity();
+                var identity = WindowsIdentity.GetCurrent();
+                pipeSecurity.AddAccessRule(new PipeAccessRule(
+                identity.User,
+                PipeAccessRights.ReadWrite,
+                AccessControlType.Allow
+                ));
+
+                using var pipeServer = new NamedPipeServerStream(
+                pipeName,
+                PipeDirection.InOut,
+                1,
+                PipeTransmissionMode.Byte,
+                PipeOptions.None,
+                0, 0,
+                pipeSecurity);
+
+                var connectTask = System.Threading.Tasks.Task.Run(() => pipeServer.WaitForConnection());
+                if (!connectTask.Wait(TimeSpan.FromSeconds(10)))
+                {
+                    return;
+                }
+
+                using (var writer = new BinaryWriter(pipeServer, System.Text.Encoding.UTF8, leaveOpen: true))
+                {
+                    WriteData(writer, "OK");
+                    WriteData(writer, GetOutboundIP());     // Локальный (серый) IP-адрес, с повторными попытками при неудаче
+                    WriteData(writer, GetWindowsVersion()); // Версия Windows
+                    writer.Flush();
+                }
+
+                WaitPipeClose(pipeServer);
+            }
+            catch (Exception ex)
+            {
+                Logging.WriteToLogFile($"Ошибка в HandleSysInfoMode: {ex.Message}");
             }
         }
 

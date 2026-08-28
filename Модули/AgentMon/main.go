@@ -11,7 +11,7 @@ import (
 	"golang.org/x/sys/windows/svc"
 )
 
-const CurrentVersion = "09.03.26" // Текущая версия AgentMon в формате "дд.мм.гг"
+const CurrentVersion = "28.08.26" // Текущая версия AgentMon в формате "дд.мм.гг"
 
 func main() {
 	if len(os.Args) > 1 {

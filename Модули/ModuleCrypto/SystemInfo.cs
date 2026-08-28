@@ -3,6 +3,7 @@
 
 using System;
 using System.Net;
+using System.Threading;
 using System.Net.Sockets;
 using System.Runtime.InteropServices;
 
@@ -53,19 +54,46 @@ namespace ModuleCrypto
             return "?"; // Неизвестная ОС Windows
         }
 
-        // GetOutboundIP получает исходящий IP-адрес, используемый для выхода в интернет
+        // GetOutboundIP получает исходящий IP-адрес, используемый для выхода в интернет (до 3-х попыток при неудачи)
         internal static string GetOutboundIP()
+        {
+            const int maxAttempts = 3;  // Кол-во попыток
+            const int delayMs = 5000;   // Ожидание в мс
+
+            for (int attempt = 1; attempt <= maxAttempts; attempt++)
+            {
+                string ip = TryGetOutboundIPOnce();
+                if (ip != null)
+                {
+                    return ip; // Успех — сразу возвращает результат без дальнейших попыток
+                }
+
+                Logging.WriteToLogFile($"Попытка {attempt} из {maxAttempts} определения IP-адреса не удалась.");
+
+                // Не ждёт после последней неудачной попытки
+                if (attempt < maxAttempts)
+                {
+                    Thread.Sleep(delayMs);
+                }
+            }
+
+            return "Не определён!";
+        }
+
+        // TryGetOutboundIPOnce выполняет одну попытку определения исходящего IP-адреса
+        private static string TryGetOutboundIPOnce()
         {
             try
             {
                 using var socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
                 socket.Connect("77.88.8.8", 443);
                 var endPoint = socket.LocalEndPoint as IPEndPoint;
-                return endPoint?.Address.ToString() ?? "Не определён!";
+                return endPoint?.Address.ToString();
             }
             catch
             {
-                return "Не определён!";
+                // Возвращает null при неудаче (вместо строки-заглушки), чтобы вызывающий код мог решить, повторять ли попытку
+                return null;
             }
         }
     }

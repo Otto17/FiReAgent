@@ -51,15 +51,20 @@ func main() {
 		fail("Не удалось создать временную папку: %v", err)
 		return
 	}
-	defer os.RemoveAll(tmpDir)
+	defer cleanupDir(tmpDir)
 
 	// Распаковывает встроенные файлы OpenSSL
 	files := []string{
-		"openssl.exe",
-		"openssl.cnf",
-		"libssl-3-x64.dll",
-		"libcrypto-3-x64.dll",
+		"authors.txt",
 		"legacy.dll",
+		"libssl-3-x64.dll",
+		"libssl-4-x64.dll",
+		"libcrypto-3-x64.dll",
+		"libcrypto-4-x64.dll",
+		"license.txt",
+		"openssl.cnf",
+		"openssl.exe",
+		"VCRUNTIME140.dll",
 	}
 	for _, name := range files {
 		if err := extractOpenssl("openssl/"+name, filepath.Join(tmpDir, name)); err != nil {
@@ -128,6 +133,10 @@ func runOpenSSL(workingDir string, args ...string) error {
 	cmdPath := filepath.Join(workingDir, "openssl.exe")
 	cmd := exec.Command(cmdPath, args...)
 	cmd.Dir = workingDir
+
+	currentPath := os.Getenv("PATH")
+	cmd.Env = append(os.Environ(), "PATH="+workingDir+";"+currentPath)
+
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 	return cmd.Run()
@@ -195,4 +204,20 @@ func toLower(s string) string {
 		}
 	}
 	return string(b)
+}
+
+// cleanupDir удаляет все файлы в папке по одному, затем саму папку
+func cleanupDir(dir string) {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return
+	}
+	for _, entry := range entries {
+		path := filepath.Join(dir, entry.Name())
+		// Сбрасывает read-only атрибут перед удалением
+		_ = os.Chmod(path, 0666)
+		_ = os.Remove(path)
+	}
+	// Удаляет саму папку
+	_ = os.Remove(dir)
 }

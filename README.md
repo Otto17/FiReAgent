@@ -221,6 +221,7 @@ PortQUIC=4242
   * 📄 ModuleCommand.txt
   * 📄 ModuleInfo.txt
   * 📄 ModuleQUIC.txt
+  * 📄 ModuleRDP.txt
 
 * 📁 **Reports**
 

@@ -1,0 +1,3137 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>BlackSharp.Hardware.Abstractions</name>
+    </assembly>
+    <members>
+        <member name="T:BlackSharp.Hardware.Abstractions.Decoding.IntelCometLakeClockStatus">
+            <summary>
+            Decodes the memory clock fields of the Intel Comet Lake host bridge.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Decoding.IntelCometLakeClockStatus.RegisterOffset">
+            <summary>
+            Specifies the clock status register's byte offset within MCHBAR.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Decoding.IntelCometLakeClockStatus.TransfersPerClock">
+            <summary>
+            Specifies the number of DDR transfers per physical memory clock cycle.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Decoding.IntelCometLakeClockStatus.QclkRatioMask">
+            <summary>
+            Selects the seven bits containing the DDR transfer ratio.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Decoding.IntelCometLakeClockStatus.Qclk100MHzReferenceBit">
+            <summary>
+            Selects the reference bit that indicates 100 MHz when set.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Decoding.IntelCometLakeClockStatus.Reference100MHz">
+            <summary>
+            Stores the 100 MHz reference frequency in hertz.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Decoding.IntelCometLakeClockStatus.Reference133MHz">
+            <summary>
+            Stores the 133⅓ MHz reference frequency in hertz.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Decoding.IntelCometLakeClockStatus.TryDecodeMemoryClockRatio(System.UInt32,System.Double@,System.Double@)">
+            <summary>
+            Converts the QCLK transfer ratio to the physical DDR clock ratio and reads its reference frequency.
+            </summary>
+            <param name="clockStatus">The 32-bit Comet Lake clock status register.</param>
+            <param name="memoryClockRatio">Receives the physical clock ratio, or zero for an invalid register value.</param>
+            <param name="referenceClockHz">Receives the reference frequency in hertz, or zero for an invalid register value.</param>
+            <returns><see langword="true"/> when the transfer ratio is between 1 and 126.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Decoding.RaplEnergyCounter">
+            <summary>
+            Decodes the energy scale in a RAPL unit register.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Decoding.RaplEnergyCounter.DecodeEnergyUnit(System.UInt64)">
+            <summary>
+            Converts the energy exponent into joules represented by one counter unit.
+            </summary>
+            <param name="unitRegister">The raw RAPL unit register.</param>
+            <returns>The energy scale in joules per counter unit.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Enums.ControlType">
+            <summary>
+            Defines the supported control type values.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.ControlType.Unknown">
+            <summary>
+            Indicates that the control type value could not be determined.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.ControlType.Brightness">
+            <summary>
+            Identifies the brightness control type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.ControlType.Clock">
+            <summary>
+            Identifies the clock control type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.ControlType.Fan">
+            <summary>
+            Identifies the fan control type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.ControlType.PowerLimit">
+            <summary>
+            Identifies the power limit control type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.ControlType.Pump">
+            <summary>
+            Identifies the pump control type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.ControlType.TemperatureTarget">
+            <summary>
+            Identifies the temperature target control type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.ControlType.Voltage">
+            <summary>
+            Identifies the voltage control type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.ControlType.Other">
+            <summary>
+            Identifies the other control type option.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Enums.FanControlMode">
+            <summary>
+            Defines the supported fan control mode values.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.FanControlMode.Unknown">
+            <summary>
+            Indicates that the fan control mode value could not be determined.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.FanControlMode.Automatic">
+            <summary>
+            Identifies the automatic fan control mode option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.FanControlMode.Curve">
+            <summary>
+            Identifies the curve fan control mode option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.FanControlMode.ManualDuty">
+            <summary>
+            Identifies the manual duty fan control mode option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.FanControlMode.Off">
+            <summary>
+            Identifies the off fan control mode option.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind">
+            <summary>
+            Defines the supported hardware information kind values.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind.Unknown">
+            <summary>
+            Indicates that the hardware information kind value could not be determined.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind.Boolean">
+            <summary>
+            Identifies the boolean hardware information kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind.Bytes">
+            <summary>
+            Identifies the bytes hardware information kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind.DateTime">
+            <summary>
+            Identifies the date time hardware information kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind.Enumeration">
+            <summary>
+            Identifies the enumeration hardware information kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind.Flags">
+            <summary>
+            Identifies the flags hardware information kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind.Handle">
+            <summary>
+            Identifies the handle hardware information kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind.Identifier">
+            <summary>
+            Identifies the identifier hardware information kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind.Integer">
+            <summary>
+            Identifies the integer hardware information kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind.List">
+            <summary>
+            Identifies the list hardware information kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind.Number">
+            <summary>
+            Identifies the number hardware information kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind.Text">
+            <summary>
+            Identifies the text hardware information kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind.Version">
+            <summary>
+            Identifies the version hardware information kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind.Other">
+            <summary>
+            Identifies the other hardware information kind option.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Enums.HardwareStateKind">
+            <summary>
+            Defines the supported hardware state kind values.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareStateKind.Unknown">
+            <summary>
+            Indicates that the hardware state kind value could not be determined.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareStateKind.Boolean">
+            <summary>
+            Identifies the boolean hardware state kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareStateKind.Enumeration">
+            <summary>
+            Identifies the enumeration hardware state kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareStateKind.Identifier">
+            <summary>
+            Identifies the identifier hardware state kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareStateKind.Integer">
+            <summary>
+            Identifies the integer hardware state kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareStateKind.List">
+            <summary>
+            Identifies the list hardware state kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareStateKind.Number">
+            <summary>
+            Identifies the number hardware state kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareStateKind.Text">
+            <summary>
+            Identifies the text hardware state kind option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareStateKind.Other">
+            <summary>
+            Identifies the other hardware state kind option.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Enums.HardwareType">
+            <summary>
+            Defines the supported hardware type values.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.Unknown">
+            <summary>
+            Indicates that the hardware type value could not be determined.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.ACPI">
+            <summary>
+            Identifies ACPI thermal-zone hardware.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.AuxiliaryController">
+            <summary>
+            Identifies the auxiliary controller hardware type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.Battery">
+            <summary>
+            Identifies the battery hardware type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.Chipset">
+            <summary>
+            Identifies independent chipset telemetry.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.Cooling">
+            <summary>
+            Identifies the cooling hardware type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.CPU">
+            <summary>
+            Identifies the CPU hardware type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.Display">
+            <summary>
+            Identifies the display hardware type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.EmbeddedController">
+            <summary>
+            Identifies the embedded controller hardware type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.Firmware">
+            <summary>
+            Identifies the firmware hardware type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.GPU">
+            <summary>
+            Identifies the GPU hardware type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.Memory">
+            <summary>
+            Identifies the memory hardware type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.Network">
+            <summary>
+            Identifies the network hardware type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.PowerMonitor">
+            <summary>
+            Identifies the power monitor hardware type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.PSU">
+            <summary>
+            Identifies the PSU hardware type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.Storage">
+            <summary>
+            Identifies the storage hardware type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.SuperIO">
+            <summary>
+            Identifies the super I/O hardware type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.UPS">
+            <summary>
+            Identifies an uninterruptible power supply.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.HardwareType.Other">
+            <summary>
+            Identifies the other hardware type option.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Enums.SensorType">
+            <summary>
+            Defines the supported sensor type values.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Unknown">
+            <summary>
+            Indicates that the sensor type value could not be determined.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Capacity">
+            <summary>
+            Identifies the capacity sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Clock">
+            <summary>
+            Identifies the clock sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Current">
+            <summary>
+            Identifies the current sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Data">
+            <summary>
+            Identifies the data sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Energy">
+            <summary>
+            Identifies the energy sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Fan">
+            <summary>
+            Identifies the fan sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Flow">
+            <summary>
+            Identifies the flow sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Humidity">
+            <summary>
+            Identifies the humidity sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Level">
+            <summary>
+            Identifies the level sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Load">
+            <summary>
+            Identifies the load sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Noise">
+            <summary>
+            Identifies the noise sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Power">
+            <summary>
+            Identifies the power sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Pressure">
+            <summary>
+            Identifies the pressure sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Temperature">
+            <summary>
+            Identifies the temperature sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Throughput">
+            <summary>
+            Identifies the throughput sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Time">
+            <summary>
+            Identifies the time sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Voltage">
+            <summary>
+            Identifies the voltage sensor type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Enums.SensorType.Other">
+            <summary>
+            Identifies the other sensor type option.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Events.HardwareChangedEventArgs`1">
+            <summary>
+            Provides data for hardware changed notifications.
+            </summary>
+            <typeparam name="THardware">The hardware type.</typeparam>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Events.HardwareChangedEventArgs`1.#ctor(`0,BlackSharp.Hardware.Abstractions.Events.HardwareChangeType)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Abstractions.Events.HardwareChangedEventArgs`1"/> class.
+            </summary>
+            <param name="hardware">The hardware used by the operation.</param>
+            <param name="changeType">The change type used by the operation.</param>
+            <exception cref="T:System.ArgumentNullException">
+            Thrown when <paramref name="hardware"/> is <see langword="null"/>.
+            </exception>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Events.HardwareChangedEventArgs`1.ChangeType">
+            <summary>
+            Gets the change type.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Events.HardwareChangedEventArgs`1.Hardware">
+            <summary>
+            Gets the hardware.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Events.HardwareChangeType">
+            <summary>
+            Defines the supported hardware change type values.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Events.HardwareChangeType.Added">
+            <summary>
+            Identifies the added hardware change type option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Events.HardwareChangeType.Removed">
+            <summary>
+            Identifies the removed hardware change type option.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.HardwareControlID">
+            <summary>
+            Creates stable control IDs from centrally defined category prefixes.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareControlID.ControlPrefix">
+            <summary>
+            Defines the stable prefix used when creating control prefix identifiers.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareControlID.Create(System.String)">
+            <summary>
+            Processes create for the hardware control ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by create.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareControlID.Fan(System.Int32)">
+            <summary>
+            Processes fan for the hardware control ID component.
+            </summary>
+            <param name="channel">The channel used by the operation.</param>
+            <returns>The value produced by fan.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareControlID.Pump(System.Int32)">
+            <summary>
+            Processes pump for the hardware control ID component.
+            </summary>
+            <param name="channel">The channel used by the operation.</param>
+            <returns>The value produced by pump.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1">
+            <summary>
+            Provides shared metadata, lifecycle defaults, and binary decoding for hardware devices.
+            </summary>
+            <typeparam name="TProtocol">The device protocol type.</typeparam>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.#ctor(System.String,System.String,System.String,System.String,System.String,BlackSharp.Hardware.Abstractions.Enums.HardwareType,`0)">
+            <summary>
+            Initializes a hardware device.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.ID">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.Name">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.Manufacturer">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.Model">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.SerialNumber">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.HardwareVersion">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.FirmwareVersion">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.HardwareType">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.Protocol">
+            <summary>
+            Gets the device protocol.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.Sensors">
+            <inheritdoc/>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.Dispose">
+            <inheritdoc/>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.Initialize">
+            <inheritdoc/>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.Refresh">
+            <inheritdoc/>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.ReadUInt16LittleEndian(System.Byte[],System.Int32)">
+            <summary>
+            Reads an unsigned 16-bit little-endian value.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.ReadInt16LittleEndian(System.Byte[],System.Int32)">
+            <summary>
+            Reads a signed 16-bit little-endian value.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.ReadUInt16BigEndian(System.Byte[],System.Int32)">
+            <summary>
+            Reads an unsigned 16-bit big-endian value.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.ReadInt32LittleEndian(System.Byte[],System.Int32)">
+            <summary>
+            Reads a signed 32-bit little-endian value.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareDeviceBase`1.ReadUInt32LittleEndian(System.Byte[],System.Int32)">
+            <summary>
+            Reads an unsigned 32-bit little-endian value.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.HardwareIDSegments">
+            <summary>
+            Defines the stable, shared segments used to construct hardware IDs.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.Battery">
+            <summary>
+            Defines the fixed battery hardware ID segment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.Control">
+            <summary>
+            Defines the fixed control hardware ID segment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.Cooler">
+            <summary>
+            Defines the fixed cooler hardware ID segment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.CPU">
+            <summary>
+            Defines the fixed CPU hardware ID segment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.Display">
+            <summary>
+            Defines the fixed display hardware ID segment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.EmbeddedController">
+            <summary>
+            Defines the fixed embedded controller hardware ID segment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.Fan">
+            <summary>
+            Defines the fixed fan hardware ID segment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.GPU">
+            <summary>
+            Defines the fixed GPU hardware ID segment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.Information">
+            <summary>
+            Defines the fixed information hardware ID segment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.Memory">
+            <summary>
+            Defines the fixed memory hardware ID segment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.Network">
+            <summary>
+            Defines the fixed network hardware ID segment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.PowerMonitor">
+            <summary>
+            Defines the fixed power monitor hardware ID segment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.PSU">
+            <summary>
+            Defines the fixed PSU hardware ID segment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.Sensor">
+            <summary>
+            Defines the fixed sensor hardware ID segment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.SMBIOS">
+            <summary>
+            Defines the fixed SMBIOS hardware ID segment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.Storage">
+            <summary>
+            Defines the fixed storage hardware ID segment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDSegments.SuperIO">
+            <summary>
+            Defines the fixed super I/O hardware ID segment.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.HardwareIDUtilities">
+            <summary>
+            Provides helpers for creating stable hardware ID segments.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDUtilities.SeparatorCharacter">
+            <summary>
+            Defines the fixed separator character value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareIDUtilities.Separator">
+            <summary>
+            Defines the fixed separator value used by this component.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareIDUtilities.CombineSegments(System.String[])">
+            <summary>
+            Combines stable hardware ID segments using the central separator.
+            </summary>
+            <param name="segments">The ID segments to combine.</param>
+            <returns>The combined hardware ID.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareIDUtilities.CreatePrefix(System.String[])">
+            <summary>
+            Combines stable hardware ID segments and appends the central separator.
+            </summary>
+            <param name="segments">The ID segments to combine.</param>
+            <returns>The combined hardware ID prefix.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareIDUtilities.CreatePathID(System.String,System.String,System.String)">
+            <summary>
+            Creates a stable hardware ID from a category, protocol name, and platform-specific device path.
+            </summary>
+            <param name="category">The top-level hardware category.</param>
+            <param name="protocol">The protocol name.</param>
+            <param name="devicePath">The platform-specific device path.</param>
+            <returns>A stable hardware ID.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareIDUtilities.SanitizeSegment(System.String,System.String)">
+            <summary>
+            Replaces groups of non-alphanumeric characters with underscores and trims surrounding underscores.
+            </summary>
+            <param name="value">The value to sanitize.</param>
+            <param name="fallbackValue">The value returned when no alphanumeric characters remain.</param>
+            <returns>A stable hardware ID segment.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareIDUtilities.SanitizePathSegment(System.String)">
+            <summary>
+            Replaces characters that are unsuitable for a portable hardware ID path segment with underscores.
+            </summary>
+            <param name="value">The value to sanitize.</param>
+            <returns>A stable hardware ID path segment.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareIDUtilities.DevicePathsMatch(System.String,System.String)">
+            <summary>
+            Checks whether two device-path representations contain one another, ignoring character casing.
+            </summary>
+            <param name="left">The first device-path representation.</param>
+            <param name="right">The second device-path representation.</param>
+            <returns>
+            <see langword="true"/> when both values are present and either one contains the other; otherwise,
+            <see langword="false"/>.
+            </returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.HardwarePerformanceDiagnosticProviderBase">
+            <summary>
+            Provides a base implementation for hardware performance diagnostic provider.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwarePerformanceDiagnosticProviderBase._performanceMeasurements">
+            <summary>
+            Stores the performance measurements state associated with this instance.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceDiagnosticProviderBase.GetPerformanceMeasurements">
+            <inheritdoc/>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceDiagnosticProviderBase.ClearPerformanceMeasurements">
+            <summary>
+            Clears performance measurements.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceDiagnosticProviderBase.AddPerformanceMeasurement(BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurement)">
+            <summary>
+            Adds performance measurement.
+            </summary>
+            <param name="measurement">The measurement used by the operation.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceDiagnosticProviderBase.AddPerformanceMeasurements(System.Collections.Generic.IEnumerable{BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurement})">
+            <summary>
+            Adds performance measurements.
+            </summary>
+            <param name="measurements">The measurements used by the operation.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceDiagnosticProviderBase.MeasurePerformance``1(System.String,System.Func{``0})">
+            <summary>
+            Measures performance.
+            </summary>
+            <typeparam name="T">The T type.</typeparam>
+            <param name="name">The human-readable name associated with the target object.</param>
+            <param name="action">The operation to execute.</param>
+            <returns>The measured performance value.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceDiagnosticProviderBase.MeasurePerformance(System.String,System.Action)">
+            <summary>
+            Measures performance.
+            </summary>
+            <param name="name">The human-readable name associated with the target object.</param>
+            <param name="action">The operation to execute.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceDiagnosticProviderBase.TryReuseExistingHardware``2(System.Collections.Generic.ICollection{``1},System.Collections.Generic.ISet{System.String},System.Collections.Generic.IReadOnlyDictionary{System.String,``1},``0,BlackSharp.Core.Logging.ILogger)">
+            <summary>
+            Attempts to reuse existing hardware.
+            </summary>
+            <typeparam name="TDevice">The device type.</typeparam>
+            <typeparam name="THardware">The hardware type.</typeparam>
+            <param name="hardware">The hardware used by the operation.</param>
+            <param name="hardwareIDs">The hardware IDs used by the operation.</param>
+            <param name="existingByID">The existing by identifier.</param>
+            <param name="device">The device involved in the operation.</param>
+            <param name="logger">Optional diagnostics for reused devices.</param>
+            <returns><see langword="true"/> when the operation succeeds; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceDiagnosticProviderBase.TryAddHardwareDevice``2(System.Collections.Generic.ICollection{``1},System.Collections.Generic.ISet{System.String},``0,System.String,System.Func{``0,``1},System.Action{``1},BlackSharp.Core.Logging.ILogger)">
+            <summary>
+            Initializes a unique device, creates its hardware model, and performs its first refresh.
+            </summary>
+            <typeparam name="TDevice">The transport device type.</typeparam>
+            <typeparam name="THardware">The hardware model type.</typeparam>
+            <param name="hardware">The destination hardware collection.</param>
+            <param name="hardwareIDs">The set of identifiers already added.</param>
+            <param name="device">The device to initialize.</param>
+            <param name="measurementName">The measurement name prefix.</param>
+            <param name="hardwareFactory">Creates the hardware model.</param>
+            <param name="refresh">Refreshes the hardware model.</param>
+            <param name="logger">Optional diagnostics for skipped or failed device initialization.</param>
+            <returns><see langword="true"/> when the hardware model was added.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurement">
+            <summary>
+            Provides the hardware performance measurement implementation used by the hardware monitoring system.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurement.#ctor(System.String,System.TimeSpan)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurement"/> class.
+            </summary>
+            <param name="name">The human-readable name associated with the target object.</param>
+            <param name="duration">The duration used by the operation.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurement.#ctor(System.String,System.Int64)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurement"/> class.
+            </summary>
+            <param name="name">The human-readable name associated with the target object.</param>
+            <param name="durationMilliseconds">The duration milliseconds used by the operation.</param>
+            <exception cref="T:System.ArgumentException">Thrown when <paramref name="name"/> is invalid.</exception>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurement.Name">
+            <summary>
+            Gets the name.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurement.DurationMilliseconds">
+            <summary>
+            Gets the duration milliseconds.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurement.ToString">
+            <inheritdoc/>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurementCollector">
+            <summary>
+            Provides the hardware performance measurement collector implementation used by the hardware monitoring system.
+            </summary>
+            <remarks>
+            Measurements accumulate until <see cref="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurementCollector.Clear"/> is called. Long-lived callers should clear them
+            between measurement windows or otherwise bound how often they add measurements.
+            </remarks>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurementCollector._measurements">
+            <summary>
+            Stores the known measurements entries used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurementCollector._syncRoot">
+            <summary>
+            Synchronizes access to state shared by concurrent operations.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurementCollector.Clear">
+            <summary>
+            Processes clear for the hardware performance measurement collector component.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurementCollector.Add(BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurement)">
+            <summary>
+            Processes add for the hardware performance measurement collector component.
+            </summary>
+            <param name="measurement">The measurement used by the operation.</param>
+            <exception cref="T:System.ArgumentNullException">
+            Thrown when <paramref name="measurement"/> is <see langword="null"/>.
+            </exception>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurementCollector.AddRange(System.Collections.Generic.IEnumerable{BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurement})">
+            <summary>
+            Adds range.
+            </summary>
+            <param name="measurements">The measurements used by the operation.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurementCollector.Snapshot">
+            <summary>
+            Processes snapshot for the hardware performance measurement collector component.
+            </summary>
+            <returns>The snapshot entries.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurementCollector.Measure``1(System.String,System.Func{``0})">
+            <summary>
+            Processes measure for the hardware performance measurement collector component.
+            </summary>
+            <typeparam name="T">The T type.</typeparam>
+            <param name="name">The human-readable name associated with the target object.</param>
+            <param name="action">The operation to execute.</param>
+            <returns>The value produced by measure.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            Thrown when <paramref name="action"/> is <see langword="null"/>.
+            </exception>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurementCollector.Measure(System.String,System.Action)">
+            <summary>
+            Processes measure for the hardware performance measurement collector component.
+            </summary>
+            <param name="name">The human-readable name associated with the target object.</param>
+            <param name="action">The operation to execute.</param>
+            <exception cref="T:System.ArgumentNullException">
+            Thrown when <paramref name="action"/> is <see langword="null"/>.
+            </exception>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurementCollectorExtensions">
+            <summary>
+            Provides optional performance measurement around hardware operations.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurementCollectorExtensions.MeasureOptional``1(BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurementCollector,System.String,System.Func{``0})">
+            <summary>
+            Executes an operation and records its duration when a collector is present.
+            </summary>
+            <typeparam name="T">The operation result type.</typeparam>
+            <param name="collector">The optional measurement collector.</param>
+            <param name="name">The measurement name.</param>
+            <param name="action">The operation to execute.</param>
+            <returns>The operation result.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurementCollectorExtensions.MeasureOptional(BlackSharp.Hardware.Abstractions.HardwarePerformanceMeasurementCollector,System.String,System.Action)">
+            <summary>
+            Executes an operation and records its duration when a collector is present.
+            </summary>
+            <param name="collector">The optional measurement collector.</param>
+            <param name="name">The measurement name.</param>
+            <param name="action">The operation to execute.</param>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.HardwareSensorID">
+            <summary>
+            Creates stable sensor IDs from centrally defined category prefixes.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.AlarmPrefix">
+            <summary>
+            Defines the stable prefix used when creating alarm prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.ClockPrefix">
+            <summary>
+            Defines the stable prefix used when creating clock prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.CurrentPrefix">
+            <summary>
+            Defines the stable prefix used when creating current prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.DataPrefix">
+            <summary>
+            Defines the stable prefix used when creating data prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.DutyPrefix">
+            <summary>
+            Defines the stable prefix used when creating duty prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.EnergyPrefix">
+            <summary>
+            Defines the stable prefix used when creating energy prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.FanPrefix">
+            <summary>
+            Defines the stable prefix used when creating fan prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.FaultPrefix">
+            <summary>
+            Defines the stable prefix used when creating fault prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.FlowPrefix">
+            <summary>
+            Defines the stable prefix used when creating flow prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.LevelPrefix">
+            <summary>
+            Defines the stable prefix used when creating level prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.LoadPrefix">
+            <summary>
+            Defines the stable prefix used when creating load prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.ModePrefix">
+            <summary>
+            Defines the stable prefix used when creating mode prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.NoisePrefix">
+            <summary>
+            Defines the stable prefix used when creating noise prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.OtherPrefix">
+            <summary>
+            Defines the stable prefix used when creating other prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.PhysicalPrefix">
+            <summary>
+            Defines the stable prefix used when creating physical prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.PMTPrefix">
+            <summary>
+            Defines the stable prefix used when creating PMT prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.PowerPrefix">
+            <summary>
+            Defines the stable prefix used when creating power prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.PressurePrefix">
+            <summary>
+            Defines the stable prefix used when creating pressure prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.ResidencyPrefix">
+            <summary>
+            Defines the stable prefix used when creating residency prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.SensorPrefix">
+            <summary>
+            Defines the stable prefix used when creating sensor prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.StatusPrefix">
+            <summary>
+            Defines the stable prefix used when creating status prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.TemperaturePrefix">
+            <summary>
+            Defines the stable prefix used when creating temperature prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.ThroughputPrefix">
+            <summary>
+            Defines the stable prefix used when creating throughput prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.TimePrefix">
+            <summary>
+            Defines the stable prefix used when creating time prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.VoltagePrefix">
+            <summary>
+            Defines the stable prefix used when creating voltage prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.VolumePrefix">
+            <summary>
+            Defines the stable prefix used when creating volume prefix identifiers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.HardwareSensorID.VirtualPrefix">
+            <summary>
+            Defines the stable prefix used when creating virtual prefix identifiers.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.CombineSegments(System.String[])">
+            <summary>
+            Processes combine segments for the hardware sensor ID component.
+            </summary>
+            <param name="segments">The segments used by the operation.</param>
+            <returns>The value produced by combine segments.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Alarm(System.String)">
+            <summary>
+            Processes alarm for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by alarm.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Clock(System.String)">
+            <summary>
+            Processes clock for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by clock.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Current(System.String)">
+            <summary>
+            Processes current for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by current.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Data(System.String)">
+            <summary>
+            Processes data for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by data.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Duty(System.String)">
+            <summary>
+            Processes duty for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by duty.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Energy(System.String)">
+            <summary>
+            Processes energy for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by energy.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Fan(System.String)">
+            <summary>
+            Processes fan for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by fan.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Fault(System.String)">
+            <summary>
+            Processes fault for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by fault.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Flow(System.String)">
+            <summary>
+            Processes flow for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by flow.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Level(System.String)">
+            <summary>
+            Processes level for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by level.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Load(System.String)">
+            <summary>
+            Processes load for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by load.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Mode(System.String)">
+            <summary>
+            Processes mode for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by mode.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Noise(System.String)">
+            <summary>
+            Processes noise for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by noise.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Other(System.String)">
+            <summary>
+            Processes other for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by other.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Physical(System.String)">
+            <summary>
+            Processes physical for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by physical.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.PMT(System.String)">
+            <summary>
+            Processes PMT for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by PMT.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Power(System.String)">
+            <summary>
+            Processes power for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by power.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Pressure(System.String)">
+            <summary>
+            Processes pressure for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by pressure.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Residency(System.String)">
+            <summary>
+            Processes residency for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by residency.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Sensor(System.String)">
+            <summary>
+            Processes sensor for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by sensor.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Status(System.String)">
+            <summary>
+            Processes status for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by status.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Temperature(System.String)">
+            <summary>
+            Processes temperature for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by temperature.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Throughput(System.String)">
+            <summary>
+            Processes throughput for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by throughput.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Time(System.String)">
+            <summary>
+            Processes time for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by time.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Voltage(System.String)">
+            <summary>
+            Processes voltage for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by voltage.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Volume(System.String)">
+            <summary>
+            Processes volume for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by volume.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Virtual(System.String)">
+            <summary>
+            Processes virtual for the hardware sensor ID component.
+            </summary>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by virtual.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.FanChannel(System.Int32)">
+            <summary>
+            Processes fan channel for the hardware sensor ID component.
+            </summary>
+            <param name="channel">The channel used by the operation.</param>
+            <returns>The value produced by fan channel.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Temperature(System.Int32)">
+            <summary>
+            Processes temperature for the hardware sensor ID component.
+            </summary>
+            <param name="sensorNumber">The sensor number used by the operation.</param>
+            <returns>The value produced by temperature.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.HardwareSensorID.Create(System.String,System.String)">
+            <summary>
+            Processes create for the hardware sensor ID component.
+            </summary>
+            <param name="prefix">The prefix used by the operation.</param>
+            <param name="identifier">The stable identifier associated with the target object.</param>
+            <returns>The value produced by create.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IControl">
+            <summary>
+            Defines the contract for control operations.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IControl.ID">
+            <summary>
+            Gets the stable identifier associated with this instance.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IControl.Name">
+            <summary>
+            Gets the name.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IControl.ControlType">
+            <summary>
+            Gets the control type.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IControl.CanWrite">
+            <summary>
+            Gets a value indicating whether write can be performed.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IControl.IsWriteRestricted">
+            <summary>
+            Gets a value indicating whether the write restricted condition is present.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IControl.WriteSafetyNote">
+            <summary>
+            Gets the write safety note.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IFanControl">
+            <summary>
+            Defines the contract for fan control operations.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IFanControl.SensorID">
+            <summary>
+            Gets the sensor identifier.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IFanControl.CurrentDutyPercent">
+            <summary>
+            Gets the current duty percent.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IFanControl.ManualDutyPercent">
+            <summary>
+            Gets the configured manual target percentage, or <see langword="null"/> when it is unavailable.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IFanControl.CurrentMode">
+            <summary>
+            Gets the current mode.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IFanControl.SupportedModes">
+            <summary>
+            Gets the supported modes associated with this instance.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IFanControl.CanSetManualDuty">
+            <summary>
+            Gets a value indicating whether set manual duty can be performed.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IFanControl.CanSetAutomaticMode">
+            <summary>
+            Gets a value indicating whether set automatic mode can be performed.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IFanControl.CanSetCurvePoints">
+            <summary>
+            Gets a value indicating whether set curve points can be performed.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IFanControl.CanSetConfiguration">
+            <summary>
+            Gets a value indicating whether set configuration can be performed.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IFanControlController">
+            <summary>
+            Defines the contract for scoped fan control controller operations.
+            </summary>
+            <remarks>
+            Implementations capture the original state before the first write and restore changed controls when disposed.
+            </remarks>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Interfaces.IFanControlController.TrySetManualFanDutyPercent(BlackSharp.Hardware.Abstractions.Interfaces.IFanControl,System.Int32)">
+            <summary>
+            Attempts to set manual fan duty percent.
+            </summary>
+            <param name="control">The control used by the operation.</param>
+            <param name="dutyPercent">The duty percent used by the operation.</param>
+            <returns><see langword="true"/> when the operation succeeds; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Interfaces.IFanControlController.TrySetFanControlMode(BlackSharp.Hardware.Abstractions.Interfaces.IFanControl,BlackSharp.Hardware.Abstractions.Enums.FanControlMode)">
+            <summary>
+            Attempts to set fan control mode.
+            </summary>
+            <param name="control">The control used by the operation.</param>
+            <param name="mode">The mode used by the operation.</param>
+            <returns><see langword="true"/> when the operation succeeds; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Interfaces.IFanControlController.TrySetAutomaticFanControl(BlackSharp.Hardware.Abstractions.Interfaces.IFanControl)">
+            <summary>
+            Attempts to set automatic fan control.
+            </summary>
+            <param name="control">The control used by the operation.</param>
+            <returns><see langword="true"/> when the operation succeeds; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IFanControlRefreshableHardware">
+            <summary>
+            Defines the contract for fan control refreshable hardware operations.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Interfaces.IFanControlRefreshableHardware.RefreshFanControls">
+            <summary>
+            Refreshes fan controls.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IHardware">
+            <summary>
+            Defines the contract for hardware operations.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardware.ID">
+            <summary>
+            Gets the stable identifier associated with this instance.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardware.Name">
+            <summary>
+            Gets the name.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardware.HardwareType">
+            <summary>
+            Gets the hardware type.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardware.Manufacturer">
+            <summary>
+            Gets the manufacturer.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardware.Model">
+            <summary>
+            Gets the model.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardware.SerialNumber">
+            <summary>
+            Gets the serial number.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardware.Information">
+            <summary>
+            Gets the information associated with this instance.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardware.Sensors">
+            <summary>
+            Gets the sensors associated with this instance.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardware.Controls">
+            <summary>
+            Gets the controls associated with this instance.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardware.SubHardware">
+            <summary>
+            Gets the sub hardware associated with this instance.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Interfaces.IHardware.Refresh">
+            <summary>
+            Processes refresh for the hardware component.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareBatchRefreshProvider">
+            <summary>
+            Defines the contract for hardware batch refresh operations.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareBatchRefreshProvider.RefreshHardware(System.Collections.Generic.IReadOnlyList{BlackSharp.Hardware.Abstractions.Interfaces.IHardware})">
+            <summary>
+            Refreshes hardware.
+            </summary>
+            <param name="hardware">The hardware used by the operation.</param>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareChangeNotifier`1">
+            <summary>
+            Defines the contract for hardware change notifier operations.
+            </summary>
+            <typeparam name="THardware">The hardware type.</typeparam>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareChangeNotifier`1.Hardware">
+            <summary>
+            Gets the hardware associated with this instance.
+            </summary>
+        </member>
+        <member name="E:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareChangeNotifier`1.HardwareChanged">
+            <summary>
+            Occurs when hardware changed.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareDevice">
+            <summary>
+            Defines the shared lifecycle and metadata of a hardware transport device.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareDevice.ID">
+            <summary>
+            Gets the stable device identifier.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareDevice.Name">
+            <summary>
+            Gets the display name.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareDevice.Manufacturer">
+            <summary>
+            Gets the manufacturer name.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareDevice.Model">
+            <summary>
+            Gets the model name.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareDevice.SerialNumber">
+            <summary>
+            Gets the serial number.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareDevice.HardwareVersion">
+            <summary>
+            Gets the hardware version.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareDevice.FirmwareVersion">
+            <summary>
+            Gets the firmware version.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareDevice.HardwareType">
+            <summary>
+            Gets the hardware category.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareDevice.Sensors">
+            <summary>
+            Gets the device sensors.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareDevice.Initialize">
+            <summary>
+            Initializes communication with the device.
+            </summary>
+            <returns><see langword="true"/> when initialization succeeds.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareDevice.Refresh">
+            <summary>
+            Refreshes device state.
+            </summary>
+            <returns><see langword="true"/> when refresh succeeds.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareInformation">
+            <summary>
+            Defines the contract for hardware information operations.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareInformation.ID">
+            <summary>
+            Gets the stable identifier associated with this instance.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareInformation.Name">
+            <summary>
+            Gets the name.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareInformation.Category">
+            <summary>
+            Gets the category.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareInformation.InformationKind">
+            <summary>
+            Gets the information kind.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareInformation.Value">
+            <summary>
+            Gets the value.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareInformation.RawValue">
+            <summary>
+            Gets the unformatted value or the display value when no separate raw representation exists.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareInformation.Children">
+            <summary>
+            Gets the children associated with this instance.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IHardwarePerformanceDiagnosticProvider">
+            <summary>
+            Defines the contract for hardware performance diagnostic operations.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Interfaces.IHardwarePerformanceDiagnosticProvider.GetPerformanceMeasurements">
+            <summary>
+            Retrieves performance measurements.
+            </summary>
+            <returns>The requested performance measurements entries.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareProvider">
+            <summary>
+            Defines the contract for hardware operations.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareProvider.DiscoverHardware">
+            <summary>
+            Discovers hardware.
+            </summary>
+            <returns>The discover hardware entries.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareRediscoveryNotifier">
+            <summary>
+            Defines the contract for hardware rediscovery notifier operations.
+            </summary>
+        </member>
+        <member name="E:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareRediscoveryNotifier.RediscoveryRequested">
+            <summary>
+            Occurs when rediscovery requested.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareRefreshStatus">
+            <summary>
+            Defines the contract for hardware refresh status operations.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareRefreshStatus.LastRefreshSucceeded">
+            <summary>
+            Gets the last refresh succeeded.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareReportProvider">
+            <summary>
+            Defines the contract for hardware report operations.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareReportProvider.GetReport">
+            <summary>
+            Retrieves report.
+            </summary>
+            <returns>The requested report.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareState">
+            <summary>
+            Defines the contract for hardware state operations.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareState.ID">
+            <summary>
+            Gets the stable identifier associated with this instance.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareState.Name">
+            <summary>
+            Gets the name.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareState.StateKind">
+            <summary>
+            Gets the state kind.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareState.Value">
+            <summary>
+            Gets the value.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareState.RawValue">
+            <summary>
+            Gets the raw value.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareState.Children">
+            <summary>
+            Gets the children associated with this instance.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareStateProvider">
+            <summary>
+            Defines the contract for hardware state operations.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.IHardwareStateProvider.State">
+            <summary>
+            Gets the state associated with this instance.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.IPeriodicHardwareRediscoveryProvider">
+            <summary>
+            Defines the contract for periodic hardware rediscovery operations.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Interfaces.IPeriodicHardwareRediscoveryProvider.RediscoverHardware">
+            <summary>
+            Processes rediscover hardware for the periodic hardware rediscovery component.
+            </summary>
+            <returns>The rediscover hardware entries.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.ISensor">
+            <summary>
+            Defines the contract for sensor operations.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.ISensor.ID">
+            <summary>
+            Gets the stable identifier associated with this instance.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.ISensor.Name">
+            <summary>
+            Gets the name.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.ISensor.SensorType">
+            <summary>
+            Gets the sensor type.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.ISensor.Value">
+            <summary>
+            Gets the value.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.ISensor.Unit">
+            <summary>
+            Gets the unit.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Interfaces.ISensorLifecycleState">
+            <summary>
+            Exposes the availability state of a sensor managed by a lifecycle collection.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.ISensorLifecycleState.IsStale">
+            <summary>
+            Gets whether consecutive missing readings have made the sensor stale.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.ISensorLifecycleState.LastValidValue">
+            <summary>
+            Gets the last valid reading retained for display while the current reading is missing.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Interfaces.ISensorLifecycleState.StaleAfterMissingValues">
+            <summary>
+            Gets the number of consecutive missing readings required for stale marking.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLog`1">
+            <summary>
+            Provides an independent logger for a hardware assembly identified by one of its component types.
+            No driver or monitoring service is required.
+            </summary>
+            <typeparam name="TComponent">A component from the assembly that owns the log.
+            This parameter is used to identify the assembly (name) for logging purposes.</typeparam>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLog`1.Logger">
+            <summary>
+            Gets the logger owned by this component's assembly.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLog`1.LogLevel">
+            <summary>
+            Gets or sets the minimum severity for this assembly, including after provider creation.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLog`1.ConfigureFilePath(System.String)">
+            <summary>
+            Uses a custom destination for this assembly's diagnostic file.
+            </summary>
+            <param name="filePath">The destination file path.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLog`1.Trace(System.String)">
+            <summary>
+            Records a trace diagnostic.
+            </summary>
+            <param name="message">The diagnostic message.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLog`1.Debug(System.String)">
+            <summary>
+            Records a debug diagnostic.
+            </summary>
+            <param name="message">The diagnostic message.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLog`1.Info(System.String)">
+            <summary>
+            Records an informational diagnostic.
+            </summary>
+            <param name="message">The diagnostic message.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLog`1.Warn(System.String)">
+            <summary>
+            Records a warning diagnostic.
+            </summary>
+            <param name="message">The diagnostic message.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLog`1.Error(System.String)">
+            <summary>
+            Records an error diagnostic.
+            </summary>
+            <param name="message">The diagnostic message.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLog`1.Error(System.String,System.Exception)">
+            <summary>
+            Records an error diagnostic and its exception.
+            </summary>
+            <param name="message">The diagnostic message.</param>
+            <param name="exception">The related exception.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLog`1.Fatal(System.String)">
+            <summary>
+            Records a fatal diagnostic.
+            </summary>
+            <param name="message">The diagnostic message.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLog`1.Log(BlackSharp.Core.Logging.LogLevel,System.String)">
+            <summary>
+            Records a diagnostic at the specified severity.
+            </summary>
+            <param name="level">The diagnostic severity.</param>
+            <param name="message">The diagnostic message.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLog`1.Log(BlackSharp.Core.Logging.LogLevel,System.String,System.Exception)">
+            <summary>
+            Records a diagnostic and its exception at the specified severity.
+            </summary>
+            <param name="level">The diagnostic severity.</param>
+            <param name="message">The diagnostic message.</param>
+            <param name="exception">The related exception, if any.</param>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging">
+            <summary>
+            Owns one independent Core logger per hardware assembly.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.HardwareAssemblyNamePrefix">
+            <summary>
+            Identifies assemblies that are part of the BlackSharp.Hardware namespace.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.HardwareAssemblyPrefixQualified">
+            <summary>
+            Identifies assemblies that own a dedicated hardware category.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.LogDirectoryName">
+            <summary>
+            Names the subdirectory for hardware assembly diagnostics.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.Hardware">
+            <summary>
+            The hardware-monitor facade log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.ACPI">
+            <summary>
+            The ACPI log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.AuxiliaryControllers">
+            <summary>
+            The auxiliary-controller log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.Battery">
+            <summary>
+            The battery log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.Chipset">
+            <summary>
+            The chipset log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.Cooler">
+            <summary>
+            The cooler log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.CPU">
+            <summary>
+            The CPU log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.Display">
+            <summary>
+            The display log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.EmbeddedController">
+            <summary>
+            The embedded-controller log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.GPU">
+            <summary>
+            The GPU log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.Memory">
+            <summary>
+            The memory log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.Network">
+            <summary>
+            The network log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.PowerMonitor">
+            <summary>
+            The power-monitor log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.PSU">
+            <summary>
+            The PSU log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.SMBIOS">
+            <summary>
+            The SMBIOS log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.Storage">
+            <summary>
+            The storage log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.SuperIO">
+            <summary>
+            The SuperIO log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.UPS">
+            <summary>
+            The UPS log file.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.s_syncRoot">
+            <summary>
+            Protects logger configuration and replacement.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.s_loggers">
+            <summary>
+            Stores the Core loggers keyed by assembly name.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.s_filePaths">
+            <summary>
+            Stores explicit destinations supplied by provider options.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.s_logDirectory">
+            <summary>
+            Stores the default destination directory.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.s_logLevel">
+            <summary>
+            Stores the severity used by newly created loggers.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.GetLogger(System.String)">
+            <summary>
+            Gets the logger owned by an assembly, creating its file-backed default if necessary.
+            </summary>
+            <param name="assemblyName">The owning assembly name.</param>
+            <returns>The assembly's logger.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.ConfigureLogDirectory(System.String)">
+            <summary>
+            Sets the default log directory.
+            </summary>
+            <param name="directory">The directory for assembly-specific files.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.ConfigureFilePath(System.String,System.String)">
+            <summary>
+            Sets an assembly's file destination; <see langword="null"/> restores the current default directory.
+            </summary>
+            <param name="assemblyName">The owning assembly name.</param>
+            <param name="filePath">The explicit file path, or <see langword="null"/> for the default.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.SetLogLevel(BlackSharp.Core.Logging.LogLevel)">
+            <summary>
+            Changes the severity of all existing assembly loggers and those created later.
+            </summary>
+            <param name="level">The minimum severity.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.GetFileName(System.String)">
+            <summary>
+            Gets the stable diagnostic file name for a known hardware assembly.
+            </summary>
+            <param name="assemblyName">The owning assembly name.</param>
+            <returns>The final file-name component of the path.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.FilePathsEqual(System.String,System.String)">
+            <summary>
+            Compares destination paths using the current platform's case rules.
+            </summary>
+            <param name="first">The first absolute path.</param>
+            <param name="second">The second absolute path.</param>
+            <returns>Whether both paths identify the same destination.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.CreateLogger(System.String,BlackSharp.Core.Logging.LogLevel)">
+            <summary>
+            Creates a file-backed Core logger using the current path configuration.
+            </summary>
+            <param name="assemblyName">The owning assembly name.</param>
+            <param name="level">The minimum severity.</param>
+            <returns>The new Core logger.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.GetFilePath(System.String)">
+            <summary>
+            Resolves the configured or default destination for an assembly.
+            </summary>
+            <param name="assemblyName">The owning assembly name.</param>
+            <returns>The full diagnostic file path.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Logging.HardwareAssemblyLogging.GetDefaultLogDirectory">
+            <summary>
+            Finds the standalone log directory when no monitoring service is present.
+            </summary>
+            <returns>The directory for standalone assembly logs.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Models.HardwareInformation">
+            <summary>
+            Provides the hardware information implementation used by the hardware monitoring system.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.HardwareInformation.#ctor(System.String,System.String,System.String,BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind,System.String,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Abstractions.Models.HardwareInformation"/> class.
+            </summary>
+            <param name="informationID">The information identifier.</param>
+            <param name="name">The human-readable name associated with the target object.</param>
+            <param name="category">The category used by the operation.</param>
+            <param name="informationKind">The information kind used by the operation.</param>
+            <param name="value">The value to use for hardware information.</param>
+            <param name="rawValue">The raw value used by the operation.</param>
+            <exception cref="T:System.ArgumentException">
+            Thrown when <paramref name="informationID"/> is invalid or numeric information has no raw value.
+            </exception>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.HardwareInformation.#ctor(System.String,System.String,System.String,System.Collections.Generic.IReadOnlyList{BlackSharp.Hardware.Abstractions.Interfaces.IHardwareInformation},System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Abstractions.Models.HardwareInformation"/> class.
+            </summary>
+            <param name="informationID">The information identifier.</param>
+            <param name="name">The human-readable name associated with the target object.</param>
+            <param name="category">The category used by the operation.</param>
+            <param name="children">The children used by the operation.</param>
+            <param name="value">The value to use for hardware information.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.HardwareInformation.#ctor(System.String,System.String,System.String,BlackSharp.Hardware.Abstractions.Enums.HardwareInformationKind,System.String,System.String,System.Collections.Generic.IReadOnlyList{BlackSharp.Hardware.Abstractions.Interfaces.IHardwareInformation})">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Abstractions.Models.HardwareInformation"/> class.
+            </summary>
+            <param name="informationID">The information identifier.</param>
+            <param name="name">The human-readable name associated with the target object.</param>
+            <param name="category">The category used by the operation.</param>
+            <param name="informationKind">The information kind used by the operation.</param>
+            <param name="value">The value to use for hardware information.</param>
+            <param name="rawValue">The raw value used by the operation.</param>
+            <param name="children">The children used by the operation.</param>
+            <exception cref="T:System.ArgumentException">Thrown when <paramref name="informationID"/> is invalid.</exception>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.HardwareInformation.ID">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.HardwareInformation.Name">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.HardwareInformation.Category">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.HardwareInformation.InformationKind">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.HardwareInformation.Value">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.HardwareInformation.RawValue">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.HardwareInformation.Children">
+            <inheritdoc/>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Models.HardwareState">
+            <summary>
+            Provides the hardware state implementation used by the hardware monitoring system.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.HardwareState.#ctor(System.String,System.String,BlackSharp.Hardware.Abstractions.Enums.HardwareStateKind,System.String,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Abstractions.Models.HardwareState"/> class.
+            </summary>
+            <param name="stateID">The state identifier.</param>
+            <param name="name">The human-readable name associated with the target object.</param>
+            <param name="stateKind">The state kind used by the operation.</param>
+            <param name="value">The value to use for hardware state.</param>
+            <param name="rawValue">The raw value used by the operation.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.HardwareState.#ctor(System.String,System.String,System.Collections.Generic.IReadOnlyList{BlackSharp.Hardware.Abstractions.Interfaces.IHardwareState},System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Abstractions.Models.HardwareState"/> class.
+            </summary>
+            <param name="stateID">The state identifier.</param>
+            <param name="name">The human-readable name associated with the target object.</param>
+            <param name="children">The children used by the operation.</param>
+            <param name="value">The value to use for hardware state.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.HardwareState.#ctor(System.String,System.String,BlackSharp.Hardware.Abstractions.Enums.HardwareStateKind,System.String,System.String,System.Collections.Generic.IReadOnlyList{BlackSharp.Hardware.Abstractions.Interfaces.IHardwareState})">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Abstractions.Models.HardwareState"/> class.
+            </summary>
+            <param name="stateID">The state identifier.</param>
+            <param name="name">The human-readable name associated with the target object.</param>
+            <param name="stateKind">The state kind used by the operation.</param>
+            <param name="value">The value to use for hardware state.</param>
+            <param name="rawValue">The raw value used by the operation.</param>
+            <param name="children">The children used by the operation.</param>
+            <exception cref="T:System.ArgumentException">Thrown when <paramref name="stateID"/> is invalid.</exception>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.HardwareState.ID">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.HardwareState.Name">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.HardwareState.StateKind">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.HardwareState.Value">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.HardwareState.RawValue">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.HardwareState.Children">
+            <inheritdoc/>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection">
+            <summary>
+            Provides the sensor lifecycle collection implementation used by the hardware monitoring system.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection"/> class.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.#ctor(BlackSharp.Hardware.Abstractions.Models.SensorLifecycleOptions)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection"/> class.
+            </summary>
+            <param name="options">The options that control the operation.</param>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection._entries">
+            <summary>
+            Stores the known entries entries used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.s_entryDisplayOrderComparison">
+            <summary>
+            Compares entries in their stable display order using a reusable comparer.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection._seenSensorIDs">
+            <summary>
+            Stores sensor identifiers seen during the current synchronization pass.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection._hiddenSensorIDs">
+            <summary>
+            Stores hidden sensor identifiers pending removal during synchronization.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection._orderedEntries">
+            <summary>
+            Stores visible entries while their stable display order is rebuilt.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection._missingValueRemovalThreshold">
+            <summary>
+            Stores the missing value removal threshold state associated with this instance.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection._missingValueStaleThreshold">
+            <summary>
+            Stores the configured number of missing readings before stale marking.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection._nextSequence">
+            <summary>
+            Stores the next sequence state associated with this instance.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.Sensors">
+            <summary>
+            Gets the sensors associated with this instance.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.Clear">
+            <summary>
+            Processes clear for the sensor lifecycle collection component.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.MarkAllMissing">
+            <summary>
+            Processes mark all missing for the sensor lifecycle collection component.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.Synchronize(System.Collections.Generic.IEnumerable{BlackSharp.Hardware.Abstractions.Interfaces.ISensor})">
+            <summary>
+            Processes synchronize for the sensor lifecycle collection component.
+            </summary>
+            <param name="sensors">The sensors used by the operation.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.Synchronize(System.Collections.Generic.IEnumerable{BlackSharp.Hardware.Abstractions.Interfaces.ISensor},System.Func{BlackSharp.Hardware.Abstractions.Interfaces.ISensor,System.String})">
+            <summary>
+            Processes synchronize for the sensor lifecycle collection component.
+            </summary>
+            <param name="sensors">The sensors used by the operation.</param>
+            <param name="getSensorID">The get sensor identifier.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.Synchronize(System.Collections.Generic.IEnumerable{BlackSharp.Hardware.Abstractions.Interfaces.ISensor},System.Func{BlackSharp.Hardware.Abstractions.Interfaces.ISensor,System.String},System.Collections.Generic.ISet{System.String})">
+            <summary>
+            Synchronizes sensor readings and preserves the lifecycle state of skipped readings.
+            </summary>
+            <param name="sensors">The sensor candidates for the current refresh.</param>
+            <param name="getSensorID">An optional selector for the sensor ID.</param>
+            <param name="skippedSensorIDs">The sensor IDs whose missing readings should not count toward removal.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.CompareEntryDisplayOrder(BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.SensorEntry,BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.SensorEntry)">
+            <summary>
+            Compares lifecycle entries by display order and then creation sequence.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.RebuildVisibleSensors">
+            <summary>
+            Processes rebuild visible sensors for the sensor lifecycle collection component.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.RemoveHiddenEntries">
+            <summary>
+            Removes hidden entries.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.LifecycleSensor">
+            <summary>
+            Provides the lifecycle sensor implementation used by the hardware monitoring system.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.LifecycleSensor.#ctor(System.String,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.LifecycleSensor"/> class.
+            </summary>
+            <param name="id">The stable identifier associated with the target object.</param>
+            <param name="staleAfterMissingValues">The number of missed readings before stale marking.</param>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.LifecycleSensor._metadataSource">
+            <summary>
+            Stores the metadata source state associated with this instance.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.LifecycleSensor.ID">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.LifecycleSensor.Name">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.LifecycleSensor.SensorType">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.LifecycleSensor.Value">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.LifecycleSensor.IsStale">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.LifecycleSensor.LastValidValue">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.LifecycleSensor.StaleAfterMissingValues">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.LifecycleSensor.Unit">
+            <inheritdoc/>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.LifecycleSensor.UpdateMetadata(BlackSharp.Hardware.Abstractions.Interfaces.ISensor)">
+            <summary>
+            Updates metadata.
+            </summary>
+            <param name="sensor">The sensor used by the operation.</param>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.SensorEntry">
+            <summary>
+            Provides the sensor entry implementation used by the hardware monitoring system.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.SensorEntry.#ctor(System.String,System.Int64,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.SensorEntry"/> class.
+            </summary>
+            <param name="id">The stable identifier associated with the target object.</param>
+            <param name="sequence">The sequence used by the operation.</param>
+            <param name="staleAfterMissingValues">The number of missed readings before stale marking.</param>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.SensorEntry.DisplayOrder">
+            <summary>
+            Gets or sets the display order.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.SensorEntry.HasPublishedValue">
+            <summary>
+            Gets or sets a value indicating whether this instance has published value.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.SensorEntry.IsVisible">
+            <summary>
+            Gets or sets a value indicating whether the visible condition is present.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.SensorEntry.MissingValueCount">
+            <summary>
+            Gets or sets the missing value count.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.SensorEntry.Sensor">
+            <summary>
+            Gets the sensor.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.SensorEntry.Sequence">
+            <summary>
+            Gets the sequence.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.SensorEntry.MarkAvailable(System.Nullable{System.Double})">
+            <summary>
+            Processes mark available for the sensor entry component.
+            </summary>
+            <param name="value">The value to use for mark available.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.SensorEntry.MarkMissing(System.Int32,System.Int32)">
+            <summary>
+            Processes mark missing for the sensor entry component.
+            </summary>
+            <param name="missingValueRemovalThreshold">
+            The missing value removal threshold used by the operation.
+            </param>
+            <param name="missingValueStaleThreshold">The missing value stale threshold used by the operation.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleCollection.SensorEntry.UpdateMetadata(BlackSharp.Hardware.Abstractions.Interfaces.ISensor)">
+            <summary>
+            Updates metadata.
+            </summary>
+            <param name="sensor">The sensor used by the operation.</param>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleOptions">
+            <summary>
+            Specifies configuration used by the sensor lifecycle component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleOptions.DefaultMissingSensorValueRemovalThreshold">
+            <summary>
+            Default threshold count of missing sensor values that triggers removal of a sensor.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleOptions.DefaultMissingSensorValueStaleThreshold">
+            <summary>
+            Default threshold count of missing sensor values that marks a sensor as stale.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleOptions.MissingValueRemovalThreshold">
+            <summary>
+            Gets or sets the number of consecutive missing values before a published sensor is removed.
+            </summary>
+            <remarks>
+            Use zero only when sensor identifiers come from a stable, finite set; dynamically generated identifiers can
+            otherwise cause the collection to grow for the lifetime of its hardware instance.
+            </remarks>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleOptions.MissingValueStaleThreshold">
+            <summary>
+            Gets or sets the number of consecutive missing values before a published sensor becomes stale.
+            </summary>
+            <remarks>Zero disables stale marking while retaining the last valid reading.</remarks>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleOptions.Clone">
+            <summary>
+            Processes clone for the sensor lifecycle component.
+            </summary>
+            <returns>The value produced by clone.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleOptions.NormalizeMissingValueRemovalThreshold(System.Int32)">
+            <summary>
+            Normalizes missing value removal threshold.
+            </summary>
+            <param name="value">The value to use for normalize missing value removal threshold.</param>
+            <returns>The normalized missing value removal threshold value.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleOptions.NormalizeMissingValueStaleThreshold(System.Int32)">
+            <summary>
+            Normalizes the stale threshold for missing sensor values.
+            </summary>
+            <param name="value">The configured missing-value stale threshold.</param>
+            <returns>The normalized missing-value stale threshold.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorLifecycleOptions.NormalizeThreshold(System.Int32)">
+            <summary>
+            Normalizes the threshold value to ensure it is not negative.
+            </summary>
+            <param name="value">The threshold value to normalize.</param>
+            <returns>The normalized threshold value.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Models.SensorRegistry`1">
+            <summary>
+            Keeps an ordered sensor collection and a keyed lookup synchronized.
+            </summary>
+            <typeparam name="TSensor">The sensor type.</typeparam>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorRegistry`1.#ctor">
+            <summary>
+            Initializes a registry with ordinal key comparison.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorRegistry`1.#ctor(System.Collections.Generic.IEqualityComparer{System.String})">
+            <summary>
+            Initializes a registry with the specified key comparer.
+            </summary>
+            <param name="comparer">The local sensor identifier comparer.</param>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Models.SensorRegistry`1._sensorsByID">
+            <summary>
+            Stores the known sensors by ID entries used by this component.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorRegistry`1.Sensors">
+            <summary>
+            Gets the registered sensors in insertion order.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Models.SensorRegistry`1.Item(System.String)">
+            <summary>
+            Gets a sensor by its local identifier.
+            </summary>
+            <param name="localID">The local sensor identifier.</param>
+            <returns>The registered sensor.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorRegistry`1.Add(System.String,`0)">
+            <summary>
+            Registers a sensor under its local identifier.
+            </summary>
+            <param name="localID">The local sensor identifier.</param>
+            <param name="sensor">The sensor to register.</param>
+            <returns>The registered sensor.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorRegistry`1.Contains(System.String)">
+            <summary>
+            Determines whether a sensor is registered under the local identifier.
+            </summary>
+            <param name="localID">The local sensor identifier.</param>
+            <returns><see langword="true"/> when a sensor is registered; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorRegistry`1.ForEach(System.Action{`0})">
+            <summary>
+            Applies an action to every registered sensor.
+            </summary>
+            <param name="action">The action to apply.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorRegistry`1.TryGet(System.String,`0@)">
+            <summary>
+            Tries to get a sensor by its local identifier.
+            </summary>
+            <param name="localID">The local sensor identifier.</param>
+            <param name="sensor">The registered sensor when found.</param>
+            <returns><see langword="true"/> when a sensor was found; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Models.SensorValue">
+            <summary>
+            Provides validation for optional sensor values.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Models.SensorValue.IsValid(System.Nullable{System.Double})">
+            <summary>
+            Determines whether a sensor value is present and finite.
+            </summary>
+            <param name="value">The optional sensor value.</param>
+            <returns>
+            <see langword="true"/> when the value is present and finite;
+            otherwise, <see langword="false"/>.
+            </returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Monitoring.FanControlStateRestorer">
+            <summary>
+            Captures the first restorable state of fan controls and restores it before their owner is released.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Monitoring.FanControlStateRestorer._states">
+            <summary>
+            Stores captured control modes and optional manual targets awaiting restoration.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Monitoring.FanControlStateRestorer._syncRoot">
+            <summary>
+            Serializes snapshot capture and updates to the restoration list.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Monitoring.FanControlStateRestorer._restoring">
+            <summary>
+            Records whether a restoration pass is using the captured states.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Monitoring.FanControlStateRestorer.TryCapture(BlackSharp.Hardware.Abstractions.Interfaces.IFanControl)">
+            <summary>
+            Captures the first restorable state observed for a fan control.
+            </summary>
+            <param name="control">The fan control whose current mode and target are captured.</param>
+            <returns><see langword="true"/> when the state is already captured or can be restored later.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Monitoring.FanControlStateRestorer.TryRestore(BlackSharp.Hardware.Abstractions.Interfaces.IFanControlController,System.Collections.Generic.IEnumerable{BlackSharp.Hardware.Abstractions.Interfaces.IControl})">
+            <summary>
+            Restores every captured fan-control state through its owning controller.
+            </summary>
+            <param name="controller">The controller receiving the saved mode and manual-target commands.</param>
+            <param name="controls">The current controls owned by the controller.</param>
+            <returns><see langword="true"/> when every captured state was restored; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Monitoring.FanControlStateRestorer.Restore(BlackSharp.Hardware.Abstractions.Interfaces.IFanControlController,BlackSharp.Hardware.Abstractions.Interfaces.IFanControl,BlackSharp.Hardware.Abstractions.Monitoring.FanControlStateRestorer.FanControlRestoreState)">
+            <summary>
+            Applies a captured mode and its optional manual target through the supplied controller.
+            </summary>
+            <param name="controller">The controller receiving the restoration command.</param>
+            <param name="control">The current control matching the saved state.</param>
+            <param name="state">The captured mode and manual target.</param>
+            <returns>Whether the matching restoration command succeeded.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Monitoring.FanControlStateRestorer.FanControlRestoreState">
+            <summary>
+            Stores a control reference, captured mode and optional manual target.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Monitoring.FanControlStateRestorer.FanControlRestoreState.#ctor(BlackSharp.Hardware.Abstractions.Interfaces.IFanControl,BlackSharp.Hardware.Abstractions.Enums.FanControlMode,System.Nullable{System.Int32})">
+            <summary>
+            Stores the supplied control reference, mode and manual target.
+            </summary>
+            <param name="control">The captured control reference.</param>
+            <param name="mode">The captured operating mode.</param>
+            <param name="dutyPercent">The captured manual target, or null for other modes.</param>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Monitoring.FanControlStateRestorer.FanControlRestoreState.Control">
+            <summary>
+            Gets the captured control reference.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Monitoring.FanControlStateRestorer.FanControlRestoreState.DutyPercent">
+            <summary>
+            Gets the captured manual target, or null for other modes.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Monitoring.FanControlStateRestorer.FanControlRestoreState.Mode">
+            <summary>
+            Gets the captured operating mode.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Monitoring.HardwareChangeTracker`1">
+            <summary>
+            Provides the hardware change tracker implementation used by the hardware monitoring system.
+            </summary>
+            <typeparam name="THardware">The hardware type.</typeparam>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Monitoring.HardwareChangeTracker`1._syncRoot">
+            <summary>
+            Synchronizes access to state shared by concurrent operations.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Monitoring.HardwareChangeTracker`1._hardware">
+            <summary>
+            Stores the known hardware entries used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Monitoring.HardwareChangeTracker`1._initialized">
+            <summary>
+            Stores the initialized state associated with this instance.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Monitoring.HardwareChangeTracker`1.Hardware">
+            <summary>
+            Gets the hardware associated with this instance.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Monitoring.HardwareChangeTracker`1.RaiseChanges(System.Object,System.EventHandler{BlackSharp.Hardware.Abstractions.Events.HardwareChangedEventArgs{`0}},System.Collections.Generic.IReadOnlyList{BlackSharp.Hardware.Abstractions.Events.HardwareChangedEventArgs{`0}})">
+            <summary>
+            Processes raise changes for the hardware change tracker component.
+            </summary>
+            <param name="sender">The object that raised the event.</param>
+            <param name="handlers">The handlers used by the operation.</param>
+            <param name="changes">The changes used by the operation.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Monitoring.HardwareChangeTracker`1.Update(System.Collections.Generic.IEnumerable{`0})">
+            <summary>
+            Processes update for the hardware change tracker component.
+            </summary>
+            <param name="hardware">The hardware used by the operation.</param>
+            <returns>The update entries.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            Thrown when <paramref name="hardware"/> is <see langword="null"/>.
+            </exception>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache">
+            <summary>
+            Provides the hardware device enumeration cache implementation used by the hardware monitoring system.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache.HIDDevices">
+            <summary>
+            Defines the fixed HID devices value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache.SerialDevices">
+            <summary>
+            Defines the fixed serial devices value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache.DefaultMaximumAgeMilliseconds">
+            <summary>
+            Defines the default cache age in milliseconds.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache.s_slots">
+            <summary>
+            Stores the known slots entries used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache.s_slotsLock">
+            <summary>
+            Synchronizes access to state shared by concurrent operations.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache.GetOrCreate``1(System.String,System.Func{System.Collections.Generic.IReadOnlyList{``0}},System.Int32)">
+            <summary>
+            Retrieves or create.
+            </summary>
+            <typeparam name="T">The T type.</typeparam>
+            <param name="key">The key used by the operation.</param>
+            <param name="factory">The callback used to create the requested instance.</param>
+            <param name="maximumAgeMilliseconds">The maximum age milliseconds used by the operation.</param>
+            <returns>The requested or create entries.</returns>
+            <exception cref="T:System.ArgumentException">Thrown when <paramref name="key"/> is invalid.</exception>
+            <exception cref="T:System.ArgumentNullException">
+            Thrown when <paramref name="factory"/> is <see langword="null"/>.
+            </exception>
+            <remarks>
+            Cache slots live for the duration of the process and are created per combination of <typeparamref name="T"/>
+            and <paramref name="key"/>. Callers must therefore use a stable, finite key set.
+            <see cref="M:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache.Invalidate(System.String)"/> clears cached values while preserving slots.
+            </remarks>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache.Invalidate(System.String)">
+            <summary>
+            Processes invalidate for the hardware device enumeration cache component.
+            </summary>
+            <param name="key">The key used by the operation.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache.GetElapsedMilliseconds(System.Int64,System.Int64)">
+            <summary>
+            Retrieves elapsed milliseconds.
+            </summary>
+            <param name="start">The start used by the operation.</param>
+            <param name="end">The end used by the operation.</param>
+            <returns>The requested elapsed milliseconds.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache.CacheSlot">
+            <summary>
+            Provides the cache slot implementation used by the hardware monitoring system.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache.CacheSlot.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache.CacheSlot"/> class.
+            </summary>
+            <param name="key">The key used by the operation.</param>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache.CacheSlot.Key">
+            <summary>
+            Gets the key.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache.CacheSlot.SyncRoot">
+            <summary>
+            Gets the sync root.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache.CacheSlot.Timestamp">
+            <summary>
+            Gets or sets the timestamp.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Abstractions.Monitoring.HardwareDeviceEnumerationCache.CacheSlot.Value">
+            <summary>
+            Gets or sets the value.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Monitoring.HardwareRefreshStatusUtilities">
+            <summary>
+            Provides decisions based on a hardware item's latest refresh status.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.Monitoring.HardwareRefreshStatusUtilities.ShouldReplace(BlackSharp.Hardware.Abstractions.Interfaces.IHardware)">
+            <summary>
+            Determines whether a discovered hardware item should replace an existing item.
+            </summary>
+            <param name="hardware">The existing hardware item.</param>
+            <returns>
+            <see langword="true"/> when the item reports a failed latest refresh; otherwise,
+            <see langword="false"/>.
+            </returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.SensorValueUtilities">
+            <summary>
+            Provides common validation for sensor values.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.SensorValueUtilities.NormalizeFinite(System.Nullable{System.Double})">
+            <summary>
+            Converts non-finite floating-point values to an absent sensor value.
+            </summary>
+            <param name="value">The value to normalize.</param>
+            <returns>The finite value, or <see langword="null"/> when the value is not finite.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Abstractions.SensorValueUtilities.NormalizePercentage(System.Nullable{System.Double})">
+            <summary>
+            Normalizes a percentage sensor value to the inclusive range from zero to one hundred.
+            </summary>
+            <param name="value">The percentage value to normalize.</param>
+            <returns>
+            The normalized percentage, or <see langword="null"/> when the value is absent,
+            non-finite, or negative.
+            </returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Abstractions.Units.HardwareUnits">
+            <summary>
+            Provides the hardware units implementation used by the hardware monitoring system.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Amperes">
+            <summary>
+            Defines the fixed amperes value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Bars">
+            <summary>
+            Defines the fixed bars value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Bits">
+            <summary>
+            Defines the fixed bits value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Boolean">
+            <summary>
+            Defines the fixed boolean value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Bytes">
+            <summary>
+            Defines the fixed bytes value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.BytesPerSecond">
+            <summary>
+            Defines the fixed bytes per second value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Celsius">
+            <summary>
+            Defines the fixed celsius value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Days">
+            <summary>
+            Defines the fixed days value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.DecibelsAWeighted">
+            <summary>
+            Defines the fixed decibels A weighted value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Degrees">
+            <summary>
+            Defines the fixed degrees value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.EventsPerSecond">
+            <summary>
+            Counts hardware events per second.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Fahrenheit">
+            <summary>
+            Defines the fixed fahrenheit value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.FramesPerSecond">
+            <summary>
+            Defines the fixed frames per second value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.GallonsPerHour">
+            <summary>
+            Defines the fixed gallons per hour value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.GallonsPerMinute">
+            <summary>
+            Defines the fixed gallons per minute value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Gigabits">
+            <summary>
+            Defines the fixed gigabits value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.GigabitsPerSecond">
+            <summary>
+            Defines the fixed gigabits per second value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Gigabytes">
+            <summary>
+            Defines the fixed gigabytes value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Gigahertz">
+            <summary>
+            Defines the fixed gigahertz value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Grams">
+            <summary>
+            Defines the fixed grams value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Hertz">
+            <summary>
+            Defines the fixed hertz value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Hours">
+            <summary>
+            Defines the fixed hours value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Inches">
+            <summary>
+            Defines the fixed inches value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Joules">
+            <summary>
+            Defines the fixed joules value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Kilobits">
+            <summary>
+            Defines the fixed kilobits value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.KilobitsPerSecond">
+            <summary>
+            Defines the fixed kilobits per second value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Kilobytes">
+            <summary>
+            Defines the fixed kilobytes value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Kilograms">
+            <summary>
+            Defines the fixed kilograms value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Kilohertz">
+            <summary>
+            Defines the fixed kilohertz value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Kilowatts">
+            <summary>
+            Defines the fixed kilowatts value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Lanes">
+            <summary>
+            Defines the fixed lanes value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Liters">
+            <summary>
+            Defines the fixed liters value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.LitersPerHour">
+            <summary>
+            Defines the fixed liters per hour value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.LitersPerMinute">
+            <summary>
+            Defines the fixed liters per minute value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Megabits">
+            <summary>
+            Defines the fixed megabits value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.MegabitsPerSecond">
+            <summary>
+            Defines the fixed megabits per second value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Megabytes">
+            <summary>
+            Defines the fixed megabytes value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.MegabytesPerSecond">
+            <summary>
+            Defines the fixed megabytes per second value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Megahertz">
+            <summary>
+            Defines the fixed megahertz value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.MetricTons">
+            <summary>
+            Defines the fixed metric tons value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.MicrosiemensPerCentimeter">
+            <summary>
+            Defines the fixed microsiemens per centimeter value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Milliamperes">
+            <summary>
+            Defines the fixed milliamperes value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.MillibarMinutes">
+            <summary>
+            Defines the fixed millibar minutes value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Millibars">
+            <summary>
+            Defines the fixed millibars value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.MillibarsPerMinute">
+            <summary>
+            Defines the fixed millibars per minute value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Milliliters">
+            <summary>
+            Defines the fixed milliliters value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.MillilitersPerHour">
+            <summary>
+            Defines the fixed milliliters per hour value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Millimeters">
+            <summary>
+            Defines the fixed millimeters value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Milliohms">
+            <summary>
+            Defines the fixed milliohms value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Milliseconds">
+            <summary>
+            Defines the fixed milliseconds value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Millivolts">
+            <summary>
+            Defines the fixed millivolts value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.MilliwattHours">
+            <summary>
+            Defines the fixed milliwatt hours value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Milliwatts">
+            <summary>
+            Defines the fixed milliwatts value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Minutes">
+            <summary>
+            Defines the fixed minutes value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Nanoseconds">
+            <summary>
+            Defines the fixed nanoseconds value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.None">
+            <summary>
+            Defines the fixed none value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Packets">
+            <summary>
+            Defines the fixed packets value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Percent">
+            <summary>
+            Defines the fixed percent value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.PercentRelativeHumidity">
+            <summary>
+            Defines the fixed percent relative humidity value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Ratio">
+            <summary>
+            Defines the fixed ratio value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.RatioText">
+            <summary>
+            Defines the fixed ratio text value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.RevolutionsPerMinute">
+            <summary>
+            Defines the fixed revolutions per minute value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Seconds">
+            <summary>
+            Defines the fixed seconds value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Terabytes">
+            <summary>
+            Defines the fixed terabytes value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Volts">
+            <summary>
+            Defines the fixed volts value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.WattHours">
+            <summary>
+            Defines the fixed watt hours value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Abstractions.Units.HardwareUnits.Watts">
+            <summary>
+            Defines the fixed watts value used by this component.
+            </summary>
+        </member>
+    </members>
+</doc>

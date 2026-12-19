@@ -3,16 +3,15 @@ module ModuleQUIC
 go 1.26.7
 
 require (
-	github.com/Microsoft/go-winio v0.6.2
+	github.com/Microsoft/go-winio v0.6.4
 	github.com/go-ole/go-ole v1.3.0
-	github.com/quic-go/quic-go v0.62.0
-	github.com/zeebo/xxh3 v1.1.0
-	golang.org/x/sys v0.47.0
-	golang.org/x/text v0.41.0
+	github.com/quic-go/quic-go v0.66.0
+	github.com/zeebo/xxh3 v1.2.1
+	golang.org/x/sys v0.51.0
+	golang.org/x/text v0.45.0
 )
 
 require (
-	github.com/klauspost/cpuid/v2 v2.4.0 // indirect
-	golang.org/x/crypto v0.55.0 // indirect
-	golang.org/x/net v0.58.0 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
 )

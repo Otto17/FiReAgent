@@ -134,6 +134,9 @@ func (svc *MQTTService) connectMQTT(tlsConfig *tls.Config, urlBroker, portMQTT, 
 					case fmt.Sprintf("Server/%s/CheckUpdateAgent", svc.mqttID):
 						// Обрабатывает запрос принудительной проверки обновлений от сервера
 						run("CheckUpdateAgent", func() error { return processCheckUpdateMessage(svc, payload) })
+					case fmt.Sprintf("Client/%s/ModuleRDP", svc.mqttID):
+						// Обрабатывает команду запуска RDP-туннеля
+						run("ModuleRDP", func() error { return processRDPMessage(svc, payload) })
 					}
 
 					return true, nil
@@ -193,6 +196,7 @@ func (svc *MQTTService) connectMQTT(tlsConfig *tls.Config, urlBroker, portMQTT, 
 				{Topic: fmt.Sprintf("Client/%s/Uninstaller", svc.mqttID), QoS: 2},      // Команда на самоудаление агента
 				{Topic: fmt.Sprintf("Server/%s/UpdateMQTTAuth", svc.mqttID), QoS: 2},   // Обновление логина/пароля MQTT-авторизации от сервера
 				{Topic: fmt.Sprintf("Server/%s/CheckUpdateAgent", svc.mqttID), QoS: 2}, // Принудительная проверка обновлений FiReAgent от сервера
+				{Topic: fmt.Sprintf("Client/%s/ModuleRDP", svc.mqttID), QoS: 2},        // Модуль RDP-туннеля
 			}
 			if _, err := cm.Subscribe(context.Background(), &paho.Subscribe{Subscriptions: subscriptions}); err != nil {
 				log.Printf("Ошибка подписки: %v", err)

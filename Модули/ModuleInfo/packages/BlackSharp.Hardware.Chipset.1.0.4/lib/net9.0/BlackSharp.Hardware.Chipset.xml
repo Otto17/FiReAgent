@@ -1,0 +1,578 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>BlackSharp.Hardware.Chipset</name>
+    </assembly>
+    <members>
+        <member name="T:BlackSharp.Hardware.Chipset.Detection.AmdPmtClockLayoutDatabase">
+            <summary>
+            Provides the AMD PMT clock layout database implementation used by the hardware monitoring system.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtClockLayoutDatabase.s_layouts">
+            <summary>
+            Stores the known layouts entries used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtClockLayoutDatabase.s_readOnlyLayouts">
+            <summary>
+            Stores the known read only layouts entries used by this component.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Detection.AmdPmtClockLayoutDatabase.GetLayouts">
+            <summary>
+            Retrieves layouts.
+            </summary>
+            <returns>The requested layouts entries.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Detection.AmdPmtClockLayoutDatabase.TryGet(System.UInt32,BlackSharp.Hardware.Chipset.Models.AmdPmtClockLayoutInfo@)">
+            <summary>
+            Attempts to get.
+            </summary>
+            <param name="version">The version used by the operation.</param>
+            <param name="layout">When this method returns, contains the layout result.</param>
+            <returns><see langword="true"/> when the operation succeeds; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Chipset.Detection.AmdPmtConfigurationResolver">
+            <summary>
+            Resolves AMD PMT configuration metadata from the available identifiers.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Detection.AmdPmtConfigurationResolver.TryGetMessageProfile(System.Int32,System.Int32,BlackSharp.Hardware.Chipset.Models.AmdPmtMessageProfile@)">
+            <summary>
+            Attempts to get message profile.
+            </summary>
+            <param name="family">The family used by the operation.</param>
+            <param name="model">The model used by the operation.</param>
+            <param name="profile">When this method returns, contains the profile result.</param>
+            <returns><see langword="true"/> when the operation succeeds; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase">
+            <summary>
+            Provides the AMD PMT message profile database implementation used by the hardware monitoring system.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.Family17h">
+            <summary>
+            Defines the fixed family 1 value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.Family19h">
+            <summary>
+            Defines the fixed family 1 value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.Family1Ah">
+            <summary>
+            Defines the fixed family 1 ah value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.NoMessage">
+            <summary>
+            Defines the fixed no message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.NoArgument">
+            <summary>
+            Defines the fixed no argument value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ArgumentRegister3">
+            <summary>
+            Defines the fixed argument register 3 value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileAVersionMessage">
+            <summary>
+            Defines the fixed profile A version message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileATransferMessage">
+            <summary>
+            Defines the fixed profile A transfer message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileAAddressMessage">
+            <summary>
+            Defines the fixed profile A address message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileBVersionMessage">
+            <summary>
+            Defines the fixed profile B version message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileBTransferMessage">
+            <summary>
+            Defines the fixed profile B transfer message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileBAddressMessage">
+            <summary>
+            Defines the fixed profile B address message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileCEnableMessage">
+            <summary>
+            Defines the fixed profile C enable message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileCVersionMessage">
+            <summary>
+            Defines the fixed profile C version message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileCTransferMessage">
+            <summary>
+            Defines the fixed profile C transfer message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileCSetMessage">
+            <summary>
+            Defines the fixed profile C set message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileCAddressMessage">
+            <summary>
+            Defines the fixed profile C address message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileDVersionMessage">
+            <summary>
+            Defines the fixed profile D version message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileDTransferMessage">
+            <summary>
+            Defines the fixed profile D transfer message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileDSetMessage">
+            <summary>
+            Defines the fixed profile D set message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileDAddressMessage">
+            <summary>
+            Defines the fixed profile D address message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileEVersionMessage">
+            <summary>
+            Defines the fixed profile E version message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileETransferMessage">
+            <summary>
+            Defines the fixed profile E transfer message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.ProfileEAddressMessage">
+            <summary>
+            Defines the fixed profile E address message value used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.s_profileA">
+            <summary>
+            Stores the shared profile A state used across component instances.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.s_profileB0">
+            <summary>
+            Stores the shared profile B0 state used across component instances.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.s_profileB3">
+            <summary>
+            Stores the shared profile B3 state used across component instances.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.s_profileC">
+            <summary>
+            Stores the shared profile C state used across component instances.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.s_profileD">
+            <summary>
+            Stores the shared profile D state used across component instances.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.s_profileE">
+            <summary>
+            Stores the shared profile E state used across component instances.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.TryGet(System.Int32,System.Int32,BlackSharp.Hardware.Chipset.Models.AmdPmtMessageProfile@)">
+            <summary>
+            Attempts to get.
+            </summary>
+            <param name="family">The family used by the operation.</param>
+            <param name="model">The model used by the operation.</param>
+            <param name="profile">When this method returns, contains the profile result.</param>
+            <returns><see langword="true"/> when the operation succeeds; otherwise, <see langword="false"/>.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Detection.AmdPmtMessageProfileDatabase.CreateFamilyModel(System.Int32,System.Int32)">
+            <summary>
+            Creates family model.
+            </summary>
+            <param name="family">The family used by the operation.</param>
+            <param name="model">The model used by the operation.</param>
+            <returns>A new family model instance.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware">
+            <summary>
+            Exposes an independently identified Intel PCH thermal sensor.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware.#ctor(System.String,System.String,BlackSharp.Hardware.Chipset.Sensors.IIntelPchTemperatureSource)">
+            <summary>
+            Initializes a PCH temperature source.
+            </summary>
+            <param name="id">The stable hardware identifier.</param>
+            <param name="model">The PCI identity or Linux thermal-zone model.</param>
+            <param name="temperatureSource">The source of PCH temperature readings.</param>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware._temperatureSource">
+            <summary>
+            Supplies samples for the PCH temperature sensor.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware._sensors">
+            <summary>
+            Maintains sensor visibility across transient failures.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware._temperature">
+            <summary>
+            Stores the current PCH temperature measurement.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware.ID">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware.Name">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware.HardwareType">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware.Manufacturer">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware.Model">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware.SerialNumber">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware.Information">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware.Sensors">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware.Controls">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware.SubHardware">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware.LastRefreshSucceeded">
+            <inheritdoc/>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware.Refresh">
+            <inheritdoc/>
+        </member>
+        <member name="T:BlackSharp.Hardware.Chipset.Models.AmdPmtClockLayoutInfo">
+            <summary>
+            Provides the AMD PMT clock layout info implementation used by the hardware monitoring system.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Models.AmdPmtClockLayoutInfo.#ctor(System.UInt32,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Chipset.Models.AmdPmtClockLayoutInfo"/> class.
+            </summary>
+            <param name="version">The version used by the operation.</param>
+            <param name="tableLength">The table length used by the operation.</param>
+            <param name="infinityFabricClockOffset">The infinity fabric clock offset used by the operation.</param>
+            <param name="memoryControllerClockOffset">The memory controller clock offset used by the operation.</param>
+            <param name="memoryClockOffset">The memory clock offset used by the operation.</param>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Models.AmdPmtClockLayoutInfo.Version">
+            <summary>
+            Gets the version.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Models.AmdPmtClockLayoutInfo.TableLength">
+            <summary>
+            Gets the table length.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Models.AmdPmtClockLayoutInfo.InfinityFabricClockOffset">
+            <summary>
+            Gets the infinity fabric clock offset.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Models.AmdPmtClockLayoutInfo.MemoryControllerClockOffset">
+            <summary>
+            Gets the memory controller clock offset.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Models.AmdPmtClockLayoutInfo.MemoryClockOffset">
+            <summary>
+            Gets the memory clock offset.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Chipset.Models.AmdPmtMessageProfile">
+            <summary>
+            Provides the AMD PMT message profile implementation used by the hardware monitoring system.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Models.AmdPmtMessageProfile.#ctor(System.UInt32,System.UInt32,System.UInt32,System.UInt32,System.UInt32,System.UInt32,System.UInt32,System.UInt32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Chipset.Models.AmdPmtMessageProfile"/> class.
+            </summary>
+            <param name="enableMessage">The enable message used by the operation.</param>
+            <param name="versionMessage">The version message used by the operation.</param>
+            <param name="transferMessage">The transfer message used by the operation.</param>
+            <param name="transferArgument">The transfer argument used by the operation.</param>
+            <param name="setMessage">The set message used by the operation.</param>
+            <param name="setArgument">The set argument used by the operation.</param>
+            <param name="addressMessage">The address message used by the operation.</param>
+            <param name="addressArgument">The address argument used by the operation.</param>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Models.AmdPmtMessageProfile.EnableMessage">
+            <summary>
+            Gets the enable message.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Models.AmdPmtMessageProfile.VersionMessage">
+            <summary>
+            Gets the version message.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Models.AmdPmtMessageProfile.TransferMessage">
+            <summary>
+            Gets the transfer message.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Models.AmdPmtMessageProfile.TransferArgument">
+            <summary>
+            Gets the transfer argument.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Models.AmdPmtMessageProfile.SetMessage">
+            <summary>
+            Gets the set message.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Models.AmdPmtMessageProfile.SetArgument">
+            <summary>
+            Gets the set argument.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Models.AmdPmtMessageProfile.AddressMessage">
+            <summary>
+            Gets the address message.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Models.AmdPmtMessageProfile.AddressArgument">
+            <summary>
+            Gets the address argument.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider">
+            <summary>
+            Discovers Intel PCH thermal telemetry through validated PCI identities and read-only register access.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.#ctor">
+            <summary>
+            Initializes the chipset provider and its dependencies.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.#ctor(BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProviderOptions)">
+            <summary>
+            Initializes the provider with diagnostic-file options and no native register access.
+            </summary>
+            <param name="options">The provider options.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.#ctor(BlackSharp.Driver.Devices.DriverDevice)">
+            <summary>
+            Initializes the provider with optional native register access.
+            </summary>
+            <param name="driver">The hardware access device used for PCH register reads.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.#ctor(BlackSharp.Driver.Devices.DriverDevice,BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProviderOptions)">
+            <summary>
+            Initializes the provider with optional native register access and diagnostic-file options.
+            </summary>
+            <param name="driver">The hardware access device used for PCH register reads.</param>
+            <param name="options">The provider options.</param>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.LinuxPciRoot">
+            <summary>
+            Contains the Linux PCI device directory.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.IntelVendorID">
+            <summary>
+            Identifies Intel in PCI device names.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.ThermalBARRoute">
+            <summary>
+            Selects the temperature register within a thermal PCI BAR.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.FixedPWRMRoute">
+            <summary>
+            Selects the temperature register within the fixed PWRM window.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.RawTemperatureMask">
+            <summary>
+            Selects the nine temperature bits of either native register layout.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.FixedPWRMValidBit">
+            <summary>
+            Indicates that a fixed-PWRM temperature sample is valid.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.FixedPWRMSignBit">
+            <summary>
+            Identifies the sign bit of the nine-bit fixed-PWRM temperature.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.FixedPWRMSignedRange">
+            <summary>
+            Converts a negative nine-bit fixed-PWRM value to a signed integer.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.FixedPWRMTemperatureAddress">
+            <summary>
+            Fixed physical PWRM temperature-status register used by supported recent Intel PCH generations.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.FixedPWRMDeviceIDs">
+            <summary>
+            Intel PCH PCI IDs whose fixed PWRM temperature route is supported by the Windows driver.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider._driver">
+            <summary>
+            Stores the optional hardware access device.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider._hardwareChangeTracker">
+            <summary>
+            Preserves hardware identities during rediscovery.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.Hardware">
+            <summary>
+            Gets the currently discovered PCH devices.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.DiscoverHardware">
+            <inheritdoc/>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.RediscoverHardware">
+            <inheritdoc/>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.DiscoverLinuxHardware(System.String,BlackSharp.Hardware.Chipset.Sensors.IIntelPchTemperatureSource,System.Collections.Generic.IReadOnlyDictionary{System.String,BlackSharp.Hardware.Chipset.Hardware.IntelPchHardware})">
+            <summary>
+            Projects supported PCI identities to Intel PCH hardware with readable temperature sensors.
+            </summary>
+            <param name="root">The Linux PCI device directory.</param>
+            <param name="temperatureSource">The source of fixed-PWRM temperature readings.</param>
+            <param name="existing">The previously discovered hardware by ID.</param>
+            <returns>The chipsets with available sensors.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.DecodeTemperature(BlackSharp.Driver.Interop.Structures.CPUIntelPchTemperaturePacket)">
+            <summary>
+            Converts a validated native PCH register according to its known layout.
+            </summary>
+            <param name="packet">The native register result.</param>
+            <returns>Temperature in Celsius, or no value for an invalid sample.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.DiscoverLinuxPchDeviceIDs(System.String)">
+            <summary>
+            Enumerates supported PCH PCI devices with the fixed PWRM temperature register.
+            </summary>
+            <param name="root">The Linux PCI device directory.</param>
+            <returns>Supported PCH device IDs.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.ReadLinuxTemperature">
+            <summary>
+            Reads the fixed PWRM register through the Linux native hardware backend.
+            </summary>
+            <returns>The decoded temperature, or no value when physical-memory access is unavailable.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.BlackSharp#Hardware#Chipset#Sensors#IIntelPchTemperatureSource#ReadTemperature">
+            <inheritdoc/>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProvider.ReadWindowsTemperature">
+            <summary>
+            Requests the Intel PCH temperature from the Windows driver and decodes successful responses.
+            </summary>
+            <returns>The decoded temperature, or no value when the device is unavailable.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProviderOptions">
+            <summary>
+            Configures the chipset provider's diagnostic file destination.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Provider.ChipsetHardwareProviderOptions.LogFilePath">
+            <summary>
+            Gets or sets an optional destination for this assembly's diagnostic file.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Chipset.Sensors.ChipsetSensor">
+            <summary>
+            Represents a localized chipset measurement.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Sensors.ChipsetSensor.#ctor(System.String,BlackSharp.Hardware.Localization.SensorNameKey,BlackSharp.Hardware.Abstractions.Enums.SensorType,System.String)">
+            <summary>
+            Initializes one chipset sensor.
+            </summary>
+            <param name="id">The stable sensor identifier.</param>
+            <param name="name">The localized sensor name.</param>
+            <param name="type">The sensor type.</param>
+            <param name="unit">The measurement unit.</param>
+        </member>
+        <member name="F:BlackSharp.Hardware.Chipset.Sensors.ChipsetSensor._name">
+            <summary>
+            Resolves the name for the current UI culture.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Sensors.ChipsetSensor.ID">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Sensors.ChipsetSensor.Name">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Sensors.ChipsetSensor.SensorType">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Sensors.ChipsetSensor.Value">
+            <inheritdoc/>
+        </member>
+        <member name="P:BlackSharp.Hardware.Chipset.Sensors.ChipsetSensor.Unit">
+            <inheritdoc/>
+        </member>
+        <member name="T:BlackSharp.Hardware.Chipset.Sensors.IIntelPchTemperatureSource">
+            <summary>
+            Supplies the decoded temperature of the Intel platform controller hub.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Chipset.Sensors.IIntelPchTemperatureSource.ReadTemperature">
+            <summary>
+            Reads the current PCH temperature.
+            </summary>
+            <returns>The temperature in degrees Celsius, or <see langword="null"/> if it is unavailable.</returns>
+        </member>
+    </members>
+</doc>

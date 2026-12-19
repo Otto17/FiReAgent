@@ -25,7 +25,7 @@ import (
 )
 
 const (
-	CurrentVersion = "28.08.26" // Текущая версия ClientUpdater в формате "дд.мм.гг"
+	CurrentVersion = "15.12.26" // Текущая версия ClientUpdater в формате "дд.мм.гг"
 
 	exeName         = "FiReAgent.exe"                                                 // Главный исполняемый файл агента, который будет останавливаться (служба) пред обновлением и запускаться после
 	zipAssetPattern = `^FiReAgent-([0-9]{2}\.[0-9]{2}\.[0-9]{2})-windows-amd64\.zip$` // Шаблон имени ZIP-ассета релиза "FiReAgent-дд.мм.гг-windows-amd64.zip"

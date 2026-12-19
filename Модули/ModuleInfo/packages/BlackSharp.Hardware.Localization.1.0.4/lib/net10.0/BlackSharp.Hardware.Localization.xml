@@ -1,0 +1,3356 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>BlackSharp.Hardware.Localization</name>
+    </assembly>
+    <members>
+        <member name="T:BlackSharp.Hardware.Localization.HardwareLocalization">
+            <summary>
+            Provides the runtime culture shared by all hardware translations.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Localization.HardwareLocalization.Culture">
+            <summary>
+            Gets or sets the culture used for hardware translations.
+            </summary>
+            <remarks>
+            A <see langword="null"/> value uses <see cref="P:System.Globalization.CultureInfo.CurrentUICulture"/> at access time.
+            </remarks>
+        </member>
+        <member name="P:BlackSharp.Hardware.Localization.HardwareLocalization.CurrentCulture">
+            <summary>
+            Gets the culture currently used to resolve hardware texts.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Localization.HardwareTextKey">
+            <summary>
+            Identifies localized hardware information and value texts.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ASCIISignature">
+            <summary>
+            Identifies the ASCII signature hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.AuthenticityControllerVendor">
+            <summary>
+            Labels the reported PCI controller vendor ID.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.AuthenticityExpectedControllerVendor">
+            <summary>
+            Labels the expected PCI controller vendor ID.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.AuthenticityFarmFirmware">
+            <summary>
+            Labels the firmware reported in the FARM log.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.AuthenticityFarmSerial">
+            <summary>
+            Labels the serial number reported in the FARM log.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.AuthenticityReportedFirmware">
+            <summary>
+            Labels the drive's reported firmware.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.AuthenticityReportedSerial">
+            <summary>
+            Labels the drive's reported serial number.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.AuthenticityValidation">
+            <summary>
+            Labels the drive authenticity assessment.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.AuthenticityValidationControllerMismatch">
+            <summary>
+            Explains a PCI controller vendor mismatch.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.AuthenticityValidationIdentityMismatch">
+            <summary>
+            Explains a discrepancy between the reported drive identity and FARM.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.AuthenticityValidationKnownFirmware">
+            <summary>
+            Explains a model and firmware combination observed on counterfeit drives.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.AuthenticityValidationNoDiscrepancy">
+            <summary>
+            Describes an assessment without a detected mismatch.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.AuthenticityValidationUnavailable">
+            <summary>
+            Describes an assessment without enough data.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Bad">
+            <summary>
+            Identifies the bad hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.BaseboardCount">
+            <summary>
+            Identifies the baseboard count hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.BaseCRC">
+            <summary>
+            Identifies the base CRC hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Battery">
+            <summary>
+            Identifies the battery hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.BatteryTag">
+            <summary>
+            Identifies the battery tag hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.BooleanFalse">
+            <summary>
+            Identifies the boolean false hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.BooleanTrue">
+            <summary>
+            Identifies the boolean true hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.BooleanUnit">
+            <summary>
+            Identifies the localized boolean unit.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Capabilities">
+            <summary>
+            Identifies the capabilities hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Capacity">
+            <summary>
+            Identifies the capacity hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.CASLatenciesSupported">
+            <summary>
+            Identifies the CAS latencies supported hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Caution">
+            <summary>
+            Identifies the caution hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Chemistry">
+            <summary>
+            Identifies the chemistry hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ChemistryAlkalineManganese">
+            <summary>
+            Identifies the chemistry alkaline manganese hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ChemistryLeadAcid">
+            <summary>
+            Identifies the chemistry lead acid hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ChemistryLithiumIon">
+            <summary>
+            Identifies the chemistry lithium ion hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ChemistryNickelCadmium">
+            <summary>
+            Identifies the chemistry nickel cadmium hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ChemistryNickelMetalHydride">
+            <summary>
+            Identifies the chemistry nickel metal hydride hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ChemistryNickelZinc">
+            <summary>
+            Identifies the chemistry nickel zinc hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.CriticalTemperature">
+            <summary>
+            Identifies the critical temperature hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.CycleCount">
+            <summary>
+            Identifies the cycle count hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.DellGlobalFanControlSafetyNote">
+            <summary>
+            Identifies the safety notice for global Dell firmware fan control.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.DMIRevision">
+            <summary>
+            Identifies the DMI revision hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.DRAMManufacturer">
+            <summary>
+            Identifies the DRAM manufacturer hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.DRAMStepping">
+            <summary>
+            Identifies the DRAM stepping hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.DriveLetter">
+            <summary>
+            Identifies the drive letter hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Endurant">
+            <summary>
+            Identifies the endurant hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.FanControlConfigurationWritesDisabledByOptions">
+            <summary>
+            Identifies the notice used when fan-control configuration writes are disabled in the options.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.FanControlWritesDisabledByOptions">
+            <summary>
+            Identifies the notice used when fan-control writes are disabled in the options.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.FanControlWritesLimited">
+            <summary>
+            Identifies the notice used when fan-control writes are limited to validated operations.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.FanControlWritesUnavailable">
+            <summary>
+            Identifies the notice used when fan-control writes are unavailable.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.FanCurveWritesDisabledByOptions">
+            <summary>
+            Identifies the notice used when fan-curve writes are disabled in the options.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Fields">
+            <summary>
+            Identifies the fields hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.FineGranularityRefreshRecoveryTime3DSDifferentLogicalRank">
+            <summary>
+            Identifies the fine granularity refresh recovery time for 3DS different logical rank hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.FineTimeBase">
+            <summary>
+            Identifies the fine time base hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.FirmwareVersion">
+            <summary>
+            Identifies the firmware version hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.FreeSpace">
+            <summary>
+            Identifies the free space hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.General">
+            <summary>
+            Identifies the general hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.GenericSuperIO">
+            <summary>
+            Identifies the generic super I/O hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Good">
+            <summary>
+            Identifies the good hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Handle">
+            <summary>
+            Identifies the handle hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.HasThermalSensor">
+            <summary>
+            Identifies the has thermal sensor hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.HealthDetails">
+            <summary>
+            Identifies the health details hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.HealthStatus">
+            <summary>
+            Identifies the health status hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Interface">
+            <summary>
+            Identifies the interface hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.IsRechargeable">
+            <summary>
+            Identifies the is rechargeable hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.LaneUnit">
+            <summary>
+            Identifies the localized PCI Express lane unit.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.LegionFanControlSafetyNote">
+            <summary>
+            Describes Legion RPM targets and the retained high-temperature curve point.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Length">
+            <summary>
+            Identifies the length hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Manufacturing">
+            <summary>
+            Identifies the manufacturing hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MaximumCycleTime">
+            <summary>
+            Identifies the maximum cycle time hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MediumTimeBase">
+            <summary>
+            Identifies the medium time base hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MemoryController">
+            <summary>
+            Identifies the memory controller hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MemoryType">
+            <summary>
+            Identifies the memory type hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumActivateToActivateDelayDifferentBankGroup">
+            <summary>
+            Identifies the minimum activate to activate delay different bank group hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumActivateToActivateDelaySameBankGroup">
+            <summary>
+            Identifies the minimum activate to activate delay same bank group hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumActivateToActivateDelayTime">
+            <summary>
+            Identifies the minimum activate to activate delay time hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumActiveToActiveRefreshDelayTime">
+            <summary>
+            Identifies the minimum active to active refresh delay time hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumActiveToPrechargeDelayTime">
+            <summary>
+            Identifies the minimum active to precharge delay time hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumCASLatencyTime">
+            <summary>
+            Identifies the minimum CAS latency time hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumCASToCASDelaySameBankGroup">
+            <summary>
+            Identifies the minimum CAS to CAS delay same bank group hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumCycleTime">
+            <summary>
+            Identifies the minimum cycle time hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumFourActivateWindowTime">
+            <summary>
+            Identifies the minimum four activate window time hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumRASToCASDelayTime">
+            <summary>
+            Identifies the minimum RAS to CAS delay time hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumReadToPrechargeTime">
+            <summary>
+            Identifies the minimum read to precharge time hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumRefreshRecoveryDelayTime">
+            <summary>
+            Identifies the minimum refresh recovery delay time hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumRefreshRecoveryDelayTime1">
+            <summary>
+            Identifies the minimum refresh recovery delay time 1 hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumRefreshRecoveryDelayTime2">
+            <summary>
+            Identifies the minimum refresh recovery delay time 2 hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumRefreshRecoveryDelayTime4">
+            <summary>
+            Identifies the minimum refresh recovery delay time 4 hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumRowPrechargeDelayTime">
+            <summary>
+            Identifies the minimum row precharge delay time hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumWriteRecoveryTime">
+            <summary>
+            Identifies the minimum write recovery time hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumWriteToReadTime">
+            <summary>
+            Identifies the minimum write to read time hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumWriteToReadTimeDifferentBankGroup">
+            <summary>
+            Identifies the minimum write to read time different bank group hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.MinimumWriteToReadTimeSameBankGroup">
+            <summary>
+            Identifies the minimum write to read time same bank group hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Module">
+            <summary>
+            Identifies the module hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ModuleManufacturer">
+            <summary>
+            Identifies the module manufacturer hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ModuleManufacturingDate">
+            <summary>
+            Identifies the module manufacturing date hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ModuleManufacturingLocation">
+            <summary>
+            Identifies the module manufacturing location hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ModuleMemoryBusWidth">
+            <summary>
+            Identifies the module memory bus width hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ModuleOrganization">
+            <summary>
+            Identifies the module organization hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ModulePartNumber">
+            <summary>
+            Identifies the module part number hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ModuleRevisionCode">
+            <summary>
+            Identifies the module revision code hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ModuleSerialNumber">
+            <summary>
+            Identifies the module serial number hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ModuleType">
+            <summary>
+            Identifies the module type hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Nominal">
+            <summary>
+            Identifies the nominal hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.NominalVoltage">
+            <summary>
+            Identifies the nominal voltage hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.None">
+            <summary>
+            Indicates that no hardware text key option is selected.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.NormalRefreshRecoveryTime3DSDifferentLogicalRank">
+            <summary>
+            Identifies the normal refresh recovery time for 3DS different logical rank hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Operable">
+            <summary>
+            Identifies the operable hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.PacketUnit">
+            <summary>
+            Identifies the localized packet unit.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Partition">
+            <summary>
+            Identifies the partition hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Partitions">
+            <summary>
+            Identifies the partitions hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.PMICCount">
+            <summary>
+            Identifies the PMIC count hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.PMICVoltageStepSize">
+            <summary>
+            Identifies the PMIC voltage step size hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.PowerOnTime">
+            <summary>
+            Identifies the power on time hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Present">
+            <summary>
+            Identifies the present hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Profile">
+            <summary>
+            Identifies the profile hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ProfileFlags">
+            <summary>
+            Identifies the profile flags hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Profiles">
+            <summary>
+            Identifies the profiles hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ProfileVoltages">
+            <summary>
+            Identifies the profile voltages hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.RatioUnit">
+            <summary>
+            Identifies the localized ratio unit.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.RelativeCapacity">
+            <summary>
+            Identifies the relative capacity hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.SameBankRefreshRecoveryTime">
+            <summary>
+            Identifies the same bank refresh recovery time hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.SameBankRefreshRecoveryTime3DSDifferentLogicalRank">
+            <summary>
+            Identifies the same bank refresh recovery time for 3DS different logical rank hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.SerialNumber">
+            <summary>
+            Identifies the serial number hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.SharedFanControlCommand">
+            <summary>
+            Identifies the notice used when a fan control shares a firmware command.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.ShortTerm">
+            <summary>
+            Identifies the short term hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.SmartAttributes">
+            <summary>
+            Identifies the SMART attributes hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.SMBIOS">
+            <summary>
+            Identifies the SMBIOS hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.SPD">
+            <summary>
+            Identifies the SPD hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.SPDByte">
+            <summary>
+            Identifies the SPD byte hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.SPDLength">
+            <summary>
+            Identifies the SPD length hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.SPDMemoryType">
+            <summary>
+            Identifies the SPD memory type hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.SPDRevision">
+            <summary>
+            Identifies the SPD revision hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Strings">
+            <summary>
+            Identifies the strings hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Structure">
+            <summary>
+            Identifies the structure hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.StructureCount">
+            <summary>
+            Identifies the structure count hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.StructureType">
+            <summary>
+            Identifies the structure type hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.SystemBattery">
+            <summary>
+            Identifies the system battery hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.TableLength">
+            <summary>
+            Identifies the table length hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.TimingFlags">
+            <summary>
+            Identifies the timing flags hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Timings">
+            <summary>
+            Identifies the timings hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Type">
+            <summary>
+            Identifies the type hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.UniqueID">
+            <summary>
+            Identifies the unique ID hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Unknown">
+            <summary>
+            Indicates that the hardware text key value could not be determined.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.UsageValidation">
+            <summary>
+            Labels the drive usage validation result.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.UsageValidationBaseline">
+            <summary>
+            Labels the baseline operating-hour counter.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.UsageValidationDiscrepancy">
+            <summary>
+            Describes a discrepancy in drive operating hours.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.UsageValidationFarm">
+            <summary>
+            Labels the operating hours from Seagate FARM.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.UsageValidationNoDiscrepancy">
+            <summary>
+            Describes a comparison with no higher reference counter.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.UsageValidationStatistics">
+            <summary>
+            Labels the operating hours from ATA Device Statistics.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.UsageValidationUnavailable">
+            <summary>
+            Describes a comparison with insufficient data.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Used20CallingMethod">
+            <summary>
+            Identifies the used 20 calling method hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Version">
+            <summary>
+            Identifies the version hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Voltage">
+            <summary>
+            Identifies the voltage hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.VoltageRegulator">
+            <summary>
+            Identifies the voltage regulator hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Voltages">
+            <summary>
+            Identifies the voltages hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.Warning">
+            <summary>
+            Identifies the warning hardware text key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextKey.WarningTemperature">
+            <summary>
+            Identifies the warning temperature hardware text key option.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Localization.HardwareTextTranslation">
+            <summary>
+            Resolves general hardware texts for the active runtime culture.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.HardwareTextTranslation.s_resourceManager">
+            <summary>
+            Stores the shared resource manager state used across component instances.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.HardwareTextTranslation.GetBoolean(System.Boolean)">
+            <summary>
+            Retrieves boolean.
+            </summary>
+            <param name="value">The value to use for get boolean.</param>
+            <returns>The requested boolean.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.HardwareTextTranslation.GetInvariantText(BlackSharp.Hardware.Localization.HardwareTextKey)">
+            <summary>
+            Retrieves invariant text.
+            </summary>
+            <param name="key">The key used by the operation.</param>
+            <returns>The requested invariant text.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.HardwareTextTranslation.GetText(BlackSharp.Hardware.Localization.HardwareTextKey)">
+            <summary>
+            Retrieves text.
+            </summary>
+            <param name="key">The key used by the operation.</param>
+            <returns>The requested text.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.HardwareTextTranslation.GetText(BlackSharp.Hardware.Localization.HardwareTextKey,System.Globalization.CultureInfo)">
+            <summary>
+            Retrieves text.
+            </summary>
+            <param name="key">The key used by the operation.</param>
+            <param name="culture">The culture used by the operation.</param>
+            <returns>The requested text.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Localization.LocalizedSensorName">
+            <summary>
+            Stores a sensor-name resource reference that is resolved for the active culture on demand.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.LocalizedSensorName.#ctor(BlackSharp.Hardware.Localization.SensorNameKey,System.Object[])">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Localization.LocalizedSensorName"/> class.
+            </summary>
+            <param name="key">The key used by the operation.</param>
+            <param name="formatArguments">The format arguments used by the operation.</param>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.LocalizedSensorName.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BlackSharp.Hardware.Localization.LocalizedSensorName"/> class.
+            </summary>
+            <param name="defaultText">The default text used by the operation.</param>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.LocalizedSensorName._defaultText">
+            <summary>
+            Defines the default localized sensor text.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.LocalizedSensorName._formatArguments">
+            <summary>
+            Stores the known format arguments entries used by this component.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.LocalizedSensorName._key">
+            <summary>
+            Stores the key state associated with this instance.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Localization.LocalizedSensorName.Text">
+            <summary>
+            Gets the text.
+            </summary>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.LocalizedSensorName.op_Implicit(BlackSharp.Hardware.Localization.SensorNameKey)~BlackSharp.Hardware.Localization.LocalizedSensorName">
+            <summary>
+            Converts the supplied value to <see cref="T:BlackSharp.Hardware.Localization.LocalizedSensorName"/>.
+            </summary>
+            <param name="key">The key used by the operation.</param>
+            <returns>The converted value.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.LocalizedSensorName.op_Implicit(System.String)~BlackSharp.Hardware.Localization.LocalizedSensorName">
+            <summary>
+            Converts the supplied value to <see cref="T:BlackSharp.Hardware.Localization.LocalizedSensorName"/>.
+            </summary>
+            <param name="defaultText">The default text used by the operation.</param>
+            <returns>The converted value.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.LocalizedSensorName.FromDefaultText(System.String)">
+            <summary>
+            Processes from default text for the localized sensor name component.
+            </summary>
+            <param name="defaultText">The default text used by the operation.</param>
+            <returns>The value produced by from default text.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.LocalizedSensorName.ToString">
+            <inheritdoc/>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.LocalizedSensorName.ResolveFormatArguments(System.Collections.Generic.IReadOnlyList{System.Object})">
+            <summary>
+            Resolves format arguments.
+            </summary>
+            <param name="arguments">The arguments used by the operation.</param>
+            <returns>The resolved format arguments entries.</returns>
+        </member>
+        <member name="T:BlackSharp.Hardware.Localization.SensorNameKey">
+            <summary>
+            Identifies a localized hardware sensor name.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ActiveProfile">
+            <summary>
+            Identifies the active profile sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.AirVolume">
+            <summary>
+            Identifies the air volume sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.AlarmBuffer1">
+            <summary>
+            Identifies the alarm buffer 1 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.AlarmBuffer2">
+            <summary>
+            Identifies the alarm buffer 2 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.AlarmLevel">
+            <summary>
+            Identifies the alarm level sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.AlarmState1">
+            <summary>
+            Identifies the alarm state 1 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.AlarmState2">
+            <summary>
+            Identifies the alarm state 2 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.AlarmTimer">
+            <summary>
+            Identifies the alarm timer sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Ambient">
+            <summary>
+            Identifies the ambient sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.AmbientTemperature">
+            <summary>
+            Identifies the ambient temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.AtxPowerTotal">
+            <summary>
+            Identifies the atx power total sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Auxiliary">
+            <summary>
+            Identifies the auxiliary sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.AuxiliaryController">
+            <summary>
+            Identifies the auxiliary controller sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.AuxiliaryFan">
+            <summary>
+            Identifies the auxiliary fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.AverageActiveCores">
+            <summary>
+            Identifies the average active cores sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.AverageEffectiveClock">
+            <summary>
+            Identifies the average effective clock sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.AverageInputVoltage">
+            <summary>
+            Identifies the average input voltage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.AveragePinVoltage">
+            <summary>
+            Identifies the average pin voltage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Backlight">
+            <summary>
+            Identifies the backlight sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.BalanceCurrentLimit">
+            <summary>
+            Identifies the balance current limit sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.BalancePowerLimit">
+            <summary>
+            Identifies the balance power limit sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.BaseboardAmbient">
+            <summary>
+            Identifies the baseboard ambient sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.BatteryTemperature">
+            <summary>
+            Identifies the battery temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.BusClock">
+            <summary>
+            Identifies the bus clock sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Channel">
+            <summary>
+            Identifies the channel sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ChannelCurrentNumber">
+            <summary>
+            Identifies the channel current number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ChannelInputVoltageNumber">
+            <summary>
+            Identifies the channel input voltage number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ChannelMosfetResistanceNumber">
+            <summary>
+            Identifies the channel mosfet resistance number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ChannelOutputVoltageNumber">
+            <summary>
+            Identifies the channel output voltage number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ChannelPowerLossNumber">
+            <summary>
+            Identifies the channel power loss number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ChannelPowerNumber">
+            <summary>
+            Identifies the channel power number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ChannelVoltageNumber">
+            <summary>
+            Identifies the channel voltage number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ChargeCurrent">
+            <summary>
+            Identifies the charge current sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ChargeDischargeCurrent">
+            <summary>
+            Identifies the charge discharge current sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ChargeDischargeRate">
+            <summary>
+            Identifies the charge discharge rate sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ChargeLevel">
+            <summary>
+            Identifies the charge level sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ChargeLevelEstimated">
+            <summary>
+            Identifies a charge level estimated from battery voltage.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Charger">
+            <summary>
+            Identifies the charger sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ChargeRate">
+            <summary>
+            Identifies the charge rate sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ChassisFan">
+            <summary>
+            Identifies the chassis fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Chipset">
+            <summary>
+            Identifies the chipset sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ChipsetFan">
+            <summary>
+            Identifies the chipset fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ChipTemperature">
+            <summary>
+            Identifies the chip temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Clock">
+            <summary>
+            Identifies the clock sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CombinedName">
+            <summary>
+            Identifies the combined name sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Conductivity">
+            <summary>
+            Identifies the conductivity sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ConfigurationVersion">
+            <summary>
+            Identifies the configuration version sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ConnectorInputTemperature">
+            <summary>
+            Identifies the connector input temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ConnectorOutputTemperature">
+            <summary>
+            Identifies the connector output temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ConnectorPinOvercurrent">
+            <summary>
+            Formats an overcurrent label with the connector and pin numbers.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ControllerChannelName">
+            <summary>
+            Identifies the controller channel name sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ControlMode">
+            <summary>
+            Identifies the control mode sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ControlName">
+            <summary>
+            Identifies the control name sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Coolant">
+            <summary>
+            Identifies the coolant sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CoolantTemperature">
+            <summary>
+            Identifies the coolant temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Core">
+            <summary>
+            Identifies the core sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CoreC3ResidencyNumber">
+            <summary>
+            Identifies the core C 3 residency number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CoreC6ResidencyNumber">
+            <summary>
+            Identifies the core C 6 residency number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CoreC7ResidencyNumber">
+            <summary>
+            Identifies the core C 7 residency number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CoreClockNumber">
+            <summary>
+            Identifies the core clock number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CoreCriticalTemperatureNumber">
+            <summary>
+            Identifies the core critical temperature number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CoreDistanceToTjMaxNumber">
+            <summary>
+            Identifies the core distance to tj max number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CoreEffectiveClockNumber">
+            <summary>
+            Identifies the core effective clock number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CoreEnergyNumber">
+            <summary>
+            Identifies the core energy number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CoreMax">
+            <summary>
+            Identifies the core max sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CoreNumber">
+            <summary>
+            Identifies the core number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CorePowerLimitExceededNumber">
+            <summary>
+            Identifies the core power limit exceeded number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CorePowerNumber">
+            <summary>
+            Identifies the core power number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CoreRatioNumber">
+            <summary>
+            Identifies the core ratio number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CoreThermalThrottlingNumber">
+            <summary>
+            Identifies the core thermal throttling number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CoreUsageNumber">
+            <summary>
+            Identifies the core usage number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CoreVoltageNumber">
+            <summary>
+            Identifies the core voltage number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Counter">
+            <summary>
+            Identifies the counter sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CounterNumber">
+            <summary>
+            Identifies the counter number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Cpu">
+            <summary>
+            Identifies the CPU sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuCcd">
+            <summary>
+            Identifies the CPU ccd sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuCcdTdieNumber">
+            <summary>
+            Identifies the CPU ccd tdie number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuCoolerCoolant">
+            <summary>
+            Identifies the CPU cooler coolant sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuCoresEnergy">
+            <summary>
+            Identifies the CPU cores energy sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuCoresPower">
+            <summary>
+            Identifies the CPU cores power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuCoreVoltage">
+            <summary>
+            Identifies the CPU core voltage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuCurrent">
+            <summary>
+            Identifies the CPU current sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuDpcUsage">
+            <summary>
+            Identifies the CPU dpc usage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuFan">
+            <summary>
+            Identifies the CPU fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuFanNumber">
+            <summary>
+            Identifies the numbered CPU fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuGraphicsEnergy">
+            <summary>
+            Identifies the CPU graphics energy sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuInternal">
+            <summary>
+            Identifies the internal CPU sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuInterruptUsage">
+            <summary>
+            Identifies the CPU interrupt usage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuIo">
+            <summary>
+            Identifies the CPU input/output sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuKernelUsage">
+            <summary>
+            Identifies the CPU kernel usage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuLiquidCoolingPumpNumber">
+            <summary>
+            Identifies the name format for a numbered CPU liquid-cooling pump.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuOptionalFan">
+            <summary>
+            Identifies the optional CPU fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuPackage">
+            <summary>
+            Identifies the CPU package sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuPackageDistanceToTemperatureTarget">
+            <summary>
+            Identifies the CPU package distance to temperature target sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuPackageEnergy">
+            <summary>
+            Identifies the CPU package energy sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuPackageNumber">
+            <summary>
+            Identifies the CPU package number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuPackagePower">
+            <summary>
+            Identifies the CPU package power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuPackagePowerLimit1">
+            <summary>
+            Identifies the CPU package power limit 1 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuPackagePowerLimit2">
+            <summary>
+            Identifies the CPU package power limit 2 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuPeci">
+            <summary>
+            Identifies the CPU peci sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuPower">
+            <summary>
+            Identifies the CPU power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuPump">
+            <summary>
+            Identifies the CPU pump sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuTctl">
+            <summary>
+            Identifies the CPU tctl sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuTctlTdie">
+            <summary>
+            Identifies the CPU tctl tdie sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuTdie">
+            <summary>
+            Identifies the CPU tdie sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuTemperatureNumber">
+            <summary>
+            Identifies the temperature sensor name format for a numbered CPU.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuUserUsage">
+            <summary>
+            Identifies the CPU user usage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuVccin">
+            <summary>
+            Identifies the CPU VCCIN sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CpuVrm">
+            <summary>
+            Identifies the CPU voltage-regulator sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CriticalTemperature">
+            <summary>
+            Identifies the critical temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Cta861AmdVendorSpecificDataBlock">
+            <summary>
+            Identifies the cta 861 AMD vendor specific data block sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Current">
+            <summary>
+            Identifies the current sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CurrentDeviation">
+            <summary>
+            Identifies the current deviation sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.CurrentImbalance">
+            <summary>
+            Identifies the current imbalance sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DataDownloaded">
+            <summary>
+            Identifies the data downloaded sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DataUploaded">
+            <summary>
+            Identifies the data uploaded sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DdcCiMonitorConfigurationApi">
+            <summary>
+            Identifies the ddc ci monitor configuration API sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DedicatedMemoryUsed">
+            <summary>
+            Identifies the dedicated memory used sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DegradationLevel">
+            <summary>
+            Identifies the degradation level sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DesignedCapacity">
+            <summary>
+            Identifies the designed capacity sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Dimm">
+            <summary>
+            Identifies the dimm sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DimmNumber">
+            <summary>
+            Identifies the dimm number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DirectCurrentInput">
+            <summary>
+            Identifies the direct-current input sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DischargeCurrent">
+            <summary>
+            Identifies the discharge current sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DischargeRate">
+            <summary>
+            Identifies the discharge rate sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DiscreteGpuFan">
+            <summary>
+            Identifies the discrete GPU fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DiscreteGpuVrm">
+            <summary>
+            Identifies the discrete GPU voltage-regulator sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Display">
+            <summary>
+            Identifies the display sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DisplayIDDisplayDeviceDataBlock">
+            <summary>
+            Identifies the display ID display device data block sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DisplayIDDisplayParametersDataBlock">
+            <summary>
+            Identifies the display ID display parameters data block sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DissipatedPower">
+            <summary>
+            Identifies the dissipated power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DockingFormat">
+            <summary>
+            Identifies the docking sensor name format key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DownloadSpeed">
+            <summary>
+            Identifies the download speed sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.DownloadUtilization">
+            <summary>
+            Identifies the download utilization sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.EdidDisplayModel">
+            <summary>
+            Identifies the EDID display model sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Efficiency">
+            <summary>
+            Identifies the efficiency sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Energy">
+            <summary>
+            Identifies the energy sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.EpsPowerTotal">
+            <summary>
+            Identifies the eps power total sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.EstimatedInputPower">
+            <summary>
+            Identifies the estimated input power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Ext1">
+            <summary>
+            Identifies the ext 1 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Ext2">
+            <summary>
+            Identifies the ext 2 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.External">
+            <summary>
+            Identifies the external sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ExternalFan">
+            <summary>
+            Identifies the external fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ExternalFanControl">
+            <summary>
+            Identifies the external fan control sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ExternalFanVrm">
+            <summary>
+            Identifies the external fan VRM sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ExternalSensor">
+            <summary>
+            Identifies the external sensor sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ExternalTemperature">
+            <summary>
+            Identifies the external temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ExternalTemperatureAlarm">
+            <summary>
+            Identifies the external temperature alarm sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Fan">
+            <summary>
+            Identifies the fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Fan1NotConnected">
+            <summary>
+            Identifies the fan 1 not connected sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Fan1Stalled">
+            <summary>
+            Identifies the fan 1 stalled sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Fan2NotConnected">
+            <summary>
+            Identifies the fan 2 not connected sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Fan2Stalled">
+            <summary>
+            Identifies the fan 2 stalled sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Fan3NotConnected">
+            <summary>
+            Identifies the fan 3 not connected sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Fan3Stalled">
+            <summary>
+            Identifies the fan 3 stalled sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Fan4NotConnected">
+            <summary>
+            Identifies the fan 4 not connected sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Fan4Stalled">
+            <summary>
+            Identifies the fan 4 stalled sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FanActualDuty">
+            <summary>
+            Names the reported fan duty.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FanCalculatedDuty">
+            <summary>
+            Names the fan duty calculated by the device.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FanControl">
+            <summary>
+            Identifies the fan control sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FanControlNumber">
+            <summary>
+            Identifies the fan control number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FanDuty">
+            <summary>
+            Identifies the fan duty sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FanFailure">
+            <summary>
+            Names the fan failure flag.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FanModeCode">
+            <summary>
+            Names the mode code reported by the fan controller.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FanNominalSpeedFormat">
+            <summary>
+            Formats the nominal speed label for a named fan.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FanNotConnected">
+            <summary>
+            Identifies the fan not connected sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FanNumber">
+            <summary>
+            Identifies the fan number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FanPower">
+            <summary>
+            Identifies the fan power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FanRequestedDuty">
+            <summary>
+            Names the fan duty requested from the device.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Fans">
+            <summary>
+            Identifies the fans sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FansControl">
+            <summary>
+            Identifies the fans control sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FanSpaceNumber">
+            <summary>
+            Identifies the fan space number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FanSpeedToleranceRawFormat">
+            <summary>
+            Formats the raw speed tolerance label for a named fan.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FanVoltage">
+            <summary>
+            Identifies the fan voltage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FaultsLog">
+            <summary>
+            Identifies the faults log sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FaultsLogName">
+            <summary>
+            Identifies the faults log name sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FaultsStatus">
+            <summary>
+            Identifies the faults status sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FaultsStatusName">
+            <summary>
+            Identifies the faults status name sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FillLevel">
+            <summary>
+            Identifies the fill level sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Flow">
+            <summary>
+            Identifies the flow sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FlowAlarm">
+            <summary>
+            Identifies the flow alarm sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FreeSpace">
+            <summary>
+            Identifies the free space sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FrontChassisFanNumber">
+            <summary>
+            Identifies the name format for a numbered front chassis fan.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FrontFan">
+            <summary>
+            Identifies the front fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.FullyChargedCapacity">
+            <summary>
+            Identifies the fully charged capacity sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GearMode">
+            <summary>
+            Identifies the gear mode sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Gpu12VHPWRConnectorTotalPower">
+            <summary>
+            Identifies the GPU 12VHPWR connector total power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Gpu12VHPWRPinCurrentNumber">
+            <summary>
+            Identifies the GPU 12VHPWR pin current number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Gpu12VHPWRPinPowerNumber">
+            <summary>
+            Identifies the GPU 12VHPWR pin power number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Gpu12VHPWRPinVoltageNumber">
+            <summary>
+            Identifies the GPU 12VHPWR pin voltage number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Gpu3DLoad">
+            <summary>
+            Identifies the GPU 3D load sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuBoard">
+            <summary>
+            Identifies the GPU board sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuBoardInputCurrent">
+            <summary>
+            Identifies GPU board-input current.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuBoardPowerNumber">
+            <summary>
+            Identifies an additional numbered GPU board-power channel.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuComputeLoad">
+            <summary>
+            Identifies the GPU compute load sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuCoolerCoolant">
+            <summary>
+            Identifies the GPU cooler coolant sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuCopyLoad">
+            <summary>
+            Identifies the GPU copy load sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuCore">
+            <summary>
+            Identifies the GPU core sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuCoreLoad">
+            <summary>
+            Identifies the GPU core load sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuCoreVID">
+            <summary>
+            Identifies the GPU core voltage request sensor name.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuDispIOTemperature">
+            <summary>
+            Identifies the GPU display I/O temperature sensor name.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuFan">
+            <summary>
+            Identifies the GPU fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuFanDuty">
+            <summary>
+            Identifies the GPU fan duty sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuFanDutyNumber">
+            <summary>
+            Identifies the GPU fan duty number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuFanNumber">
+            <summary>
+            Identifies the GPU fan number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuGTUsage">
+            <summary>
+            Identifies the GPU GT slice utilization sensor name.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuHotSpot">
+            <summary>
+            Identifies the GPU hot spot sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuHotSpotSensorNumber">
+            <summary>
+            Identifies the GPU hot spot sensor number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuLiquid">
+            <summary>
+            Identifies the GPU liquid sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuMeasuredCoreClock">
+            <summary>
+            Identifies the GPU measured core clock sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuMeasuredCrossbarClock">
+            <summary>
+            Identifies the GPU measured crossbar clock sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuMeasuredMemoryClock">
+            <summary>
+            Identifies the GPU measured memory clock sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuMediaEngineLoad">
+            <summary>
+            Identifies the GPU media engine utilization sensor name.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuMemory">
+            <summary>
+            Identifies the GPU memory sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuMemoryBandwidth">
+            <summary>
+            Identifies the GPU memory bandwidth sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuMemoryChipBackTemperature">
+            <summary>
+            Identifies the GPU memory chip back temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuMemoryChipTemperature">
+            <summary>
+            Identifies the GPU memory chip temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuMemoryJunction">
+            <summary>
+            Identifies the GPU memory junction temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuMemoryLoad">
+            <summary>
+            Identifies the GPU memory load sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuMemoryRead">
+            <summary>
+            Identifies the GPU memory read sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuMemoryTemperatureNumber">
+            <summary>
+            Identifies the GPU memory temperature number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuMemoryWrite">
+            <summary>
+            Identifies the GPU memory write sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuMsvddCurrent">
+            <summary>
+            Identifies GPU MSVDD current.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuNvvddCurrent">
+            <summary>
+            Identifies GPU NVVDD current.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPackage">
+            <summary>
+            Identifies the GPU package sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPlx">
+            <summary>
+            Identifies the GPU plx sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerLimit">
+            <summary>
+            Identifies the active GPU power limit.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerLimitDefault">
+            <summary>
+            Identifies the default GPU power limit.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerLimitMaximum">
+            <summary>
+            Identifies the maximum configurable GPU power limit.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerPolicyNumber">
+            <summary>
+            Identifies an otherwise unnamed numbered GPU power-policy domain.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerRailBoard">
+            <summary>
+            Identifies the numbered power-monitor board rail label.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerRailChannel">
+            <summary>
+            Identifies the sensor-name qualifier for a repeated power-monitor rail ID.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerRailConnector">
+            <summary>
+            Identifies the external connector label by pin count and connector number.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerRailCore">
+            <summary>
+            Identifies a GPU core rail label.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerRailEstimated">
+            <summary>
+            Identifies the sensor-name qualifier for a power-monitor estimation channel.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerRailHighVoltage">
+            <summary>
+            Identifies the numbered high-voltage rail label.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerRailInput">
+            <summary>
+            Identifies the GPU input rail sensor name format.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerRailMemory">
+            <summary>
+            Identifies a GPU memory rail label.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerRailMiscellaneous">
+            <summary>
+            Identifies the numbered miscellaneous rail label.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerRailOutput">
+            <summary>
+            Identifies the GPU output rail sensor name format.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerRailQuantity">
+            <summary>
+            Identifies the GPU rail sensor name format for an unspecified direction.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerRailSum">
+            <summary>
+            Identifies the sensor-name qualifier for a power-monitor summation channel.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerRailTotal">
+            <summary>
+            Identifies the total GPU rail label.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerRailUnknown">
+            <summary>
+            Identifies the GPU rail sensor name format with native rail ID and channel index.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPowerTotal">
+            <summary>
+            Identifies the GPU power total sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPsu">
+            <summary>
+            Identifies the GPU PSU sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPsuFanFault">
+            <summary>
+            Identifies the GPU PSU fan fault sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPsuVoltageStatus">
+            <summary>
+            Identifies the GPU PSU voltage status sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuPump">
+            <summary>
+            Identifies the GPU pump sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuRepairStatus">
+            <summary>
+            Identifies the GPU repair status sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuResetReasons">
+            <summary>
+            Identifies the GPU reset reasons sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuShader">
+            <summary>
+            Identifies the GPU shader sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuSoc">
+            <summary>
+            Identifies the GPU soc sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuSocVrm">
+            <summary>
+            Identifies the GPU soc VRM sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuSystemAgent">
+            <summary>
+            Identifies the GPU system agent sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuSystemAgentController">
+            <summary>
+            Identifies the GPU system agent controller sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuThermalDiode">
+            <summary>
+            Identifies the GPU thermal diode sensor name.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuThermalLimit">
+            <summary>
+            Identifies the GPU thermal limit sensor name.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuVideo">
+            <summary>
+            Identifies the GPU video sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuVramVrm">
+            <summary>
+            Identifies the GPU VRAM VRM sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GpuVrm">
+            <summary>
+            Identifies the GPU VRM sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GridFanControlNumber">
+            <summary>
+            Identifies the grid fan control number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GridFanNumber">
+            <summary>
+            Identifies the grid fan number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GridNoise">
+            <summary>
+            Identifies the grid noise sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.GtCoresPower">
+            <summary>
+            Identifies the gt cores power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.HotspotTemperature">
+            <summary>
+            Identifies the hotspot temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.IaCoresPower">
+            <summary>
+            Identifies the ia cores power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.InfinityFabricClock">
+            <summary>
+            Identifies the infinity fabric clock sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.InletTemperature">
+            <summary>
+            Identifies the inlet temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Input">
+            <summary>
+            Identifies the input sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.InputCurrent">
+            <summary>
+            Identifies the input current sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.InputPower">
+            <summary>
+            Identifies the input power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.InputVoltage">
+            <summary>
+            Identifies the input voltage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.IntegratedGpu">
+            <summary>
+            Identifies the integrated GPU sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.InternalAmbient">
+            <summary>
+            Identifies the internal ambient sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.InternalSupplyVoltage">
+            <summary>
+            Identifies the internal supply voltage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.InternalWater">
+            <summary>
+            Identifies the internal water sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.L3Cache">
+            <summary>
+            Identifies the L 3 cache sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.L3CachePowerNumber">
+            <summary>
+            Identifies the L 3 cache power number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.LastLevelCacheMisses">
+            <summary>
+            Identifies Intel last-level cache misses per second.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.LeakageIndicator">
+            <summary>
+            Identifies the leakage indicator sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.LimitFormat">
+            <summary>
+            Identifies the format for a limit label.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Liquid">
+            <summary>
+            Identifies the liquid sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.LiquidCoolerPump">
+            <summary>
+            Identifies the liquid-cooler pump sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.LiquidTemperature">
+            <summary>
+            Identifies the liquid temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Load">
+            <summary>
+            Identifies the load sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MaximumHotspotTemperature">
+            <summary>
+            Identifies the maximum hotspot temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MaximumLinkSpeed">
+            <summary>
+            Identifies the maximum link speed sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MaximumTotalCurrent">
+            <summary>
+            Identifies the maximum total current sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MaximumTotalPower">
+            <summary>
+            Identifies the maximum total power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Memory">
+            <summary>
+            Identifies the memory sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MemoryClock">
+            <summary>
+            Identifies the memory clock sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MemoryController">
+            <summary>
+            Identifies the memory controller sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MemoryControllerClock">
+            <summary>
+            Identifies the memory controller clock sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MemoryControllerRatio">
+            <summary>
+            Identifies the memory controller ratio sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MemoryControllerReferenceClock">
+            <summary>
+            Identifies the memory controller reference clock sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MemoryEffectiveClock">
+            <summary>
+            Identifies the memory effective clock sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MemoryEnergy">
+            <summary>
+            Identifies the memory energy sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MemoryFanNumber">
+            <summary>
+            Identifies the name format for a numbered memory fan.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MemoryRatio">
+            <summary>
+            Identifies the memory ratio sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MemoryReferenceClock">
+            <summary>
+            Identifies the memory reference clock sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Motherboard">
+            <summary>
+            Identifies the motherboard sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MotherboardAmbientFanAirVent">
+            <summary>
+            Identifies the motherboard ambient fan-air-vent sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MotherboardAmbientM2">
+            <summary>
+            Identifies the motherboard ambient M.2 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MotherboardAmbientM2SlotFormat">
+            <summary>
+            Identifies the motherboard ambient M.2 slot sensor name format key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.MotherboardAmbientMemory">
+            <summary>
+            Identifies the motherboard ambient memory sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.NetworkInterface">
+            <summary>
+            Identifies the network interface sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.NetworkUtilization">
+            <summary>
+            Identifies the network utilization sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.NominalClock">
+            <summary>
+            Identifies the nominal clock sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.OnBattery">
+            <summary>
+            Indicates whether a UPS is supplying power from its battery.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Other">
+            <summary>
+            Identifies the other sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.OutputPower">
+            <summary>
+            Identifies the output power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.OutputQueueLength">
+            <summary>
+            Identifies the output queue length sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.OutputVoltage">
+            <summary>
+            Identifies the measured UPS output voltage.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.OvercurrentFaultName">
+            <summary>
+            Formats an overcurrent fault label with the rail name.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.OvercurrentLimitExceededTotal">
+            <summary>
+            Identifies the total overcurrent limit exceeded sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.OvercurrentLimitExceededWire">
+            <summary>
+            Identifies the wire overcurrent limit exceeded sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PackageRingCriticalTemperature">
+            <summary>
+            Identifies the package ring critical temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PackageRingPowerLimitExceeded">
+            <summary>
+            Identifies the package ring power limit exceeded sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PackageRingThermalThrottling">
+            <summary>
+            Identifies the package ring thermal throttling sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PacketsReceived">
+            <summary>
+            Identifies the packets received sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PacketsSent">
+            <summary>
+            Identifies the packets sent sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Pcb1Temperature">
+            <summary>
+            Identifies the pcb 1 temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Pcb2Temperature">
+            <summary>
+            Identifies the pcb 2 temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PcbHotspotTemperature">
+            <summary>
+            Identifies the pcb hotspot temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Pch">
+            <summary>
+            Identifies the pch sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PcieConnectorPowerTotal">
+            <summary>
+            Identifies the PCIe connector power total sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PcieLinkBandwidth">
+            <summary>
+            Identifies the PCIe link bandwidth sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PcieLinkStatus">
+            <summary>
+            Identifies the PCIe link status sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PcieLinkWidth">
+            <summary>
+            Identifies the PCIe link width sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PcieRx">
+            <summary>
+            Identifies the PCIe rx sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PcieSlotPowerTotal">
+            <summary>
+            Identifies the PCIe slot power total sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PcieTx">
+            <summary>
+            Identifies the PCIe tx sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PcieX16">
+            <summary>
+            Identifies the PCIe X16 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PhysicalFree">
+            <summary>
+            Identifies the physical free sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PhysicalLoad">
+            <summary>
+            Identifies the physical load sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PhysicalTotal">
+            <summary>
+            Identifies the physical total sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PhysicalUsed">
+            <summary>
+            Identifies the physical used sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Pin">
+            <summary>
+            Identifies the pin sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PinCurrentNumber">
+            <summary>
+            Identifies the pin current number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PinPowerNumber">
+            <summary>
+            Identifies the pin power number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PinVoltageNumber">
+            <summary>
+            Identifies the pin voltage number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PlatformEnergy">
+            <summary>
+            Identifies the platform energy sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PositiveVoltage12">
+            <summary>
+            Identifies the positive voltage 12 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PositiveVoltage12Voltage">
+            <summary>
+            Identifies the positive voltage 12 voltage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PositiveVoltage3Point3">
+            <summary>
+            Identifies the positive voltage 3 point 3 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PositiveVoltage3Point3Standby">
+            <summary>
+            Identifies the positive 3.3-volt standby sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PositiveVoltage5">
+            <summary>
+            Identifies the positive voltage 5 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PositiveVoltage5Standby">
+            <summary>
+            Identifies the positive 5-volt standby sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PositiveVoltage5Voltage">
+            <summary>
+            Identifies the positive voltage 5 voltage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Power">
+            <summary>
+            Identifies the power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PowerCapability">
+            <summary>
+            Identifies the power capability sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PowerLimitExceeded">
+            <summary>
+            Identifies the power limit exceeded sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Pressure">
+            <summary>
+            Identifies the pressure sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PressureLeakRate1">
+            <summary>
+            Identifies the pressure leak rate 1 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PressureLeakRate2">
+            <summary>
+            Identifies the pressure leak rate 2 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Pump">
+            <summary>
+            Identifies the pump sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Pump1NotConnected">
+            <summary>
+            Identifies the pump 1 not connected sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Pump1Stalled">
+            <summary>
+            Identifies the pump 1 stalled sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Pump2NotConnected">
+            <summary>
+            Identifies the pump 2 not connected sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Pump2Stalled">
+            <summary>
+            Identifies the pump 2 stalled sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PumpControl">
+            <summary>
+            Identifies the pump control sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PumpFan">
+            <summary>
+            Identifies the pump fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PumpFrequency">
+            <summary>
+            Identifies the pump frequency sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PumpMaxFrequency">
+            <summary>
+            Identifies the pump max frequency sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PumpNotConnected">
+            <summary>
+            Identifies the pump not connected sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PumpNumber">
+            <summary>
+            Identifies the pump number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PumpPower">
+            <summary>
+            Identifies the pump power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PumpPressure">
+            <summary>
+            Identifies the pump pressure sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.PumpVoltage">
+            <summary>
+            Identifies the pump voltage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.RadiatorFan">
+            <summary>
+            Identifies the radiator fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.RailCurrent">
+            <summary>
+            Identifies the rail current sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.RailPower">
+            <summary>
+            Identifies the rail power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.RailVoltage">
+            <summary>
+            Identifies the rail voltage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.RearChassisFanNumber">
+            <summary>
+            Identifies the name format for a numbered rear chassis fan.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ReceiveDiscards">
+            <summary>
+            Identifies the receive discards sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ReceiveErrors">
+            <summary>
+            Identifies the receive errors sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ReceiveLinkSpeed">
+            <summary>
+            Identifies the receive link speed sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.RemainingCapacity">
+            <summary>
+            Identifies the remaining capacity sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.RemainingLife">
+            <summary>
+            Identifies the remaining life sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.RemainingTimeEstimated">
+            <summary>
+            Identifies the remaining time estimated sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Runtime">
+            <summary>
+            Identifies the runtime sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.SafeguardConnectorStatusCode">
+            <summary>
+            Formats the Safeguard+ status label with the connector number.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.SensorMode">
+            <summary>
+            Identifies the sensor mode sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.SensorNumber">
+            <summary>
+            Identifies the numbered sensor sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.SessionRuntime">
+            <summary>
+            Names the runtime measured since the device was powered on.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.SettingsChanged">
+            <summary>
+            Identifies the settings changed sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.SharedMemoryUsed">
+            <summary>
+            Identifies the shared memory used sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.StorageDevice">
+            <summary>
+            Identifies the storage device sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.StorageReadRate">
+            <summary>
+            Names the storage read rate.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.StorageWriteRate">
+            <summary>
+            Names the storage write rate.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.SupplyVoltage">
+            <summary>
+            Identifies the supply voltage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.System">
+            <summary>
+            Identifies the system sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.SystemAmbientTemperature">
+            <summary>
+            Identifies the system ambient temperature sensor name.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.SystemFan">
+            <summary>
+            Identifies the system fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.SystemFanNumber">
+            <summary>
+            Identifies the numbered system fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.SystemMemory">
+            <summary>
+            Identifies the system memory sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.SystemPowerTotal">
+            <summary>
+            Identifies the system power total sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Temp">
+            <summary>
+            Identifies the temp sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Temperature">
+            <summary>
+            Identifies the temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TemperatureIn">
+            <summary>
+            Identifies the temperature in sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TemperatureLimitExceeded">
+            <summary>
+            Identifies the temperature limit exceeded sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TemperatureLimitExceededChip">
+            <summary>
+            Identifies the chip temperature limit exceeded sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TemperatureLimitExceededSensor">
+            <summary>
+            Identifies the temperature limit exceeded sensor sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TemperatureNumber">
+            <summary>
+            Identifies the temperature number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TemperatureOut">
+            <summary>
+            Identifies the temperature out sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TemperatureSensor">
+            <summary>
+            Identifies the temperature sensor sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TemperatureSensor1">
+            <summary>
+            Identifies the temperature sensor 1 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TemperatureSensor2">
+            <summary>
+            Identifies the temperature sensor 2 sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TemperatureSensorResolution">
+            <summary>
+            Identifies the temperature sensor resolution sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ThermalSensorCriticalHighLimit">
+            <summary>
+            Identifies the thermal sensor critical high limit sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ThermalSensorCriticalLimit">
+            <summary>
+            Identifies the thermal sensor critical limit sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ThermalSensorCriticalLowLimit">
+            <summary>
+            Identifies the thermal sensor critical low limit sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ThermalSensorHighLimit">
+            <summary>
+            Identifies the thermal sensor high limit sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ThermalSensorLowLimit">
+            <summary>
+            Identifies the thermal sensor low limit sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ThermalSolutionFan">
+            <summary>
+            Identifies the thermal-solution fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ThermalThrottling">
+            <summary>
+            Identifies the thermal throttling sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ThreadDpcUsageNumber">
+            <summary>
+            Identifies the thread dpc usage number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ThreadInterruptUsageNumber">
+            <summary>
+            Identifies the thread interrupt usage number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ThreadKernelUsageNumber">
+            <summary>
+            Identifies the thread kernel usage number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ThreadUsageNumber">
+            <summary>
+            Identifies the thread usage number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ThreadUserUsageNumber">
+            <summary>
+            Identifies the thread user usage number sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TopFan">
+            <summary>
+            Identifies the top fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TotalCpuUsage">
+            <summary>
+            Identifies the total CPU usage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TotalCurrent">
+            <summary>
+            Identifies the total current sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TotalDramPower">
+            <summary>
+            Identifies the total dram power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TotalHostReads">
+            <summary>
+            Identifies the total host reads sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TotalHostWrites">
+            <summary>
+            Identifies the total host writes sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TotalPower">
+            <summary>
+            Identifies the total power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TotalPowerLoss">
+            <summary>
+            Identifies the total power loss sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TotalSystemPower">
+            <summary>
+            Identifies the total system power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TotalVolume">
+            <summary>
+            Identifies the total volume sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TransmitDiscards">
+            <summary>
+            Identifies the transmit discards sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TransmitErrors">
+            <summary>
+            Identifies the transmit errors sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.TransmitLinkSpeed">
+            <summary>
+            Identifies the transmit link speed sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.UncoreClock">
+            <summary>
+            Identifies the uncore clock sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.UnknownProtocolPackets">
+            <summary>
+            Identifies the unknown protocol packets sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.UnknownTypeFormat">
+            <summary>
+            Formats a sensor name with an unrecognized hexadecimal channel type.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.UploadSpeed">
+            <summary>
+            Identifies the upload speed sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.UploadUtilization">
+            <summary>
+            Identifies the upload utilization sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.UsedSpace">
+            <summary>
+            Names the percentage of storage partition capacity in use.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Vcc">
+            <summary>
+            Identifies the vcc sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.VccUsb">
+            <summary>
+            Identifies the vcc USB sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.VideoDecodeLoad">
+            <summary>
+            Identifies the video decode load sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.VideoEncodeLoad">
+            <summary>
+            Identifies the video encode load sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.VirtualFlow">
+            <summary>
+            Identifies the virtual flow sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.VirtualFree">
+            <summary>
+            Identifies the virtual free sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.VirtualLoad">
+            <summary>
+            Identifies the virtual load sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.VirtualTotal">
+            <summary>
+            Identifies the virtual total sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.VirtualUsed">
+            <summary>
+            Identifies the virtual used sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Voltage">
+            <summary>
+            Identifies the voltage sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Voltage12Current">
+            <summary>
+            Identifies the voltage 12 current sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Voltage12Power">
+            <summary>
+            Identifies the voltage 12 power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Voltage3Point3Current">
+            <summary>
+            Identifies the voltage 3 point 3 current sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Voltage3Point3Power">
+            <summary>
+            Identifies the voltage 3 point 3 power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Voltage5Current">
+            <summary>
+            Identifies the voltage 5 current sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Voltage5Power">
+            <summary>
+            Identifies the voltage 5 power sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.VolumeChange">
+            <summary>
+            Identifies the volume change sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.Vrm">
+            <summary>
+            Identifies the VRM sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.VrmHeatSinkFan">
+            <summary>
+            Identifies the VRM heat-sink fan sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.WaterBlockInlet">
+            <summary>
+            Identifies the water-block inlet sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.WaterFlow">
+            <summary>
+            Identifies the water flow sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.WaterInlet">
+            <summary>
+            Identifies the water inlet sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.WaterLeak">
+            <summary>
+            Identifies the water leak sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.WaterOutlet">
+            <summary>
+            Identifies the water outlet sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.WaterPump">
+            <summary>
+            Identifies the water pump sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.WaterQuality">
+            <summary>
+            Identifies the water quality sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.WaterQualityAlarm">
+            <summary>
+            Identifies the water quality alarm sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.WaterTemperature">
+            <summary>
+            Identifies the water temperature sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.WaterTemperatureAlarm">
+            <summary>
+            Identifies the water temperature alarm sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.WaterVolume">
+            <summary>
+            Identifies the water volume sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.WiFiSignalQuality">
+            <summary>
+            Identifies the wi fi signal quality sensor name key option.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameKey.ZeroFanMode">
+            <summary>
+            Names the setting that permits the fan to stop.
+            </summary>
+        </member>
+        <member name="T:BlackSharp.Hardware.Localization.SensorNameTranslation">
+            <summary>
+            Resolves hardware sensor names for the current user-interface culture.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameTranslation.s_indexedNameExpression">
+            <summary>
+            Stores the shared indexed name expression state used across component instances.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameTranslation.s_compactIndexedNameExpression">
+            <summary>
+            Stores the shared compact indexed name expression state used across component instances.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameTranslation.s_resourceManager">
+            <summary>
+            Stores the shared resource manager state used across component instances.
+            </summary>
+        </member>
+        <member name="F:BlackSharp.Hardware.Localization.SensorNameTranslation.s_resourceKeysByDefaultText">
+            <summary>
+            Defines the default resource keys for sensor-name text.
+            </summary>
+        </member>
+        <member name="P:BlackSharp.Hardware.Localization.SensorNameTranslation.Culture">
+            <summary>
+            Gets or sets the culture used to localize sensor names.
+            </summary>
+            <remarks>
+            A <see langword="null"/> value resolves names using
+            <see cref="P:System.Globalization.CultureInfo.CurrentUICulture"/> at access time.
+            </remarks>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.SensorNameTranslation.GetText(BlackSharp.Hardware.Localization.SensorNameKey,System.Object[])">
+            <summary>
+            Resolves a sensor-name resource for the active culture.
+            </summary>
+            <param name="key">The stable sensor-name resource key.</param>
+            <param name="formatArguments">Optional arguments for a composite resource value.</param>
+            <returns>The localized and formatted sensor name.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.SensorNameTranslation.GetInvariantText(BlackSharp.Hardware.Localization.SensorNameKey,System.Object[])">
+            <summary>
+            Resolves a sensor-name resource using the invariant English culture.
+            </summary>
+            <param name="key">The stable sensor-name resource key.</param>
+            <param name="formatArguments">Optional arguments for a composite resource value.</param>
+            <returns>The invariant English sensor name.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.SensorNameTranslation.GetTextByDefaultText(System.String)">
+            <summary>
+            Resolves a legacy English sensor name for the active culture.
+            </summary>
+            <param name="defaultText">The English sensor name.</param>
+            <returns>The localized sensor name, or <paramref name="defaultText"/> when no resource exists.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.SensorNameTranslation.CreateResourceKeysByDefaultText">
+            <summary>
+            Creates resource keys by default text.
+            </summary>
+            <returns>The newly created resource keys by default text entries.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.SensorNameTranslation.GetIndexedText(System.String,System.Globalization.CultureInfo)">
+            <summary>
+            Retrieves indexed text.
+            </summary>
+            <param name="defaultText">The default text used by the operation.</param>
+            <param name="culture">The culture used by the operation.</param>
+            <returns>The requested indexed text.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.SensorNameTranslation.GetResourceText(System.String,System.Globalization.CultureInfo)">
+            <summary>
+            Retrieves resource text.
+            </summary>
+            <param name="key">The key used by the operation.</param>
+            <param name="culture">The culture used by the operation.</param>
+            <returns>The requested resource text.</returns>
+        </member>
+        <member name="M:BlackSharp.Hardware.Localization.SensorNameTranslation.GetResourceTextByDefaultText(System.String,System.Globalization.CultureInfo)">
+            <summary>
+            Retrieves resource text by default text.
+            </summary>
+            <param name="defaultText">The default text used by the operation.</param>
+            <param name="culture">The culture used by the operation.</param>
+            <returns>The requested resource text by default text.</returns>
+        </member>
+    </members>
+</doc>

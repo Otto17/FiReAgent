@@ -1,0 +1,2548 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DiskInfoToolkit</name>
+    </assembly>
+    <members>
+        <member name="T:DiskInfoToolkit.Constants.IoFlags">
+            <summary>
+            Flags used when opening Windows storage device handles.
+            </summary>
+        </member>
+        <member name="F:DiskInfoToolkit.Constants.IoFlags.Normal">
+            <summary>
+            Requests normal file attributes when opening a Windows device handle.
+            </summary>
+        </member>
+        <member name="F:DiskInfoToolkit.Constants.IoFlags.Overlapped">
+            <summary>
+            Enables asynchronous I/O for a Windows device handle.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Core.IStorageIoControl">
+            <summary>
+            Opens storage device handles and sends platform-specific device control requests.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.OpenDevice(System.String,System.UInt32,System.UInt32,System.UInt32,System.UInt32)">
+            <summary>
+            Opens a storage device with the requested access, sharing, and creation flags.
+            </summary>
+            <param name="path">The platform-specific path to the device.</param>
+            <param name="desiredAccess">The requested access flags.</param>
+            <param name="shareMode">The requested sharing flags.</param>
+            <param name="creationDisposition">The handle creation mode.</param>
+            <param name="flagsAndAttributes">Additional platform-specific handle flags.</param>
+            <returns>The opened handle, or an invalid handle when opening fails.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.SendRawIoControl(Microsoft.Win32.SafeHandles.SafeFileHandle,System.UInt32,System.Byte[],System.Byte[],System.Int32@)">
+            <summary>
+            Sends a raw device control request and receives its response.
+            </summary>
+            <param name="handle">The device handle.</param>
+            <param name="ioControlCode">The control code to send.</param>
+            <param name="inBuffer">The optional request buffer.</param>
+            <param name="outBuffer">The optional response buffer.</param>
+            <param name="bytesReturned">The number of response bytes reported by the platform.</param>
+            <returns>Whether the request succeeded.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.TryGetStorageDeviceDescriptor(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Models.StorageDeviceDescriptorInfo@)">
+            <summary>Reads the storage device descriptor.</summary>
+            <param name="handle">The device handle.</param>
+            <param name="descriptor">The descriptor returned on success.</param>
+            <returns>Whether the descriptor was read.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.TryGetStorageAdapterDescriptor(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Models.StorageAdapterDescriptorInfo@)">
+            <summary>Reads the storage adapter descriptor.</summary>
+            <param name="handle">The device handle.</param>
+            <param name="descriptor">The descriptor returned on success.</param>
+            <returns>Whether the descriptor was read.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.TryGetDriveLayout(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[]@)">
+            <summary>Reads the raw drive layout response.</summary>
+            <param name="handle">The device handle.</param>
+            <param name="rawLayout">The layout bytes returned on success.</param>
+            <returns>Whether the layout was read.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.TryGetScsiAddress(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Models.ScsiAddressInfo@)">
+            <summary>Reads the SCSI address of the device.</summary>
+            <param name="handle">The device handle.</param>
+            <param name="scsiAddress">The address returned on success.</param>
+            <returns>Whether the address was read.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.TryGetStorageDeviceNumber(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Models.StorageDeviceNumberInfo@)">
+            <summary>Reads the operating system's storage device number.</summary>
+            <param name="handle">The device handle.</param>
+            <param name="info">The device number returned on success.</param>
+            <returns>Whether the device number was read.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.TryGetDriveGeometryEx(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Models.DiskGeometryInfo@)">
+            <summary>Reads the extended drive geometry.</summary>
+            <param name="handle">The device handle.</param>
+            <param name="info">The geometry returned on success.</param>
+            <returns>Whether the geometry was read.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.TryGetPredictFailure(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Models.PredictFailureInfo@)">
+            <summary>Reads the device's predictive failure information.</summary>
+            <param name="handle">The device handle.</param>
+            <param name="info">The failure information returned on success.</param>
+            <returns>Whether the information was read.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.TryGetSffDiskDeviceProtocol(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Devices.StorageProtocolType@)">
+            <summary>Reads the protocol type reported by an SFF storage device.</summary>
+            <param name="handle">The device handle.</param>
+            <param name="protocolType">The protocol type returned on success.</param>
+            <returns>Whether the protocol type was read.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.TryGetSmartVersion(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Models.SmartVersionInfo@)">
+            <summary>Reads the version of the device's SMART interface.</summary>
+            <param name="handle">The device handle.</param>
+            <param name="info">The SMART version returned on success.</param>
+            <returns>Whether the version was read.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.TryScsiPassThrough(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[],System.Byte[],System.Int32@)">
+            <summary>Sends a SCSI pass-through request.</summary>
+            <param name="handle">The device handle.</param>
+            <param name="requestBuffer">The request bytes.</param>
+            <param name="responseBuffer">The response bytes.</param>
+            <param name="bytesReturned">The reported response byte count.</param>
+            <returns>Whether the request succeeded.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.TryScsiMiniport(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[],System.Byte[],System.Int32@)">
+            <summary>Sends a SCSI miniport request.</summary>
+            <param name="handle">The device handle.</param>
+            <param name="requestBuffer">The request bytes.</param>
+            <param name="responseBuffer">The response bytes.</param>
+            <param name="bytesReturned">The reported response byte count.</param>
+            <returns>Whether the request succeeded.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.TryAtaPassThrough(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[],System.Byte[],System.Int32@)">
+            <summary>Sends an ATA pass-through request.</summary>
+            <param name="handle">The device handle.</param>
+            <param name="requestBuffer">The request bytes.</param>
+            <param name="responseBuffer">The response bytes.</param>
+            <param name="bytesReturned">The reported response byte count.</param>
+            <returns>Whether the request succeeded.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.TryIdePassThrough(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[],System.Byte[],System.Int32@)">
+            <summary>Sends an IDE pass-through request.</summary>
+            <param name="handle">The device handle.</param>
+            <param name="requestBuffer">The request bytes.</param>
+            <param name="responseBuffer">The response bytes.</param>
+            <param name="bytesReturned">The reported response byte count.</param>
+            <returns>Whether the request succeeded.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.TrySmartReceiveDriveData(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[],System.Byte[],System.Int32@)">
+            <summary>Requests SMART data from the device.</summary>
+            <param name="handle">The device handle.</param>
+            <param name="requestBuffer">The request bytes.</param>
+            <param name="responseBuffer">The response bytes.</param>
+            <param name="bytesReturned">The reported response byte count.</param>
+            <returns>Whether the request succeeded.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.TrySmartSendDriveCommand(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[],System.Byte[],System.Int32@)">
+            <summary>Sends a SMART command to the device.</summary>
+            <param name="handle">The device handle.</param>
+            <param name="requestBuffer">The request bytes.</param>
+            <param name="responseBuffer">The response bytes.</param>
+            <param name="bytesReturned">The reported response byte count.</param>
+            <returns>Whether the request succeeded.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.IStorageIoControl.TryIntelNvmePassThrough(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[],System.Byte[],System.Int32@)">
+            <summary>Sends an Intel NVMe pass-through request.</summary>
+            <param name="handle">The device handle.</param>
+            <param name="requestBuffer">The request bytes.</param>
+            <param name="responseBuffer">The response bytes.</param>
+            <param name="bytesReturned">The reported response byte count.</param>
+            <returns>Whether the request succeeded.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.StorageDetectionEngine.ApplyDeviceFilters(DiskInfoToolkit.Devices.StorageDevice)">
+            <summary>
+            Applies device filters after the storage bus type has been read.
+            </summary>
+            <param name="device">The disk to classify.</param>
+        </member>
+        <member name="T:DiskInfoToolkit.Core.WindowsStorageIoControl">
+            <summary>
+            Opens Windows storage devices and sends device control requests with bounded waits.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Core.WindowsStorageIoControl.OpenDeviceTimeoutMilliseconds">
+            <summary>
+            Gets or sets the timeout for opening a Windows device handle. A value of zero or less disables the timeout.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Core.WindowsStorageIoControl.IoControlTimeoutMilliseconds">
+            <summary>
+            Gets or sets the timeout for a Windows device control request. A value of zero or less waits indefinitely.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Core.WindowsStorageIoControl.OpenDeviceTimeoutCooldownMilliseconds">
+            <summary>
+            Gets or sets how long a device and its known path aliases are skipped after an open or device control timeout.
+            A value of zero or less disables the cooldown.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Core.WindowsStorageIoControl.LastIoControlCode">
+            <summary>
+            Gets the control code of the most recent request.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Core.WindowsStorageIoControl.LastIoControlError">
+            <summary>
+            Gets the Win32 error code of the most recent failed request, including ERROR_TIMEOUT (1460), or zero after success.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Core.WindowsStorageIoControl.LastIoControlSucceeded">
+            <summary>
+            Gets whether the most recent device control request succeeded.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Core.WindowsStorageIoControl.LastOpenDeviceTimedOut">
+            <summary>
+            Gets whether the most recent device open timed out or was skipped due to its timeout cooldown.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Core.WindowsStorageIoControl.LastOpenDeviceSucceeded">
+            <summary>
+            Gets whether the most recent device open succeeded.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Core.WindowsStorageIoControl.LastIoControlWasSevereDeviceError">
+            <summary>
+            Gets whether the most recent failure indicates that further device requests should be skipped.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.OpenDevice(System.String,System.UInt32,System.UInt32,System.UInt32,System.UInt32)">
+            <inheritdoc />
+            <remarks>Windows handles opened through this method use overlapped I/O.</remarks>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.SendRawIoControl(Microsoft.Win32.SafeHandles.SafeFileHandle,System.UInt32,System.Byte[],System.Byte[],System.Int32@)">
+            <inheritdoc />
+            <remarks>A timed-out request returns ERROR_TIMEOUT and requests cancellation. Native resources remain valid until the driver completes the request.</remarks>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.TryGetStorageDeviceDescriptor(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Models.StorageDeviceDescriptorInfo@)">
+            <inheritdoc />
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.TryGetStorageAdapterDescriptor(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Models.StorageAdapterDescriptorInfo@)">
+            <inheritdoc />
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.TryGetDriveLayout(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[]@)">
+            <inheritdoc />
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.TryGetScsiAddress(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Models.ScsiAddressInfo@)">
+            <inheritdoc />
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.TryGetStorageDeviceNumber(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Models.StorageDeviceNumberInfo@)">
+            <inheritdoc />
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.TryGetDriveGeometryEx(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Models.DiskGeometryInfo@)">
+            <inheritdoc />
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.TryGetPredictFailure(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Models.PredictFailureInfo@)">
+            <inheritdoc />
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.TryGetSffDiskDeviceProtocol(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Devices.StorageProtocolType@)">
+            <inheritdoc />
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.TryGetSmartVersion(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Models.SmartVersionInfo@)">
+            <inheritdoc />
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.TryScsiPassThrough(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[],System.Byte[],System.Int32@)">
+            <inheritdoc />
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.TryScsiMiniport(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[],System.Byte[],System.Int32@)">
+            <inheritdoc />
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.TryAtaPassThrough(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[],System.Byte[],System.Int32@)">
+            <inheritdoc />
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.TryIdePassThrough(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[],System.Byte[],System.Int32@)">
+            <inheritdoc />
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.TrySmartReceiveDriveData(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[],System.Byte[],System.Int32@)">
+            <inheritdoc />
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.TrySmartSendDriveCommand(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[],System.Byte[],System.Int32@)">
+            <inheritdoc />
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.TryIntelNvmePassThrough(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[],System.Byte[],System.Int32@)">
+            <inheritdoc />
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.IsSevereDeviceIoError(System.Int32)">
+            <summary>
+            Determines whether a Win32 error indicates a severe device I/O failure or timeout.
+            </summary>
+            <param name="error">The Win32 error code.</param>
+            <returns>Whether further requests to the device should be skipped.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.RegisterDeviceAliases(DiskInfoToolkit.Devices.StorageDevice)">
+            <summary>
+            Associates verified paths for one detected disk for this I/O session.
+            </summary>
+            <param name="device">The disk whose aliases are registered.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.RegisterVolumeAlias(System.String,System.Collections.Generic.IReadOnlyList{DiskInfoToolkit.Interop.DISK_EXTENT_RAW})">
+            <summary>
+            Associates a volume path only after its complete extent table identifies one disk.
+            Spanned volumes are deliberately left path-scoped.
+            </summary>
+            <param name="path">The volume path.</param>
+            <param name="extents">The complete, validated disk extents of the volume.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.ClearTimeoutCooldownForTopologyChange(System.Collections.Generic.IEnumerable{DiskInfoToolkit.Devices.StorageDevice})">
+            <summary>
+            Removes stale cooldowns after a verified topology change. A disk number or
+            drive letter may now refer to different hardware.
+            </summary>
+            <param name="changedDevices">The added, removed, or renumbered devices.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.GetCooldownKey(System.String)">
+            <summary>
+            Resolves a path to the cooldown key of its known device, or to a path-specific key.
+            </summary>
+            <param name="path">The device or volume path.</param>
+            <returns>The cooldown key used for this path.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.OpenDeviceSynchronous(System.String,System.UInt32,System.UInt32,System.UInt32,System.UInt32)">
+            <summary>
+            Opens a Windows device without overlapped I/O for callers that perform synchronous reads.
+            </summary>
+            <param name="path">The device path.</param>
+            <param name="desiredAccess">The requested access flags.</param>
+            <param name="shareMode">The requested sharing flags.</param>
+            <param name="creationDisposition">The handle creation mode.</param>
+            <param name="flagsAndAttributes">Additional handle flags.</param>
+            <returns>The opened handle, or an invalid handle when opening fails or times out.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.OpenDeviceCore(System.String,System.UInt32,System.UInt32,System.UInt32,System.UInt32)">
+            <summary>
+            Calls CreateFile for an open request on the current worker thread.
+            </summary>
+            <param name="path">The device path.</param>
+            <param name="desiredAccess">The requested access flags.</param>
+            <param name="shareMode">The requested sharing flags.</param>
+            <param name="creationDisposition">The handle creation mode.</param>
+            <param name="flagsAndAttributes">Additional handle flags.</param>
+            <returns>The handle returned by Windows.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.OpenDeviceInternal(System.String,System.UInt32,System.UInt32,System.UInt32,System.UInt32,System.Boolean)">
+            <summary>
+            Applies the open timeout and tracks handles that support overlapped requests.
+            </summary>
+            <param name="path">The device path.</param>
+            <param name="desiredAccess">The requested access flags.</param>
+            <param name="shareMode">The requested sharing flags.</param>
+            <param name="creationDisposition">The handle creation mode.</param>
+            <param name="flagsAndAttributes">Additional handle flags.</param>
+            <param name="overlapped">Whether the handle will be used for asynchronous device control requests.</param>
+            <returns>The opened handle, or an invalid handle when opening fails or times out.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.OpenDeviceWithTimeout(System.String,System.UInt32,System.UInt32,System.UInt32,System.UInt32,System.Int32,System.String,System.Boolean@)">
+            <summary>
+            Opens a device on the shared worker and bounds how long the caller waits.
+            </summary>
+            <param name="path">The device path.</param>
+            <param name="desiredAccess">The requested access flags.</param>
+            <param name="shareMode">The requested sharing flags.</param>
+            <param name="creationDisposition">The handle creation mode.</param>
+            <param name="flagsAndAttributes">Additional handle flags.</param>
+            <param name="timeoutMilliseconds">The maximum wait in milliseconds.</param>
+            <param name="cooldownKey">The key to cool down after a timeout.</param>
+            <param name="timedOut">Whether the open timed out or could not be queued.</param>
+            <returns>The opened handle, or an invalid handle when opening fails.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.GetOrCreateOpenDeviceWorker">
+            <summary>
+            Reuses the active open worker or creates one after an abandoned request.
+            </summary>
+            <returns>A worker that can accept an open request.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.CreateOpenDeviceWorker">
+            <summary>
+            Starts a new worker for device-open requests.
+            </summary>
+            <returns>The new worker.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.RegisterAlias(System.String,System.String)">
+            <summary>
+            Associates one path with a verified device identity for this I/O session.
+            </summary>
+            <param name="path">The path to register.</param>
+            <param name="identity">The device cooldown key.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.ClearPathTimeout(System.String)">
+            <summary>
+            Removes a path-specific cooldown after the path may have changed owners.
+            </summary>
+            <param name="path">The path whose cooldown is removed.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.GetDeviceIdentity(DiskInfoToolkit.Devices.StorageDevice)">
+            <summary>
+            Selects the device instance ID or a known path as its cooldown identity.
+            </summary>
+            <param name="device">The detected storage device.</param>
+            <returns>The device cooldown key.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.IsOpenDeviceInTimeoutCooldown(System.String)">
+            <summary>
+            Checks whether a device or path is still within its timeout cooldown.
+            </summary>
+            <param name="key">The device or path cooldown key.</param>
+            <returns>Whether opens should be skipped.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.RememberOpenDeviceTimeout(System.String)">
+            <summary>
+            Starts or extends the cooldown for a timed-out device or path.
+            </summary>
+            <param name="key">The device or path cooldown key.</param>
+        </member>
+        <member name="T:DiskInfoToolkit.Core.WindowsStorageIoControl.DeviceHandleState">
+            <summary>
+            Tracks the device path and whether an I/O timeout has made its handle unsafe to reuse.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageIoControl.DeviceHandleState.#ctor(System.String)">
+            <summary>
+            Creates state for one opened device path.
+            </summary>
+            <param name="cooldownKey">The key shared by known aliases of this device.</param>
+        </member>
+        <member name="P:DiskInfoToolkit.Core.WindowsStorageIoControl.DeviceHandleState.CooldownKey">
+            <summary>
+            Gets the cooldown key for the device behind this handle.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Core.WindowsStorageIoControl.DeviceHandleState.TimedOut">
+            <summary>
+            Gets or sets whether this handle has timed out and must not be reused.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader">
+            <summary>
+            Reads Storage Spaces pool metadata from spaceport.sys. These IOCTL layouts are undocumented;
+            the offsets and status pairs were checked on spaceport.sys 10.0.26100.4202. Validate each
+            response and map only status pairs verified by a controlled drive removal.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.Enumerate(System.Collections.Generic.IReadOnlyList{DiskInfoToolkit.Devices.StorageDevice},DiskInfoToolkit.Core.IStorageIoControl)">
+            <summary>
+            Enumerates Storage Spaces pools and resolves their present members against existing disk objects.
+            </summary>
+            <param name="disks">The caller's already detected disk objects.</param>
+            <param name="ioControl">The platform IOCTL implementation.</param>
+            <returns>The pools that returned a validated information block.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.TryReadSpaceExtents(DiskInfoToolkit.StorageSpaces.StoragePool,DiskInfoToolkit.StorageSpaces.StorageSpace,DiskInfoToolkit.Core.IStorageIoControl,System.Int32,DiskInfoToolkit.StorageSpaces.StorageSpaceExtentInfo@)">
+            <summary>
+            Reads the complete extent table for one space only when explicitly requested.
+            </summary>
+            <param name="pool">The pool containing the requested space and existing disk references.</param>
+            <param name="space">The space whose allocation extents are requested.</param>
+            <param name="ioControl">The platform IOCTL implementation.</param>
+            <param name="maximumResponseBytes">The maximum response size allowed for this request.</param>
+            <param name="extentInfo">The complete extent snapshot on success.</param>
+            <returns>Whether the full response could be read and validated.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.TryReadGuidList(System.Byte[],System.Int32,System.Collections.Generic.List{System.Guid}@)">
+            <summary>
+            Parses a Spaceport count and GUID array without trusting a count beyond the returned bytes.
+            </summary>
+            <param name="buffer">The IOCTL output buffer.</param>
+            <param name="length">The number of bytes actually returned by DeviceIoControl.</param>
+            <param name="IDs">The parsed identifiers when the response is valid.</param>
+            <returns>Whether the complete GUID array is present.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.TryParsePoolInfo(System.Byte[],System.Int32,System.Guid,DiskInfoToolkit.StorageSpaces.StoragePool@)">
+            <summary>
+            Parses the verified pool-information layout and retains both raw status fields.
+            </summary>
+            <param name="buffer">The IOCTL output buffer.</param>
+            <param name="length">The number of bytes actually returned by DeviceIoControl.</param>
+            <param name="expectedID">The pool identifier used in the request.</param>
+            <param name="pool">The parsed pool when the response is valid.</param>
+            <returns>Whether the response matches the expected layout and pool.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.TryParseDiskSerials(System.Byte[],System.Int32,System.Guid,System.Guid,System.Collections.Generic.List{System.String}@)">
+            <summary>
+            Reads the member serials used to identify an already detected physical disk.
+            </summary>
+            <param name="buffer">The IOCTL output buffer.</param>
+            <param name="length">The number of bytes actually returned by DeviceIoControl.</param>
+            <param name="expectedPoolID">The pool identifier used in the request.</param>
+            <param name="expectedDiskID">The member identifier used in the request.</param>
+            <param name="serials">The candidate serials, most specific first, when the response is valid.</param>
+            <returns>Whether at least one complete serial is available.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.TryParseSpaceInfo(System.Byte[],System.Int32,System.Guid,System.Guid,DiskInfoToolkit.StorageSpaces.StorageSpace@)">
+            <summary>
+            Parses a Storage Spaces virtual disk from the Spaceport information layout.
+            </summary>
+            <param name="buffer">The IOCTL output buffer.</param>
+            <param name="length">The number of bytes actually returned by DeviceIoControl.</param>
+            <param name="expectedPoolID">The pool identifier used in the request.</param>
+            <param name="expectedSpaceID">The storage space identifier used in the request.</param>
+            <param name="space">The parsed storage space when the response is valid.</param>
+            <returns>Whether the response matches the layout and requested identifiers.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.TryParseSpaceInfo(System.Byte[],System.Int32,System.Guid,System.Guid,System.Boolean,DiskInfoToolkit.StorageSpaces.StorageSpace@)">
+            <summary>
+            Parses a Storage Spaces virtual disk, optionally from a response truncated by ERROR_MORE_DATA.
+            </summary>
+            <param name="buffer">The IOCTL output buffer.</param>
+            <param name="length">The number of bytes actually returned by DeviceIoControl.</param>
+            <param name="expectedPoolID">The pool identifier used in the request.</param>
+            <param name="expectedSpaceID">The storage space identifier used in the request.</param>
+            <param name="truncated">Whether the driver reported that the response did not fit.</param>
+            <param name="space">The parsed storage space when the response is valid.</param>
+            <returns>Whether the response matches the layout and requested identifiers.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.TryParseSpaceExtents(System.Byte[],System.Int32,System.Guid,System.Guid,System.UInt32@,System.Collections.Generic.List{System.Guid}@)">
+            <summary>
+            Parses every record of a complete Spaceport extent response.
+            </summary>
+            <param name="buffer">The full IOCTL output buffer.</param>
+            <param name="length">The number of bytes actually returned by DeviceIoControl.</param>
+            <param name="expectedPoolID">The pool identifier used in the request.</param>
+            <param name="expectedSpaceID">The space identifier used in the request.</param>
+            <param name="extentCount">The number of extent records reported by Spaceport.</param>
+            <param name="diskIDs">Distinct disk identifiers in first occurrence order.</param>
+            <returns>Whether the full response and extent table are valid.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.TryParseRepairTaskInfo(System.Byte[],System.Int32,System.Guid,System.Guid,DiskInfoToolkit.StorageSpaces.StorageRepairProgress@)">
+            <summary>
+            Parses only a running repair task from the Spaceport task layout.
+            </summary>
+            <param name="buffer">The IOCTL output buffer.</param>
+            <param name="length">The number of bytes actually returned by DeviceIoControl.</param>
+            <param name="expectedPoolID">The pool identifier used in the request.</param>
+            <param name="expectedTaskID">The task identifier used in the request.</param>
+            <param name="progress">The validated repair progress when available.</param>
+            <returns>Whether this is a complete, running repair task with consistent counters.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.FindUniqueDiskBySerial(System.Collections.Generic.IReadOnlyList{DiskInfoToolkit.Devices.StorageDevice},System.String)">
+            <summary>
+            Finds exactly one existing disk with the Spaceport serial number.
+            </summary>
+            <param name="disks">The caller's already detected disk objects.</param>
+            <param name="serial">The serial reported for the pool member.</param>
+            <returns>The original disk object, or null when no unique match exists.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.TryReadRepairProgress(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Core.IStorageIoControl,System.Guid,System.Guid,DiskInfoToolkit.StorageSpaces.StorageRepairProgress@)">
+            <summary>
+            Reads the active repair task associated with one space using read-only Spaceport requests.
+            </summary>
+            <param name="handle">The opened Spaceport control device.</param>
+            <param name="ioControl">The platform IOCTL implementation.</param>
+            <param name="poolID">The containing pool identifier.</param>
+            <param name="spaceID">The storage space identifier used to filter the task list.</param>
+            <param name="progress">The selected task's validated progress.</param>
+            <returns>Whether a running repair task was found.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.CreateTaskRequest(System.Guid,System.Guid)">
+            <summary>
+            Creates the two-GUID request used by Spaceport task IOCTLs.
+            </summary>
+            <param name="poolID">The containing pool identifier.</param>
+            <param name="selectorID">A space ID for listing or task ID for task information.</param>
+            <returns>The initialized 32-byte request.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.NormalizeSerial(System.String)">
+            <summary>
+            Normalizes insignificant serial formatting without removing vendor prefixes.
+            </summary>
+            <param name="serial">The serial to normalize.</param>
+            <returns>The comparable serial value.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.HasValidInfoResponse(System.Byte[],System.Int32,System.Int32,System.UInt32)">
+            <summary>
+            Validates the fixed structure signature and the returned-byte count.
+            </summary>
+            <param name="buffer">The IOCTL output buffer.</param>
+            <param name="length">The number of bytes actually returned by DeviceIoControl.</param>
+            <param name="minimumLength">The final byte required by fields this reader uses.</param>
+            <param name="structureSize">The expected first DWORD for this response type.</param>
+            <returns>Whether the response can be parsed using the observed offsets.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.HasTruncatedInfoResponse(System.Byte[],System.Int32,System.Int32,System.UInt32)">
+            <summary>
+            Validates a response the driver cut short with ERROR_MORE_DATA. The fixed structure
+            must be complete, and the declared size must exceed what was returned.
+            </summary>
+            <param name="buffer">The IOCTL output buffer.</param>
+            <param name="length">The number of bytes actually returned by DeviceIoControl.</param>
+            <param name="minimumLength">The final byte required by fields this reader uses.</param>
+            <param name="structureSize">The expected first DWORD for this response type.</param>
+            <returns>Whether the fixed fields can be parsed using the observed offsets.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.IsMoreDataError(DiskInfoToolkit.Core.IStorageIoControl)">
+            <summary>
+            Checks whether the last IOCTL failed only because its output buffer was too small.
+            </summary>
+            <param name="ioControl">The platform IOCTL implementation.</param>
+            <returns>Whether the last Windows error was ERROR_MORE_DATA.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.ReadGuid(System.Byte[],System.Int32)">
+            <summary>
+            Reads a Windows-layout GUID from a validated buffer range.
+            </summary>
+            <param name="buffer">The response containing the GUID.</param>
+            <param name="offset">The first byte of the GUID.</param>
+            <returns>The decoded GUID.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.ReadUtf16(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Reads a fixed-size UTF-16 field up to its terminator or field boundary.
+            </summary>
+            <param name="buffer">The response containing the text.</param>
+            <param name="offset">The first byte of the field.</param>
+            <param name="maxCharacters">The number of WCHARs reserved for the field.</param>
+            <returns>The trimmed text.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.ReadTableString(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Reads a NUL-terminated UTF-16 string located through a disk-information offset field.
+            </summary>
+            <param name="buffer">The validated response.</param>
+            <param name="length">The number of bytes actually returned by DeviceIoControl.</param>
+            <param name="field">The offset of the DWORD holding the string's byte offset.</param>
+            <returns>The string, or empty when absent, out of range or not terminated.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.CreateRequest(System.Int32,System.Guid,System.Nullable{System.Guid})">
+            <summary>
+            Creates a Spaceport request containing its length, pool GUID, and optional member GUID.
+            </summary>
+            <param name="size">The request size required by the selected IOCTL.</param>
+            <param name="poolID">The pool identifier.</param>
+            <param name="memberID">The optional member identifier.</param>
+            <returns>The initialized request bytes.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpacesPoolReader.CreateSpaceListRequest(System.Guid)">
+            <summary>
+            Creates the Spaceport request for a pool's virtual disk list.
+            </summary>
+            <param name="poolID">The identifier of the pool to query.</param>
+            <returns>The initialized 0x44-byte list request.</returns>
+        </member>
+        <member name="T:DiskInfoToolkit.Core.WindowsStorageSpaceVolumeReader">
+            <summary>
+            Associates Storage Spaces virtual disks with their file-system volumes.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpaceVolumeReader.Populate(System.Collections.Generic.IReadOnlyList{DiskInfoToolkit.StorageSpaces.StoragePool},DiskInfoToolkit.Core.IStorageIoControl)">
+            <summary>
+            Adds file-system usage from volumes on each present Storage Spaces virtual disk.
+            </summary>
+            <param name="pools">Pools returned by Spaceport.</param>
+            <param name="ioControl">The platform IOCTL implementation.</param>
+            <exception cref="T:System.ArgumentNullException">Thrown if <paramref name="pools"/> or <paramref name="ioControl"/> is <c>null</c>.</exception>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpaceVolumeReader.PopulateFromVolumeExtents(System.Collections.Generic.IReadOnlyList{DiskInfoToolkit.StorageSpaces.StoragePool},System.Collections.Generic.IReadOnlyDictionary{System.Guid,System.UInt32},System.Collections.Generic.IReadOnlyDictionary{System.String,System.Collections.Generic.IReadOnlyList{System.UInt32}},System.Func{System.String,System.Nullable{System.ValueTuple{System.UInt64,System.UInt64}}})">
+            <summary>
+            Matches volume extents to virtual disk numbers and sums readable file-system capacities.
+            </summary>
+            <param name="pools">Pools whose spaces receive the capacity values.</param>
+            <param name="diskNumbersBySpaceID">The current virtual disk number of each space.</param>
+            <param name="volumeDiskNumbers">Volume paths and all disk numbers in their extent tables.</param>
+            <param name="readVolume">Reads total and free bytes for a volume path.</param>
+            <exception cref="T:System.ArgumentNullException">Thrown if any of the parameters are <c>null</c>.</exception>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpaceVolumeReader.ResolveVirtualDiskNumbers(System.Collections.Generic.HashSet{System.Guid},DiskInfoToolkit.Core.IStorageIoControl)">
+            <summary>
+            Finds current virtual disk numbers by GUID serial and SetupAPI interface paths.
+            </summary>
+            <param name="spaceIDs">The Spaceport identifiers to resolve.</param>
+            <param name="ioControl">The platform IOCTL implementation.</param>
+            <returns>Unambiguous space identifiers and their current disk numbers.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpaceVolumeReader.HasStorageSpaceInstanceID(DiskInfoToolkit.Pnp.PnpDiskNode,System.Collections.Generic.HashSet{System.Guid})">
+            <summary>
+            Checks the PnP device instance ID without interpreting the interface path.
+            </summary>
+            <param name="diskInterface">The interface reported by SetupAPI.</param>
+            <param name="spaceIDs">The unresolved space identifiers.</param>
+            <returns>Whether the instance ID names one of the requested spaces.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpaceVolumeReader.TryAddVirtualDiskNumber(DiskInfoToolkit.Pnp.PnpDiskNode,System.Collections.Generic.HashSet{System.Guid},DiskInfoToolkit.Core.IStorageIoControl,System.Collections.Generic.Dictionary{System.Guid,System.UInt32},System.Collections.Generic.HashSet{System.Guid})">
+            <summary>
+            Accepts a virtual disk number only after validating its descriptor and GUID serial.
+            </summary>
+            <param name="diskInterface">The interface reported by SetupAPI.</param>
+            <param name="spaceIDs">The unresolved space identifiers.</param>
+            <param name="ioControl">The platform IOCTL implementation.</param>
+            <param name="result">Validated space-to-disk-number assignments.</param>
+            <param name="ambiguousSpaceIDs">Space identifiers with conflicting disk numbers.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpaceVolumeReader.ReadVolumeDiskNumbers(DiskInfoToolkit.Core.IStorageIoControl)">
+            <summary>
+            Enumerates Windows volume GUID paths once and reads their disk extents.
+            </summary>
+            <param name="ioControl">The platform IOCTL implementation.</param>
+            <returns>Readable volume paths and their complete disk-number lists.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpaceVolumeReader.GetVolumeDeviceName(System.String)">
+            <summary>
+            Gets the NT volume device name so multiple GUID paths for one volume count once.
+            </summary>
+            <param name="volumePath">A volume GUID path with its trailing separator.</param>
+            <returns>The device name or the original path when it cannot be resolved.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsStorageSpaceVolumeReader.ReadVolume(System.String)">
+            <summary>
+            Reads total and free bytes from a readable volume GUID path.
+            </summary>
+            <param name="volumePath">A volume GUID path with its trailing separator.</param>
+            <returns>The file-system capacity, or null when it cannot be read.</returns>
+        </member>
+        <member name="T:DiskInfoToolkit.Core.WindowsVolumeDiskExtentReader">
+            <summary>
+            Reads the complete Windows disk-extent table of a volume through one shared IOCTL path.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsVolumeDiskExtentReader.TryRead(System.String,DiskInfoToolkit.Core.IStorageIoControl,System.Collections.Generic.IReadOnlyList{DiskInfoToolkit.Interop.DISK_EXTENT_RAW}@)">
+            <summary>
+            Opens a volume and reads every disk extent, retrying when the first buffer is too small.
+            </summary>
+            <param name="volumeDevicePath">A drive path or volume GUID path without a trailing separator.</param>
+            <param name="ioControl">The platform IOCTL implementation.</param>
+            <param name="extents">The complete validated extent table on success.</param>
+            <returns>Whether the complete table was read.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsVolumeDiskExtentReader.TryReadResponse(System.Func{System.Byte[],System.ValueTuple{System.Boolean,System.Int32}},System.Collections.Generic.IReadOnlyList{DiskInfoToolkit.Interop.DISK_EXTENT_RAW}@)">
+            <summary>
+            Reads and validates the IOCTL response without opening hardware, for synthetic tests.
+            </summary>
+            <param name="request">Writes one response into the supplied buffer.</param>
+            <param name="extents">The complete validated extent table on success.</param>
+            <returns>Whether the complete table was read.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.WindowsVolumeDiskExtentReader.TryGetTableSize(System.UInt32,System.Int32,System.Int32,System.Int32@)">
+            <summary>
+            Validates the count before allocating a larger response buffer or parsing extents.
+            </summary>
+            <param name="count">The volume manager's extent count.</param>
+            <param name="extentOffset">The first extent's byte offset.</param>
+            <param name="extentSize">The size of one extent record.</param>
+            <param name="tableSize">The required response size in bytes.</param>
+            <returns>Whether the count and size are within the supported bound.</returns>
+        </member>
+        <member name="T:DiskInfoToolkit.Core.Windows.OverlappedIoControlRequest">
+            <summary>
+            Owns the native memory and device handle reference for one asynchronous Windows device control request.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.Windows.OverlappedIoControlRequest.#ctor(Microsoft.Win32.SafeHandles.SafeFileHandle,System.Byte[],System.Byte[])">
+            <summary>
+            Allocates native buffers and retains the device handle until the request completes.
+            </summary>
+            <param name="handle">The overlapped device handle used for the request.</param>
+            <param name="input">The request bytes to copy into native memory.</param>
+            <param name="output">The response buffer whose initial contents must be preserved.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.Windows.OverlappedIoControlRequest.TryReserve">
+            <summary>
+            Reserves one of the limited request slots so stalled drivers cannot retain unlimited native resources.
+            </summary>
+            <remarks>A successful reservation is released when the corresponding request is disposed.</remarks>
+            <returns>Whether a slot was reserved.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.Windows.OverlappedIoControlRequest.Execute(System.UInt32,System.Byte[],System.Byte[],System.Int32,System.Int32@,System.Int32@)">
+            <summary>
+            Runs the device control request and asks Windows to cancel it when the wait expires.
+            </summary>
+            <param name="ioControlCode">The device control code to send.</param>
+            <param name="input">The managed request buffer.</param>
+            <param name="output">The managed response buffer, copied only after the operation completes.</param>
+            <param name="timeoutMilliseconds">The wait in milliseconds; zero or less waits indefinitely.</param>
+            <param name="bytesReturned">The number of response bytes reported by Windows.</param>
+            <param name="error">The Win32 error code, including ERROR_TIMEOUT when cancellation was requested.</param>
+            <returns>Whether the operation completed successfully before the timeout.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.Windows.OverlappedIoControlRequest.Dispose">
+            <summary>
+            Releases the native buffers, completion event, and retained handle reference.
+            </summary>
+            <remarks>Call only after the I/O operation completes. Timed-out requests arrange deferred cleanup.</remarks>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.Windows.OverlappedIoControlRequest.ToManagedLength(System.UInt32)">
+            <summary>
+            Converts a native byte count to the managed response length.
+            </summary>
+            <param name="length">The byte count returned by Windows.</param>
+            <returns>The byte count clamped to the managed integer range.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.Windows.OverlappedIoControlRequest.CopyOutput(System.Byte[])">
+            <summary>
+            Copies the completed native response into the caller's managed buffer.
+            </summary>
+            <param name="output">The managed response buffer.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.Windows.OverlappedIoControlRequest.RegisterCompletionCleanup">
+            <summary>
+            Schedules resource cleanup for a timed-out request after the driver signals completion.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Core.Windows.OverlappedIoControlRequest.CompleteCancellation">
+            <summary>
+            Finishes cleanup after a timed-out request has completed or been canceled.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Devices.StorageBusType">
+            <summary>
+            Defines storage bus type values.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Devices.StorageControllerFamily">
+            <summary>
+            Defines storage controller family values.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Devices.StorageControllerInfo">
+            <summary>
+            Represents the storage controller info.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Devices.StorageControllerInfo.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:DiskInfoToolkit.Devices.StorageControllerInfo"/> class.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageControllerInfo.Name">
+            <summary>
+            Gets or sets the name.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageControllerInfo.Service">
+            <summary>
+            Gets or sets the service.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageControllerInfo.Class">
+            <summary>
+            Gets or sets the class.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageControllerInfo.Kind">
+            <summary>
+            Gets or sets the kind.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageControllerInfo.Identifier">
+            <summary>
+            Gets or sets the identifier.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageControllerInfo.Family">
+            <summary>
+            Gets or sets the family.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageControllerInfo.VendorName">
+            <summary>
+            Gets or sets the resolved controller vendor name.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageControllerInfo.DeviceName">
+            <summary>
+            Gets or sets the resolved controller device or product name.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageControllerInfo.HardwareID">
+            <summary>
+            Gets or sets the hardware id.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageControllerInfo.VendorID">
+            <summary>
+            Gets or sets the vendor id.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageControllerInfo.DeviceID">
+            <summary>
+            Gets or sets the device id.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageControllerInfo.Revision">
+            <summary>
+            Gets or sets the revision.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageControllerInfo.IsUsbStyleHardwareID">
+            <summary>
+            Gets or sets a value indicating whether usb style hardware id.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Devices.StorageCsmiInfo">
+            <summary>
+            Represents storage csmi info.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Devices.StorageCsmiInfo.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:DiskInfoToolkit.Devices.StorageCsmiInfo"/> class.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageCsmiInfo.PhyCount">
+            <summary>
+            Gets or sets the phy count.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageCsmiInfo.PortIdentifier">
+            <summary>
+            Gets or sets the port identifier.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageCsmiInfo.AttachedPhyIdentifier">
+            <summary>
+            Gets or sets the attached phy identifier.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageCsmiInfo.NegotiatedLinkRate">
+            <summary>
+            Gets or sets the negotiated link rate.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageCsmiInfo.NegotiatedLinkRateName">
+            <summary>
+            Gets or sets the negotiated link rate name.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageCsmiInfo.AttachedSasAddress">
+            <summary>
+            Gets or sets the attached sas address.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageCsmiInfo.TargetProtocol">
+            <summary>
+            Gets or sets the target protocol.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Devices.StorageDevice">
+            <summary>
+            Represents a storage device.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Devices.StorageDevice.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:DiskInfoToolkit.Devices.StorageDevice"/> class.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.DevicePath">
+            <summary>
+            Device path is the primary unique identifier for a storage device and is used for all direct interactions with the device.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.AlternateDevicePath">
+            <summary>
+            Alternate device path is an additional unique identifier for a storage device that may be used for direct interactions with the device, but is not guaranteed to be present on all devices.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.DeviceInstanceID">
+            <summary>
+            Device instance ID is the unique identifier assigned to a device by the Windows Plug and Play manager.<br/>
+            It is used for correlating with other sources of device information such as WMI or SetupAPI, but is not used for direct interactions with the device.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.ParentInstanceID">
+            <summary>
+            Parent instance ID is the device instance ID of the parent device as assigned by the Windows Plug and Play manager, or null if there is no parent device.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.DisplayName">
+            <summary>
+            Display name is a user-friendly name for the device that may be constructed from various properties of the device.<br/>
+            Usually it is the model name of the drive.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.DeviceDescription">
+            <summary>
+            Device description is fetched via SetupAPIs device description property.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.DeviceTypeLabel">
+            <summary>
+            Device type label is a user-friendly label describing the type of the device, such as "Disk drive" or "NVMe drive".<br/>
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.Controller">
+            <summary>
+            Gets or sets information about the associated storage controller.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.VendorName">
+            <summary>
+            Gets or sets the vendor name.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.ProductName">
+            <summary>
+            Gets or sets the product name.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.ProductRevision">
+            <summary>
+            Gets or sets the product revision.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.SerialNumber">
+            <summary>
+            Gets or sets the serial number.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.SdProtocolName">
+            <summary>
+            Gets or sets the sd protocol name.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.TransportKind">
+            <summary>
+            Gets or sets the transport kind.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.ProbeStrategy">
+            <summary>
+            Gets or sets the probe strategy.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.BusType">
+            <summary>
+            Gets or sets the bus type.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.IsUsbConnected">
+            <summary>
+            Gets or sets a value indicating whether the disk is connected through USB.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.SdProtocolType">
+            <summary>
+            Gets or sets the sd protocol type.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.IsRemovable">
+            <summary>
+            Gets or sets a value indicating whether disk is removable.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.IsDevicePowerOn">
+            <summary>
+            Gets or sets a value indicating whether the device is currently powered on.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.IsFiltered">
+            <summary>
+            Gets or sets a value indicating whether disk is filtered.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.SupportsSmart">
+            <summary>
+            Gets or sets a value indicating whether disk supports SMART.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.FilterReason">
+            <summary>
+            Filter reason is a user-friendly explanation of why a disk was filtered.<br/>
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.Scsi">
+            <summary>
+            Gets or sets the SCSI information associated with the device.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.SmartVersionRaw">
+            <summary>
+            Gets or sets the smart version raw.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.Usb">
+            <summary>
+            Gets or sets the USB storage information associated with the device.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.StorageDeviceNumber">
+            <summary>
+            Gets or sets the storage device number.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.DiskSizeBytes">
+            <summary>
+            Gets or sets the disk size in bytes.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.CapacitySource">
+            <summary>
+            Gets or sets the capacity source.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.PredictsFailure">
+            <summary>
+            Gets or sets a value indicating whether the disk predicts failure.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.PredictFailureVendorData">
+            <summary>
+            Gets or sets the predict failure vendor data.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.SmartAttributes">
+            <summary>
+            Gets or sets the SMART attributes.
+            </summary>
+            <remarks>You can use <see cref="P:DiskInfoToolkit.Storage.ResourceCulture"/> to set the culture for localized attribute names.</remarks>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.SmartAttributeProfile">
+            <summary>
+            Gets or sets the SMART attribute profile.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.ProbeTrace">
+            <summary>
+            Probe trace is a list of user-friendly descriptions of the probes that were performed to retrieve information about the disk.<br/>
+            They can be useful for debugging and understanding how information about the disk was obtained.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.ProbePlan">
+            <summary>
+            Gets or sets the cached probe plan containing the probe operations that succeeded during the initial full probe.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.Nvme">
+            <summary>
+            Gets or sets the NVMe information associated with the device.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.Temperature">
+            <summary>
+            Gets the normalized drive temperature in degrees Celsius when available.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.Health">
+            <summary>
+            Gets the drive health or percentage used value when available.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.HealthStatus">
+            <summary>
+            Gets the summarized SMART health status when available.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.HealthStatusReason">
+            <summary>
+            Gets the localized reason text for the summarized SMART health status when available.
+            </summary>
+            <remarks>This <see cref="T:System.String"/> can be multiple lines long and contains more detailed information about the health status.<br/>
+            You can use <see cref="P:DiskInfoToolkit.Storage.ResourceCulture"/> to set the culture for localization.</remarks>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.HostReads">
+            <summary>
+            Gets the total host reads in bytes when available.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.HostWrites">
+            <summary>
+            Gets the total host writes in bytes when available.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.NandWrites">
+            <summary>
+            Gets the total NAND writes in bytes when available.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.BytesErased">
+            <summary>
+            Gets the total bytes erased when available.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.WearLevelingCount">
+            <summary>
+            Gets the wear leveling count when available.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.PowerOnCount">
+            <summary>
+            Gets the power-on count when available.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.PowerOnHours">
+            <summary>
+            Gets the power-on hours when available.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.TemperatureWarning">
+            <summary>
+            Gets the device warning temperature threshold in degrees Celsius when available.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.TemperatureCritical">
+            <summary>
+            Gets the device critical temperature threshold in degrees Celsius when available.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.Csmi">
+            <summary>
+            Gets or sets the CSMI information associated with the device.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.LastUpdatedUtc">
+            <summary>
+            Represents the last time when the information about the disk was updated.<br/>
+            This can be useful for caching scenarios to determine how fresh the information is.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.Partitions">
+            <summary>
+            Gets or sets the partitions associated with the device.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.PartitionsLastReadUtc">
+            <summary>
+            Gets the time of the last complete partition read. Null means no complete snapshot has been read.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.PartitionsLastCheckedUtc">
+            <summary>
+            Gets the time of the latest partition read attempt, successful or otherwise.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.PartitionsAreStale">
+            <summary>
+            Gets whether the partition snapshot could not be verified by the latest attempted read.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.IsDynamicDisk">
+            <summary>
+            Gets a value indicating whether any partition on this disk belongs to a dynamic disk layout.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.IsOtherOperatingSystemDisk">
+            <summary>
+            Gets a value indicating whether the disk contains at least one partition recognized as belonging to another
+            operating system.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageDevice.TotalPartitionFreeSpaceBytes">
+            <summary>
+            Gets the sum of all known partition free-space values on the disk.
+            </summary>
+            <remarks>If <see cref="P:DiskInfoToolkit.Devices.StorageDevice.IsOtherOperatingSystemDisk"/> is true, this is not supported and will always return null.</remarks>
+        </member>
+        <member name="T:DiskInfoToolkit.Devices.StorageNvmeInfo">
+            <summary>
+            Represents storage nvme info.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Devices.StorageNvmeInfo.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:DiskInfoToolkit.Devices.StorageNvmeInfo"/> class.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageNvmeInfo.IdentifyControllerData">
+            <summary>
+            Gets or sets the identify controller data.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageNvmeInfo.IdentifyNamespaceData">
+            <summary>
+            Gets or sets the identify namespace data.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageNvmeInfo.SmartLogData">
+            <summary>
+            Gets or sets the smart log data.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageNvmeInfo.NamespaceSize">
+            <summary>
+            Gets or sets the namespace size.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageNvmeInfo.NamespaceCapacity">
+            <summary>
+            Gets or sets the namespace capacity.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageNvmeInfo.NamespaceUtilization">
+            <summary>
+            Gets or sets the namespace utilization.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageNvmeInfo.NamespaceLbaDataSize">
+            <summary>
+            Gets or sets the namespace lba data size.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageNvmeInfo.NamespaceFormattedLbaIndex">
+            <summary>
+            Gets or sets the namespace formatted lba index.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageNvmeInfo.IntelIdentifyControllerData">
+            <summary>
+            Gets or sets the intel identify controller data.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageNvmeInfo.IntelSmartLogData">
+            <summary>
+            Gets or sets the intel smart log data.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Devices.StorageProtocolType">
+            <summary>
+            Defines storage protocol type values.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Devices.StorageScsiInfo">
+            <summary>
+            Represents storage scsi info.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Devices.StorageScsiInfo.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:DiskInfoToolkit.Devices.StorageScsiInfo"/> class.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageScsiInfo.PortNumber">
+            <summary>
+            Gets or sets the port number.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageScsiInfo.PathID">
+            <summary>
+            Gets or sets the path id.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageScsiInfo.TargetID">
+            <summary>
+            Gets or sets the target id.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageScsiInfo.Lun">
+            <summary>
+            Gets or sets the lun.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageScsiInfo.LastLogicalBlockAddress">
+            <summary>
+            Gets or sets the last logical block address.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageScsiInfo.LogicalBlockLength">
+            <summary>
+            Gets or sets the logical block length.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageScsiInfo.PeripheralDeviceType">
+            <summary>
+            Gets or sets the peripheral device type.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageScsiInfo.RemovableMedia">
+            <summary>
+            Gets or sets the removable media.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageScsiInfo.InquiryVendorID">
+            <summary>
+            Gets or sets the inquiry vendor id.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageScsiInfo.InquiryProductID">
+            <summary>
+            Gets or sets the inquiry product id.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageScsiInfo.InquiryProductRevision">
+            <summary>
+            Gets or sets the inquiry product revision.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageScsiInfo.DeviceIdentifier">
+            <summary>
+            Gets or sets the device identifier.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Devices.StorageTransportKind">
+            <summary>
+            Defines storage transport kind values.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Devices.StorageUsbInfo">
+            <summary>
+            Represents storage USB info.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Devices.StorageUsbInfo.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:DiskInfoToolkit.Devices.StorageUsbInfo"/> class.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageUsbInfo.BridgeFamily">
+            <summary>
+            Gets or sets the bridge family.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageUsbInfo.MassStorageProtocolName">
+            <summary>
+            Gets or sets the mass storage protocol name.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageUsbInfo.IsMassStorageLike">
+            <summary>
+            Gets or sets a value indicating whether mass storage like.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Devices.StorageUsbInfo.NvmeSetupMode">
+            <summary>
+            Gets or sets the nvme setup mode.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Localization.ILocalizedTextProvider">
+            <summary>
+            Defines a contract for providing localized or context-specific text based on a key.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Localization.ResourceManagerLocalizedTextProvider">
+            <summary>
+            Represents the resource manager localized text provider.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Localization.ResourceManagerLocalizedTextProvider.#ctor(System.Resources.ResourceManager)">
+            <summary>
+            Initializes a new instance of the <see cref="T:DiskInfoToolkit.Localization.ResourceManagerLocalizedTextProvider"/> class.
+            </summary>
+            <param name="resourceManager">The resource manager which provides localized strings.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Localization.ResourceManagerLocalizedTextProvider.#ctor(System.Resources.ResourceManager,System.Globalization.CultureInfo)">
+            <summary>
+            Initializes a new instance of the <see cref="T:DiskInfoToolkit.Localization.ResourceManagerLocalizedTextProvider"/> class.
+            </summary>
+            <param name="resourceManager">The resource manager which provides localized strings.</param>
+            <param name="culture">The culture for which to retrieve the localized strings.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Localization.ResourceManagerLocalizedTextProvider.GetText(System.String)">
+            <summary>
+            Gets the text.
+            </summary>
+            <param name="textKey">The text key.</param>
+            <returns>The get text.</returns>
+        </member>
+        <member name="T:DiskInfoToolkit.Monitoring.StorageChangeKind">
+            <summary>
+            Defines storage change kind values.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Monitoring.StorageDevicesChangedEventArgs">
+            <summary>
+            Defines the event arguments for storage devices changed events.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Monitoring.StorageDevicesChangedEventArgs.#ctor">
+            <summary>
+            Initializes a new instance of <see cref="T:DiskInfoToolkit.Monitoring.StorageDevicesChangedEventArgs"/> class.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Monitoring.StorageDevicesChangedEventArgs.Added">
+            <summary>
+            Gets or sets the collection of storage devices that have been added.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Monitoring.StorageDevicesChangedEventArgs.Removed">
+            <summary>
+            Gets or sets the collection of storage devices that have been removed.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Monitoring.StorageDevicesChangedEventArgs.Updated">
+            <summary>
+            Gets or sets the collection of storage devices that have been updated.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Monitoring.StorageDevicesChangedEventArgs.Current">
+            <summary>
+            Gets or sets the collection of storage devices that are currently present after the changes.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Monitoring.StorageDevicesChangedEventArgs.HasChanges">
+            <summary>
+            Gets a value indicating whether any added, removed or updated devices are present.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Partitions.DiskPartitionStyle">
+            <summary>
+            Defines disk partition style values.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Partitions.StoragePartitionInfo">
+            <summary>
+            Represents storage partition info.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Partitions.StoragePartitionInfo.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:DiskInfoToolkit.Partitions.StoragePartitionInfo"/> class.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.PartitionStyle">
+            <summary>
+            Gets or sets the partition style.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.StartingOffset">
+            <summary>
+            Gets or sets the starting offset.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.PartitionLength">
+            <summary>
+            Gets or sets the partition length.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.PartitionNumber">
+            <summary>
+            Gets or sets the partition number.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.RewritePartition">
+            <summary>
+            Gets or sets the rewrite partition.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.IsServicePartition">
+            <summary>
+            Gets or sets a value indicating whether service partition.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.IsDynamicDiskPartition">
+            <summary>
+            Gets or sets a value indicating whether dynamic disk partition.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.DriveLetter">
+            <summary>
+            Gets or sets the drive letter.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.VolumePath">
+            <summary>
+            Gets or sets the volume path.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.AvailableFreeSpaceBytes">
+            <summary>
+            Gets or sets the available free space bytes.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.MbrPartitionType">
+            <summary>
+            Gets or sets the mbr partition type.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.MbrBootIndicator">
+            <summary>
+            Gets or sets the mbr boot indicator.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.MbrRecognizedPartition">
+            <summary>
+            Gets or sets the mbr recognized partition.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.MbrPartitionID">
+            <summary>
+            Gets or sets the mbr partition id.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.GptPartitionType">
+            <summary>
+            Gets or sets the gpt partition type.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.GptPartitionID">
+            <summary>
+            Gets or sets the gpt partition id.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.GptAttributes">
+            <summary>
+            Gets or sets the gpt attributes.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.GptName">
+            <summary>
+            Gets or sets the gpt name.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.StoragePartitionInfo.IsOtherOperatingSystemPartition">
+            <summary>
+            Gets a value indicating whether the partition appears to belong to another operating system.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Partitions.StoragePartitionReader">
+            <summary>
+            Reads disk layouts and resolves their drive letters from complete volume extent tables.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Partitions.StoragePartitionReader.PopulatePartitions(DiskInfoToolkit.Devices.StorageDevice,DiskInfoToolkit.Core.IStorageIoControl,DiskInfoToolkit.Partitions.WindowsVolumeExtentMap,System.Boolean)">
+            <summary>
+            Refreshes the partition snapshot while retaining the last complete snapshot on read failure.
+            </summary>
+            <param name="device">The disk whose partitions are refreshed.</param>
+            <param name="ioControl">The I/O implementation used to read the disk and volumes.</param>
+            <param name="volumeExtents">An optional extent cache shared across disks in one scan.</param>
+            <param name="resolveVolumeInfo">Whether to query volumes for drive letters and free space.</param>
+            <returns>Whether the partition snapshot or its stale state changed.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Partitions.StoragePartitionReader.GetPartitionReadPaths(DiskInfoToolkit.Devices.StorageDevice)">
+            <summary>
+            Enumerates distinct disk paths to try for a layout read, starting with the physical disk path.
+            </summary>
+            <param name="device">The disk containing the known paths.</param>
+            <returns>The paths to try in order.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Partitions.StoragePartitionReader.TryReadPartitions(Microsoft.Win32.SafeHandles.SafeFileHandle,DiskInfoToolkit.Core.IStorageIoControl,System.Collections.Generic.List{DiskInfoToolkit.Partitions.StoragePartitionInfo}@)">
+            <summary>
+            Parses a complete drive layout and distinguishes a valid empty layout from a failed read.
+            </summary>
+            <param name="handle">An open disk handle.</param>
+            <param name="ioControl">The I/O implementation providing the raw layout.</param>
+            <param name="result">The parsed partitions when the read succeeds.</param>
+            <returns>Whether the complete layout was read and validated.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Partitions.StoragePartitionReader.AssignDriveLettersAndFreeSpace(System.Collections.Generic.List{DiskInfoToolkit.Partitions.StoragePartitionInfo},DiskInfoToolkit.Devices.StorageDevice,DiskInfoToolkit.Core.IStorageIoControl,DiskInfoToolkit.Partitions.WindowsVolumeExtentMap)">
+            <summary>
+            Resolves drive letters and free space without publishing an incomplete volume lookup.
+            </summary>
+            <param name="partitions">The partitions from the current layout read.</param>
+            <param name="device">The disk being refreshed.</param>
+            <param name="ioControl">The I/O implementation used for volume queries.</param>
+            <param name="volumeExtents">The extent cache shared by this scan.</param>
+            <returns>Whether the volume lookups are complete enough to publish the layout.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Partitions.StoragePartitionReader.ConvertPartitionStyle(System.Int32)">
+            <summary>
+            Converts the native partition style to the toolkit representation.
+            </summary>
+            <param name="rawStyle">The native partition style value.</param>
+            <returns>The partition style.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Partitions.StoragePartitionReader.DecodeGptName(DiskInfoToolkit.Interop.PARTITION_INFORMATION_GPT_RAW)">
+            <summary>
+            Decodes the name stored in a GPT partition entry.
+            </summary>
+            <param name="rawGpt">The native GPT entry.</param>
+            <returns>The trimmed partition name.</returns>
+        </member>
+        <member name="T:DiskInfoToolkit.Partitions.WindowsVolumeExtentMap">
+            <summary>
+            Shares one volume-to-disk lookup between all disks in a partition scan.
+            Failed lookups are cached as well, so a problematic volume is not queried again in the same scan.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Partitions.WindowsVolumeExtentMap.#ctor(DiskInfoToolkit.Core.IStorageIoControl)">
+            <summary>
+            Creates a lookup cache for one partition scan.
+            </summary>
+            <param name="ioControl">The I/O implementation used to query volumes.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Partitions.WindowsVolumeExtentMap.TryGet(System.Char,System.Collections.Generic.IReadOnlyList{DiskInfoToolkit.Interop.DISK_EXTENT_RAW}@,System.Boolean@,System.Boolean@)">
+            <summary>
+            Reads a volume's complete extent table once and reuses the result for later disks in the scan.
+            </summary>
+            <param name="driveLetter">The volume's drive letter.</param>
+            <param name="extents">The complete extent table when the lookup succeeds.</param>
+            <param name="severeFailure">Whether the request timed out or had a severe device error.</param>
+            <param name="queryFailed">Whether an opened volume returned an incomplete or failed response.</param>
+            <returns>Whether a complete extent table was read.</returns>
+        </member>
+        <member name="T:DiskInfoToolkit.Partitions.WindowsVolumeExtentMap.VolumeExtentLookupResult">
+            <summary>
+            Stores one complete volume lookup result for reuse during a partition scan.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Partitions.WindowsVolumeExtentMap.VolumeExtentLookupResult.#ctor(System.Boolean,System.Collections.Generic.IReadOnlyList{DiskInfoToolkit.Interop.DISK_EXTENT_RAW},System.Boolean,System.Boolean)">
+            <summary>
+            Creates an immutable result from a volume extent lookup.
+            </summary>
+            <param name="success">Whether the complete extent table was read.</param>
+            <param name="extents">The validated extents on success.</param>
+            <param name="severeFailure">Whether the request timed out or had a severe device error.</param>
+            <param name="queryFailed">Whether an opened volume returned an incomplete or failed response.</param>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.WindowsVolumeExtentMap.VolumeExtentLookupResult.Success">
+            <summary>
+            Gets whether the complete extent table was read.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.WindowsVolumeExtentMap.VolumeExtentLookupResult.Extents">
+            <summary>
+            Gets the validated extents on success.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.WindowsVolumeExtentMap.VolumeExtentLookupResult.SevereFailure">
+            <summary>
+            Gets whether the request timed out or had a severe device error.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Partitions.WindowsVolumeExtentMap.VolumeExtentLookupResult.QueryFailed">
+            <summary>
+            Gets whether an opened volume returned an incomplete or failed response.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Pnp.PnpDiskNode.IsUsbConnected">
+            <summary>
+            Gets or sets whether the disk interface belongs to a USB device.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Probes.HighPointMiniportProbe">
+            <summary>
+            Reads storage information through a HighPoint miniport controller.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Probes.HighPointMiniportProbe.TryPopulate(DiskInfoToolkit.Devices.StorageDevice,DiskInfoToolkit.Core.IStorageIoControl)">
+            <summary>
+            Attempts to populate a storage device from a HighPoint controller.
+            </summary>
+            <param name="device">The device to update.</param>
+            <param name="ioControl">The device control implementation used for requests.</param>
+            <returns>Whether HighPoint data was read.</returns>
+        </member>
+        <member name="T:DiskInfoToolkit.Probes.HighPointMiniportProbe.HighPointMiniportSession">
+            <summary>
+            Owns the controller handles and request state for one HighPoint probe session.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Probes.ProbeStrategy">
+            <summary>
+            Defines probe strategy values.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Probes.StorageProbeOperation">
+            <summary>
+            Defines individual probe operations that can provide disk data.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Probes.StorageProbePlan">
+            <summary>
+            Stores the successful probe operations for a storage device.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Probes.StorageProbePlan.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:DiskInfoToolkit.Probes.StorageProbePlan"/> class.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Probes.StorageProbePlan.IsInitialized">
+            <summary>
+            Gets or sets a value indicating whether the plan was created from a completed full probe run.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Probes.StorageProbePlan.Strategy">
+            <summary>
+            Gets or sets the probe strategy that produced this plan.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Probes.StorageProbePlan.ControllerFamily">
+            <summary>
+            Gets or sets the controller family that produced this plan.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Probes.StorageProbePlan.DevicePath">
+            <summary>
+            Gets or sets the device path that produced this plan.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Probes.StorageProbePlan.DeviceInstanceID">
+            <summary>
+            Gets or sets the device instance ID that produced this plan.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Probes.StorageProbePlan.ControllerService">
+            <summary>
+            Gets or sets the controller service that produced this plan.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Probes.StorageProbePlan.ControllerIdentifier">
+            <summary>
+            Gets or sets the controller identifier that produced this plan.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Probes.StorageProbePlan.SuccessfulOperationsStore">
+            <summary>
+            <inheritdoc cref="P:DiskInfoToolkit.Probes.StorageProbePlan.SuccessfulOperations"/>
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Probes.StorageProbePlan.SuccessfulOperations">
+            <summary>
+            Gets or sets the successful standard-property and strategy-specific probe operations in execution order.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Probes.StorageProbePlan.AtaSmartReadPath">
+            <summary>
+            Gets or sets the cached ATA SMART read path that succeeded during the full probe.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Probes.StorageProbePlan.SatSmartFlavor">
+            <summary>
+            Gets or sets the cached SAT SMART flavor that succeeded during the full probe.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Probes.StorageProbePlan.SatSmartTarget">
+            <summary>
+            Gets or sets the cached SAT SMART target/head value that succeeded during the full probe.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Probes.StorageProbePlan.CachedSmartThresholds">
+            <summary>
+            Gets or sets the cached SMART thresholds read during the full probe.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Probes.StorageProbePlan.ConsecutiveRefreshFailureCount">
+            <summary>
+            Gets or sets the number of consecutive cached-refresh cycles where all volatile operations failed.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Probes.StorageProbePlan.CreateForFullProbe(DiskInfoToolkit.Devices.StorageDevice)">
+            <summary>
+            Creates a new uninitialized plan for the specified storage device.
+            </summary>
+            <param name="device">The storage device.</param>
+            <returns>A new <see cref="T:DiskInfoToolkit.Probes.StorageProbePlan"/> instance.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Probes.StorageProbePlan.CreateForFullProbe(DiskInfoToolkit.Devices.StorageDevice,DiskInfoToolkit.Probes.StorageProbePlan)">
+            <summary>
+            Creates a new uninitialized plan for the specified storage device and preserves already known standard-property operations.
+            </summary>
+            <param name="device">The storage device.</param>
+            <param name="previousPlan">The previous probe plan.</param>
+            <returns>A new <see cref="T:DiskInfoToolkit.Probes.StorageProbePlan"/> instance.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Probes.StorageProbePlan.CaptureDeviceState(DiskInfoToolkit.Devices.StorageDevice)">
+            <summary>
+            Captures the stable device/controller state used to validate this plan during future refreshes.
+            </summary>
+            <param name="device">The storage device.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Probes.StorageProbePlan.IsCompatibleWith(DiskInfoToolkit.Devices.StorageDevice)">
+            <summary>
+            Determines whether the cached probe plan can still be used for the specified storage device.
+            </summary>
+            <param name="device">The storage device.</param>
+            <returns>Whether this probe plan matches the current device/controller state.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Probes.StorageProbePlan.IsStandardPropertyCompatibleWith(DiskInfoToolkit.Devices.StorageDevice)">
+            <summary>
+            Determines whether the cached standard-property part of the probe plan can still be used for the specified storage device.
+            </summary>
+            <param name="device">The storage device.</param>
+            <returns>Whether the standard-property probe plan matches the current device/controller state.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Probes.StorageProbePlan.IsStandardPropertyOperation(DiskInfoToolkit.Probes.StorageProbeOperation)">
+            <summary>
+            Determines whether the specified operation belongs to the standard property probing phase.
+            </summary>
+            <param name="operation">The probe operation.</param>
+            <returns>Whether the specified operation belongs to the standard property probing phase.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Probes.StorageProbePlan.RecordSuccess(DiskInfoToolkit.Probes.StorageProbeOperation)">
+            <summary>
+            Records a successful probe operation.
+            </summary>
+            <param name="operation">The successful probe operation.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Probes.StorageProbePlan.Contains(DiskInfoToolkit.Probes.StorageProbeOperation)">
+            <summary>
+            Determines whether the specified operation is part of this plan.
+            </summary>
+            <param name="operation">The probe operation.</param>
+            <returns>Whether the operation is part of this plan.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Probes.StorageProbePlan.RecordSmartThresholds(System.Collections.Generic.IEnumerable{DiskInfoToolkit.Smart.SmartAttributeEntry})">
+            <summary>
+            Records SMART threshold values that were read during a full probe.
+            </summary>
+            <param name="attributes">The SMART attributes containing threshold values.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Probes.StorageProbePlan.ResetRefreshFailures">
+            <summary>
+            Resets the cached refresh failure counter.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Smart.SmartAttributeEntry">
+            <summary>
+            Represents a SMART attribute entry.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Smart.SmartAttributeEntry.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:DiskInfoToolkit.Smart.SmartAttributeEntry"/> class.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Smart.SmartAttributeEntry.ID">
+            <summary>
+            Gets or sets the id.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Smart.SmartAttributeEntry.StatusFlags">
+            <summary>
+            Gets or sets the status flags.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Smart.SmartAttributeEntry.CurrentValue">
+            <summary>
+            Gets or sets the current value.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Smart.SmartAttributeEntry.WorstValue">
+            <summary>
+            Gets or sets the worst value.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Smart.SmartAttributeEntry.RawValue">
+            <summary>
+            Gets or sets the raw value.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Smart.SmartAttributeEntry.ThresholdValue">
+            <summary>
+            Gets or sets the threshold value.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Smart.SmartAttributeEntry.AttributeKey">
+            <summary>
+            Gets or sets the attribute key.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Smart.SmartAttributeEntry.Name">
+            <summary>
+            Gets or sets the name.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Smart.SmartAttributeEntry.TextKey">
+            <summary>
+            Gets the resource text key for the attribute name.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Smart.SmartAttributeEntry.GetDisplayName">
+            <summary>
+            Gets the display name.
+            </summary>
+            <returns>The get display name.</returns>
+        </member>
+        <member name="T:DiskInfoToolkit.Smart.SmartAttributeProfile">
+            <summary>
+            Defines smart attribute profile values.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Smart.StorageHealthStatus">
+            <summary>
+            Defines the summarized SMART health status of a storage device.
+            </summary>
+        </member>
+        <member name="F:DiskInfoToolkit.Smart.StorageHealthStatus.Good">
+            <summary>
+            The device health is good.
+            </summary>
+        </member>
+        <member name="F:DiskInfoToolkit.Smart.StorageHealthStatus.Caution">
+            <summary>
+            The device health should be monitored.
+            </summary>
+        </member>
+        <member name="F:DiskInfoToolkit.Smart.StorageHealthStatus.Warning">
+            <summary>
+            The device health is critically low, but not yet in a failed state.
+            </summary>
+        </member>
+        <member name="F:DiskInfoToolkit.Smart.StorageHealthStatus.Bad">
+            <summary>
+            The device health indicates a failed or failing state.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.Storage">
+            <summary>
+            This class provides static methods for storage device enumeration, monitoring and management.
+            </summary>
+        </member>
+        <member name="E:DiskInfoToolkit.Storage.DevicesChanged">
+            <summary>
+            Occurs when the set of available storage devices changes.
+            </summary>
+            <remarks>Subscribe to this event to be notified when storage devices are added or removed.<br/>
+            The event provides information about the change through the <see cref="T:DiskInfoToolkit.Monitoring.StorageDevicesChangedEventArgs"/> parameter.</remarks>
+        </member>
+        <member name="P:DiskInfoToolkit.Storage.Logger">
+            <summary>
+            Gets the logger used by DiskInfoToolkit.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Storage.MaxConsecutiveRefreshFailureCount">
+            <summary>
+            Gets or sets the maximum number of consecutive refresh failures allowed before fully reprobing the device.
+            </summary>
+            <remarks>The default value is 3.</remarks>
+        </member>
+        <member name="P:DiskInfoToolkit.Storage.ExcludeUsbDevices">
+            <summary>
+            Gets or sets whether USB storage devices are excluded from detection, refreshes and monitoring.
+            The default is false. A change during monitoring takes effect with the next scan;
+            a scan already in progress finishes with its previous setting.
+            </summary>
+            <remarks>When enabled, drive-letter, free-space mapping, the Storage Spaces physical-drive
+            fallback and mounted-volume usage scans are skipped because they can open USB volumes or
+            disks before their USB connection is known.</remarks>
+        </member>
+        <member name="P:DiskInfoToolkit.Storage.MediaWatchLoopDelay">
+            <summary>
+            Gets or sets the delay between removable-media polling cycles.<br/>
+            Default is 1 second.
+            </summary>
+            <remarks>Setting a very low value may increase CPU usage, while setting a very high value may cause slower reaction to media changes.</remarks>
+        </member>
+        <member name="P:DiskInfoToolkit.Storage.PartitionRefreshInterval">
+            <summary>
+            Gets or sets how often monitored disks have their partitions checked independently of SMART refreshes.
+            Zero disables the periodic check; device notifications and explicit refreshes still work.
+            </summary>
+            <remarks>The default interval is five minutes.</remarks>
+        </member>
+        <member name="P:DiskInfoToolkit.Storage.ResourceCulture">
+            <summary>
+            Gets or sets the culture used to localize assembly resources.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.Storage.CurrentDisks">
+            <summary>
+            Gets a snapshot of the currently cached storage devices.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.GetDisks">
+            <summary>
+            Gets the list of currently visible storage devices.
+            </summary>
+            <returns>A list of <see cref="T:DiskInfoToolkit.Devices.StorageDevice"/> objects representing the currently visible storage devices.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.GetStoragePools(System.Collections.Generic.IReadOnlyList{DiskInfoToolkit.Devices.StorageDevice})">
+            <summary>
+            Reads concrete Microsoft Storage Spaces pools, their spaces and member references.
+            Mounted-volume usage is read from the spaces' virtual disk interfaces.
+            </summary>
+            <param name="disks">Existing disk objects to use for member references.</param>
+            <returns>The non-primordial pools reported by Spaceport, or an empty list elsewhere.</returns>
+            <remarks>When <see cref="P:DiskInfoToolkit.Storage.ExcludeUsbDevices"/> is enabled, USB member references and mounted-volume usage are omitted.</remarks>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.TryGetStorageSpaceExtentDisks(DiskInfoToolkit.StorageSpaces.StoragePool,DiskInfoToolkit.StorageSpaces.StorageSpace,DiskInfoToolkit.StorageSpaces.StorageSpaceExtentInfo@,System.Int32)">
+            <summary>
+            Reads the complete extent table of one Storage Spaces space on demand and
+            reports its distinct physical disks. Existing disk objects are reused.
+            </summary>
+            <param name="pool">The pool containing the space and its already detected members.</param>
+            <param name="space">The space whose extents are requested.</param>
+            <param name="extentInfo">The complete extent snapshot on success, otherwise null.</param>
+            <param name="maximumResponseBytes">The largest Spaceport response to allocate in bytes. Default is 128 MB.</param>
+            <returns>Whether a complete, validated extent response was read.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.Refresh(DiskInfoToolkit.Devices.StorageDevice)">
+            <summary>
+            Refreshes the current state of the specified storage device. Partitions are checked
+            when <see cref="P:DiskInfoToolkit.Storage.PartitionRefreshInterval"/> has elapsed since the last attempt.
+            </summary>
+            <param name="device">The device to refresh.</param>
+            <returns>Whether the device state was successfully refreshed or device had no changes.</returns>
+            <remarks>After the first full probe, compatible devices reuse their cached successful probe path and refresh only volatile disk data where possible.<br/>
+            Polling HDD SMART data too frequently may cause performance degradation or audible clicking on some drives or USB/SATA bridges.<br/>
+            Applications should throttle HDD refresh intervals appropriately.</remarks>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.Refresh(DiskInfoToolkit.Devices.StorageDevice,System.Boolean)">
+            <summary>
+            Refreshes the current state of the specified storage device. Partitions are checked
+            when <see cref="P:DiskInfoToolkit.Storage.PartitionRefreshInterval"/> has elapsed since the last attempt.
+            </summary>
+            <param name="device">The device to refresh.</param>
+            <param name="refreshSmartData">Whether to refresh SMART data. When disabled, previously collected SMART data is retained.</param>
+            <returns>Whether the device state was successfully refreshed or device had no changes.</returns>
+            <remarks>After the first full probe, compatible devices reuse their cached successful probe path and refresh only volatile disk data where possible.<br/>
+            Polling HDD SMART data too frequently may cause performance degradation or audible clicking on some drives or USB/SATA bridges.<br/>
+            Applications should throttle HDD refresh intervals appropriately.</remarks>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.RefreshVolatileData(DiskInfoToolkit.Devices.StorageDevice)">
+            <summary>
+            Refreshes the volatile data of the specified storage device.
+            </summary>
+            <param name="device">The device to refresh.</param>
+            <returns>Whether the volatile data was successfully refreshed or device had no changes.</returns>
+            <remarks>After the first full probe, compatible devices reuse their cached successful probe path and refresh only volatile disk data where possible.<br/>
+            Polling HDD SMART data too frequently may cause performance degradation or audible clicking on some drives or USB/SATA bridges.<br/>
+            Applications should throttle HDD refresh intervals appropriately.</remarks>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.RefreshPartitions(DiskInfoToolkit.Devices.StorageDevice)">
+            <summary>
+            Refreshes the partitions of the specified storage device.
+            </summary>
+            <param name="device">The device to refresh.</param>
+            <returns>Whether the partitions were successfully refreshed or device had no changes.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.Refresh(DiskInfoToolkit.Devices.StorageDevice,System.Boolean,System.Boolean)">
+            <summary>
+            Refreshes the current state of the specified storage device.
+            </summary>
+            <param name="device">The device to refresh.</param>
+            <param name="refreshProbeData">Whether to refresh the probe data.</param>
+            <param name="refreshPartitions">Whether to refresh the partitions.</param>
+            <returns>Whether the device state was successfully refreshed or device had no changes.</returns>
+            <remarks>After the first full probe, compatible devices reuse their cached successful probe path and refresh only volatile disk data where possible.<br/>
+            Polling HDD SMART data too frequently may cause performance degradation or audible clicking on some drives or USB/SATA bridges.<br/>
+            Applications should throttle HDD refresh intervals appropriately.</remarks>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.Refresh(DiskInfoToolkit.Devices.StorageDevice,System.Boolean,System.Boolean,System.Boolean)">
+            <summary>
+            Refreshes the current state of the specified storage device.
+            </summary>
+            <param name="device">The device to refresh.</param>
+            <param name="refreshProbeData">Whether to refresh the probe data.</param>
+            <param name="refreshPartitions">Whether to refresh the partitions.</param>
+            <param name="refreshSmartData">Whether to refresh SMART data as part of the probe data refresh. When disabled, previously collected SMART data is retained.</param>
+            <returns>Whether the device state was successfully refreshed or device had no changes.</returns>
+            <remarks>After the first full probe, compatible devices reuse their cached successful probe path and refresh only volatile disk data where possible.<br/>
+            Polling HDD SMART data too frequently may cause performance degradation or audible clicking on some drives or USB/SATA bridges.<br/>
+            Applications should throttle HDD refresh intervals appropriately.</remarks>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.StartMonitoring">
+            <summary>
+            Starts monitoring storage devices for changes.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.StopMonitoring">
+            <summary>
+            Stops explicit storage device monitoring when no event subscribers are registered.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.RefreshCachedDisks">
+            <summary>
+            Refreshes the cached disks.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.TryWakeUp(DiskInfoToolkit.Devices.StorageDevice)">
+            <summary>
+            Attempts to wake up the specified device if it is currently powered off.
+            </summary>
+            <param name="device">The storage device to wake up. Must not be null.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.PreservePartitionSnapshotsOnFailure(System.Collections.Generic.IReadOnlyList{DiskInfoToolkit.Devices.StorageDevice},System.Collections.Generic.IReadOnlyList{DiskInfoToolkit.Devices.StorageDevice})">
+            <summary>
+            Carries the last complete layout through an unsuccessful topology scan when
+            the device identity is known. Disk number alone is unsafe after hotplug.
+            </summary>
+            <param name="previous">The last published device snapshot.</param>
+            <param name="current">The newly enumerated devices to update.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.EnumerateStorageState(System.Boolean,System.Collections.Generic.List{DiskInfoToolkit.Devices.StorageDevice}@,System.Collections.Generic.List{DiskInfoToolkit.Devices.StorageDevice}@,System.Collections.Generic.Dictionary{System.String,System.Nullable{System.Boolean}}@)">
+            <summary>
+            Enumerates devices and builds the visible and removable-media snapshots.
+            </summary>
+            <param name="excludeUsbDevices">Whether USB devices are excluded for this scan.</param>
+            <param name="visibleDisks">The devices shown to callers.</param>
+            <param name="mediaWatchDevices">Devices whose media presence is monitored.</param>
+            <param name="mediaStates">The current removable-media states.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.EnumerateRawDisks(System.Boolean)">
+            <summary>
+            Detects disks and reads their partitions with one shared volume extent cache.
+            </summary>
+            <returns>The detected disks before visibility filtering.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.IsPartitionRefreshDue(DiskInfoToolkit.Devices.StorageDevice)">
+            <summary>
+            Checks whether a default device refresh should attempt another partition read.
+            </summary>
+            <param name="device">The device being refreshed.</param>
+            <returns>Whether the configured interval has elapsed since its last attempt.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.RescanLoop">
+            <summary>
+            Processes topology signals and scheduled partition checks on the monitoring thread.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.GetNextPartitionRefreshUtc">
+            <summary>
+            Calculates the next partition check from the current interval setting.
+            </summary>
+            <returns>The next UTC check time, or <see cref="F:System.DateTime.MaxValue"/> when disabled.</returns>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.HandlePartitionRefresh">
+            <summary>
+            Refreshes monitored partition snapshots without repeating hardware probes.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.Storage.HandleStorageTopologyChanged">
+            <summary>
+            Re-enumerates devices after a topology signal and publishes the resulting changes.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.StorageSpaces.StoragePool">
+            <summary>
+            A Microsoft Storage Spaces pool. Member devices are references to the supplied disk list;
+            this object does not own or probe separate <see cref="T:DiskInfoToolkit.Devices.StorageDevice"/> instances.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.StorageSpaces.StoragePool.#ctor(System.Guid,System.String,System.String,System.Boolean,System.UInt64,System.UInt64,System.UInt32,System.UInt32)">
+            <summary>
+            Initializes a Storage Spaces pool from a validated Spaceport response.
+            </summary>
+            <param name="poolID">The pool identifier returned by Spaceport.</param>
+            <param name="name">The friendly name of the pool.</param>
+            <param name="description">The description of the pool.</param>
+            <param name="isPrimordial">Whether this is the primordial pool.</param>
+            <param name="sizeBytes">The total physical capacity in bytes.</param>
+            <param name="allocatedBytes">The allocated physical capacity in bytes.</param>
+            <param name="rawStatusA20">The unmodified status field at response offset 0xA20.</param>
+            <param name="rawStatusA24">The unmodified status field at response offset 0xA24.</param>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.ID">
+            <summary>
+            Gets the pool identifier reported by Spaceport.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.Name">
+            <summary>
+            Gets the friendly name reported by Spaceport.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.Description">
+            <summary>
+            Gets the pool description reported by Spaceport.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.IsPrimordial">
+            <summary>
+            Gets a value indicating whether this is the system's primordial pool.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.SizeBytes">
+            <summary>
+            Gets the total physical capacity in bytes.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.AllocatedBytes">
+            <summary>
+            Gets the physical capacity allocated in bytes.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.FreeBytes">
+            <summary>
+            Gets the unallocated physical capacity in bytes when the reported values are consistent.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.HealthStatus">
+            <summary>
+            Pool health for verified Spaceport status pairs. Other values remain unknown.
+            This is independent of the SMART health of any member disk.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.MemberDiskIDs">
+            <summary>
+            Gets the identifiers of the currently reported members. Disconnected disks may be absent from this list.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.Members">
+            <summary>
+            Gets the already detected disk objects matched to this pool by serial number.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.MemberDevicesByID">
+            <summary>
+            Resolves member identifiers to the already detected disk objects retained by this snapshot.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.MemberInformationAvailable">
+            <summary>
+            Gets a value indicating whether member identifiers could be read from Spaceport.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.Spaces">
+            <summary>
+            Gets the storage spaces reported for this pool. A pool can contain multiple spaces.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.SpaceInformationAvailable">
+            <summary>
+            Gets a value indicating whether the storage space list could be read from Spaceport.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.RepairProgressPercent">
+            <summary>
+            Gets the byte-weighted repair progress of running tasks in this pool or null when
+            none of its storage spaces reports an active repair task.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.RawStatusA20">
+            <summary>
+            Gets the first raw pool status field used for the verified status pair.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StoragePool.RawStatusA24">
+            <summary>
+            Gets the second raw pool status field used for the verified status pair.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.StorageSpaces.StoragePool.SetMembers(System.Collections.Generic.List{System.Guid},System.Collections.Generic.List{DiskInfoToolkit.Devices.StorageDevice},System.Collections.Generic.Dictionary{System.Guid,DiskInfoToolkit.Devices.StorageDevice})">
+            <summary>
+            Stores the reported member identifiers and references to already detected disk objects.
+            </summary>
+            <param name="IDs">The member identifiers returned by Spaceport.</param>
+            <param name="devices">The matching objects from the caller's disk list.</param>
+            <param name="devicesByID">The matching objects keyed by Spaceport member identifier.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.StorageSpaces.StoragePool.SetSpaces(System.Collections.Generic.List{DiskInfoToolkit.StorageSpaces.StorageSpace})">
+            <summary>
+            Stores a snapshot of the storage spaces read for this pool.
+            </summary>
+            <param name="spaces">The storage spaces returned by Spaceport.</param>
+        </member>
+        <member name="T:DiskInfoToolkit.StorageSpaces.StorageRepairProgress">
+            <summary>
+            Progress counters for a running Microsoft Storage Spaces repair task.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.StorageSpaces.StorageRepairProgress.#ctor(System.UInt64,System.UInt64)">
+            <summary>
+            Initializes repair progress from validated Spaceport byte counters.
+            </summary>
+            <param name="processedBytes">The number of bytes processed.</param>
+            <param name="totalBytes">The total number of bytes to process.</param>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageRepairProgress.ProcessedBytes">
+            <summary>
+            Gets the number of bytes processed by the repair task.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageRepairProgress.TotalBytes">
+            <summary>
+            Gets the total number of bytes reported for the repair task.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageRepairProgress.PercentComplete">
+            <summary>
+            Gets the percentage calculated from the byte counters.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.StorageSpaces.StorageSpace">
+            <summary>
+            A virtual disk (storage space) created within a Microsoft Storage Spaces pool.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.StorageSpaces.StorageSpace.#ctor(System.Guid,System.Guid,System.String,System.String,System.UInt64,System.Nullable{System.UInt64},System.Nullable{System.UInt64})">
+            <summary>
+            Initializes a storage space from a validated Spaceport response.
+            </summary>
+            <param name="poolID">The identifier of the containing pool.</param>
+            <param name="spaceID">The identifier of this storage space.</param>
+            <param name="name">The friendly name of this storage space.</param>
+            <param name="description">The description of this storage space.</param>
+            <param name="sizeBytes">The virtual capacity in bytes.</param>
+            <param name="allocatedBytes">The logical capacity provisioned for this space.</param>
+            <param name="footprintOnPoolBytes">The physical pool capacity consumed by this space.</param>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpace.PoolID">
+            <summary>
+            Gets the identifier of the containing pool.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpace.ID">
+            <summary>
+            Gets the storage space identifier reported by Spaceport.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpace.Name">
+            <summary>
+            Gets the friendly name reported by Spaceport.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpace.Description">
+            <summary>
+            Gets the description reported by Spaceport.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpace.SizeBytes">
+            <summary>
+            Gets the virtual capacity in bytes reported by Spaceport.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpace.AllocatedBytes">
+            <summary>
+            Gets the logical bytes provisioned for this space. This is not file-system usage.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpace.FootprintOnPoolBytes">
+            <summary>
+            Gets the physical bytes consumed in the pool by this space's data slabs, including redundancy.
+            This excludes the space's write-back cache and journal, so it is lower than the
+            FootprintOnPool value Windows reports (by 512 MiB for a two-way mirror without a
+            write-back cache). The pool's <see cref="P:DiskInfoToolkit.StorageSpaces.StoragePool.AllocatedBytes"/> includes them.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpace.MountedVolumeSizeBytes">
+            <summary>
+            Gets the combined capacity of readable file-system volumes on this space,
+            including volumes accessible only by a volume GUID path. Unavailable or
+            unformatted virtual capacity is excluded.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpace.MountedVolumeFreeBytes">
+            <summary>
+            Gets the combined free bytes on readable file-system volumes on this space.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpace.MountedVolumeUsedBytes">
+            <summary>
+            Gets the combined used bytes on readable mounted volumes on this space.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpace.MountedVolumeCount">
+            <summary>
+            Gets the number of readable volumes included in the file-system capacity values.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpace.RepairProgress">
+            <summary>
+            Gets the active repair task's byte counters and calculated progress or null when
+            Spaceport reports no running repair task.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpace.HealthStatus">
+            <summary>
+            Space health for verified Spaceport values. Other values remain unknown.
+            A space can be degraded while its pool reports healthy, for example while a repair
+            is pending after a lost disk has returned.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpace.OperationalStatus">
+            <summary>
+            Gets the operational statuses reported by Spaceport, most significant first, in the
+            same order Windows reports them (for example Degraded, Incomplete, InService).
+            Empty when no status was read.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.StorageSpaces.StorageSpace.SetMountedVolumeCapacity(System.UInt64,System.UInt64,System.Int32)">
+            <summary>
+            Stores capacity read from file-system volumes of the matching virtual disk.
+            </summary>
+            <param name="totalBytes">Combined file-system capacity.</param>
+            <param name="freeBytes">Combined free file-system capacity.</param>
+            <param name="volumeCount">Number of included mounted volumes.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.StorageSpaces.StorageSpace.SetRepairProgress(DiskInfoToolkit.StorageSpaces.StorageRepairProgress)">
+            <summary>
+            Stores the validated progress snapshot of a running repair task.
+            </summary>
+            <param name="progress">The repair progress snapshot.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.StorageSpaces.StorageSpace.SetStatus(System.UInt32,System.Collections.Generic.List{System.UInt32})">
+            <summary>
+            Stores the raw health and operational status values read from Spaceport.
+            </summary>
+            <param name="health">The raw health value.</param>
+            <param name="operationalStatus">The raw operational status values, most significant first.</param>
+        </member>
+        <member name="M:DiskInfoToolkit.StorageSpaces.StorageSpace.ToOperationalStatus(System.UInt32)">
+            <summary>
+            Maps a verified Spaceport operational status code. Other codes remain unknown.
+            </summary>
+            <param name="value">The raw status code.</param>
+            <returns>The operational status.</returns>
+        </member>
+        <member name="T:DiskInfoToolkit.StorageSpaces.StorageSpaceExtentInfo">
+            <summary>
+            A summary derived from the complete, on-demand extent table of a storage space.
+            The disk objects are references to already detected pool members.
+            </summary>
+        </member>
+        <member name="M:DiskInfoToolkit.StorageSpaces.StorageSpaceExtentInfo.#ctor(System.UInt32,System.Collections.Generic.List{System.Guid},System.Collections.Generic.List{DiskInfoToolkit.Devices.StorageDevice})">
+            <summary>
+            Initializes extent information from a validated Spaceport response.
+            </summary>
+            <param name="extentCount">The total number of extent records.</param>
+            <param name="diskIDs">The distinct disk identifiers found in the records.</param>
+            <param name="disks">The already detected disks matched to those identifiers.</param>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpaceExtentInfo.ExtentCount">
+            <summary>
+            Gets the total number of extent records in the complete Spaceport response.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpaceExtentInfo.DiskIDs">
+            <summary>
+            Gets the distinct physical disk identifiers referenced by the extents.
+            A pool member without an extent in this space is absent.
+            </summary>
+        </member>
+        <member name="P:DiskInfoToolkit.StorageSpaces.StorageSpaceExtentInfo.Disks">
+            <summary>
+            Gets references to already detected disks matched to the extent disk identifiers.
+            Missing or unresolved disks have no object in this list.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.StorageSpaces.StorageSpaceOperationalStatus">
+            <summary>
+            An operational status of a Microsoft Storage Spaces virtual disk (storage space).
+            A space can report several at once, such as <see cref="F:DiskInfoToolkit.StorageSpaces.StorageSpaceOperationalStatus.Degraded"/> and <see cref="F:DiskInfoToolkit.StorageSpaces.StorageSpaceOperationalStatus.Incomplete"/>.
+            </summary>
+        </member>
+        <member name="F:DiskInfoToolkit.StorageSpaces.StorageSpaceOperationalStatus.Unknown">
+            <summary>
+            The driver returned a status that has not been verified.
+            </summary>
+        </member>
+        <member name="F:DiskInfoToolkit.StorageSpaces.StorageSpaceOperationalStatus.OK">
+            <summary>
+            The space is operating normally.
+            </summary>
+        </member>
+        <member name="F:DiskInfoToolkit.StorageSpaces.StorageSpaceOperationalStatus.InService">
+            <summary>
+            The space is being configured, maintained, cleaned or otherwise serviced.
+            This can include repair.
+            </summary>
+        </member>
+        <member name="F:DiskInfoToolkit.StorageSpaces.StorageSpaceOperationalStatus.Degraded">
+            <summary>
+            The space is accessible but has lost redundancy.
+            </summary>
+        </member>
+        <member name="F:DiskInfoToolkit.StorageSpaces.StorageSpaceOperationalStatus.Detached">
+            <summary>
+            The space is visible to Windows but is not attached as a disk device.
+            This can be caused by policy or unavailable member disks.
+            </summary>
+        </member>
+        <member name="F:DiskInfoToolkit.StorageSpaces.StorageSpaceOperationalStatus.Incomplete">
+            <summary>
+            The space does not currently have enough redundancy to repair or regenerate
+            all data. Missing member disks may need to return.
+            </summary>
+        </member>
+        <member name="T:DiskInfoToolkit.StorageSpaces.StorageSpacesHealthStatus">
+            <summary>
+            The health of a Microsoft Storage Spaces pool or storage space, independent of member disk SMART health.
+            </summary>
+        </member>
+        <member name="F:DiskInfoToolkit.StorageSpaces.StorageSpacesHealthStatus.Unknown">
+            <summary>
+            The driver returned a state that has not been verified.
+            </summary>
+        </member>
+        <member name="F:DiskInfoToolkit.StorageSpaces.StorageSpacesHealthStatus.Healthy">
+            <summary>
+            The pool or space is healthy.
+            </summary>
+        </member>
+        <member name="F:DiskInfoToolkit.StorageSpaces.StorageSpacesHealthStatus.Warning">
+            <summary>
+            The pool or space is accessible but degraded.
+            </summary>
+        </member>
+        <member name="F:DiskInfoToolkit.StorageSpaces.StorageSpacesHealthStatus.Unhealthy">
+            <summary>
+            The pool or space is unhealthy, for example read-only after losing more disks than it can tolerate.
+            </summary>
+        </member>
+    </members>
+</doc>

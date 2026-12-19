@@ -21,7 +21,7 @@ namespace ModuleCrypto
 {
     internal class Program
     {
-        private const string CurrentVersion = "28.08.26"; // Текущая версия ModuleCrypto в формате "дд.мм.гг"
+        private const string CurrentVersion = "15.12.26"; // Текущая версия ModuleCrypto в формате "дд.мм.гг"
 
         internal static void Main(string[] args)
         {
@@ -519,8 +519,6 @@ namespace ModuleCrypto
                                 WriteData(writer, caCert);              // CA сертификат
                                 WriteData(writer, clientCert);          // Клиентский сертификат
                                 WriteData(writer, clientKey);           // Клиентский ключ
-                                WriteData(writer, GetOutboundIP());     // Локальный IP-адрес
-                                WriteData(writer, GetWindowsVersion()); // Версия Windows
                             }
                             writer.Flush(); // Немедленно отправляет данные
                         }
